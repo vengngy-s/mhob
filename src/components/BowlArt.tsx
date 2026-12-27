@@ -32,6 +32,16 @@ const ART: Record<string, Art> = {
   'bean-sprouts-with-tofu-and-eggs': { vessel: 'plate', base: '#F0E2B6', bits: [['noodle', W, 7], ['cube', '#D9A24E', 5], ['strip', G, 8], ['slice', Y, 3]] },
   'samlor-brohoeu': { vessel: 'bowl', base: '#C2B03C', bits: [['cube', O, 4], ['cube', '#DDE8B4', 4], ['cube', '#CBB9C9', 3], ['leaf', D, 5]] },
   'braised-pork-with-quail-eggs': { vessel: 'bowl', base: '#8A4A20', bits: [['cube', '#A9622F', 7], ['ball', '#F3E3BE', 5], ['dot', '#2B1A10', 8]] },
+  'stir-fried-baby-bok-choy': { vessel: 'plate', base: '#DCE3B0', bits: [['leaf', G, 9], ['slice', B, 4], ['dot', W, 6]] },
+  'stir-fried-pickled-mustard-greens': { vessel: 'plate', base: '#E2D9A0', bits: [['leaf', '#8E9440', 9], ['slice', '#E3BFA6', 5]] },
+  'stir-fried-bell-pepper': { vessel: 'plate', base: '#E5C48E', bits: [['strip', G, 6], ['strip', R, 5], ['strip', O, 4], ['slice', B, 5]] },
+  'stir-fried-winter-melon': { vessel: 'plate', base: '#EDE6BE', bits: [['strip', '#CBDD9A', 11], ['dot', P, 12], ['dot', G, 6]] },
+  'stir-fried-cabbage': { vessel: 'plate', base: '#EFE2B0', bits: [['noodle', '#D8E2A6', 8], ['slice', '#D9A38A', 5], ['dot', G, 6]] },
+  'stir-fried-cauliflower': { vessel: 'plate', base: '#E6D6A0', bits: [['ball', '#F6F0D2', 6], ['slice', '#D79A58', 5], ['strip', G, 4]] },
+  'stir-fried-cucumber': { vessel: 'plate', base: '#E8E2B4', bits: [['ring', '#8FBF73', 6], ['slice', '#D9A38A', 5], ['strip', G, 3]] },
+  'stir-fried-pumpkin': { vessel: 'plate', base: '#F1DDA4', bits: [['cube', Y, 8], ['dot', B, 12], ['strip', G, 5]] },
+  'stir-fried-morning-glory': { vessel: 'plate', base: '#D9DCA6', bits: [['strip', D, 12], ['leaf', G, 5], ['dot', P, 12]] },
+  'stir-fried-eggplant': { vessel: 'plate', base: '#D9C28C', bits: [['slice', '#6F4A7D', 7], ['dot', B, 12], ['dot', G, 8]] },
 };
 const BY_CATEGORY: Record<string, Art> = {
   main: { vessel: 'bowl', base: P, bits: [['slice', '#F0D8A8', 6], ['leaf', G, 4]] },
