@@ -5,6 +5,7 @@ import { recommend, type Candidate } from '../shared/recommend';
 import { compareKey, normalizeText, similarity, slugify } from '../shared/text';
 import { autoMap, buildRecords, matchSheetName, missingColumns, SHEETS, SHEET_NAMES, TEMPLATE_EXAMPLE, type RawSheets } from '../shared/importer';
 import { SAMPLE_RECORDS } from '../shared/sample';
+import { NIPH_RECORDS } from '../data/niph-2025';
 import { importRecordInput, missingForPublish } from '../shared/schemas';
 
 describe('serving sizes', () => {
@@ -117,6 +118,18 @@ describe('reading a spreadsheet', () => {
     const errors = buildRecords(s, autoMap(s)).flatMap((r) => r.errors).join('\n');
     expect(errors).toMatch(/F999/);
     expect(errors).toMatch(/R8/);
+  });
+});
+
+describe('NIPH recipes', () => {
+  it('are complete, bilingual and credited', () => {
+    expect(NIPH_RECORDS).toHaveLength(7);
+    for (const raw of NIPH_RECORDS) {
+      const r = importRecordInput.parse(raw);
+      expect(missingForPublish(r)).toEqual([]);
+      expect(r.recipe!.source).toMatch(/NIPH/);
+      for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
+    }
   });
 });
 

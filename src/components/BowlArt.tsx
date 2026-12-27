@@ -28,6 +28,10 @@ const ART: Record<string, Art> = {
   'pumpkin-custard': { vessel: 'plate', base: '#E48A2C', bits: [['mound', '#F6D67E', 1], ['strip', D, 3]] },
   'nom-plae-ai-palm-sugar-rice-balls': { vessel: 'leaf', base: '#5E9150', bits: [['ball', W, 7]] },
   'tuk-kralok-fruit-shake': { vessel: 'glass', base: '#F2A63B', bits: [['ball', '#FFF3CF', 4], ['leaf', G, 1]] },
+  'shrimp-lime-soup': { vessel: 'bowl', base: '#EFE3B8', bits: [['slice', '#A98C6B', 4], ['strip', '#E8825A', 7], ['leaf', G, 4], ['dot', '#CFE08A', 6]] },
+  'bean-sprouts-with-tofu-and-eggs': { vessel: 'plate', base: '#F0E2B6', bits: [['noodle', W, 7], ['cube', '#D9A24E', 5], ['strip', G, 8], ['slice', Y, 3]] },
+  'samlor-brohoeu': { vessel: 'bowl', base: '#C2B03C', bits: [['cube', O, 4], ['cube', '#DDE8B4', 4], ['cube', '#CBB9C9', 3], ['leaf', D, 5]] },
+  'braised-pork-with-quail-eggs': { vessel: 'bowl', base: '#8A4A20', bits: [['cube', '#A9622F', 7], ['ball', '#F3E3BE', 5], ['dot', '#2B1A10', 8]] },
 };
 const BY_CATEGORY: Record<string, Art> = {
   main: { vessel: 'bowl', base: P, bits: [['slice', '#F0D8A8', 6], ['leaf', G, 4]] },
