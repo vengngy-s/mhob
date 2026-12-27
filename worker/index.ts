@@ -3,11 +3,13 @@ import { drizzle } from 'drizzle-orm/neon-http';
 import { createApp } from './app';
 import { createAuth, currentAdmin } from './auth';
 import * as schema from './db/schema';
+import { r2Images } from './images';
 import type { Db, Services } from './services';
 
 export interface Env {
   ASSETS: Fetcher;
-  IMAGES: R2Bucket;
+  /** Missing until R2 is switched on. */
+  IMAGES?: R2Bucket;
   PUBLIC_LIMIT: RateLimit;
   ADMIN_LIMIT: RateLimit;
   DATABASE_URL: string;
@@ -28,14 +30,7 @@ function services(env: Env, request: Request): Services {
   });
   return {
     db,
-    images: {
-      put: async (key, data, contentType) => { await env.IMAGES.put(key, data, { httpMetadata: { contentType } }); },
-      get: async (key) => {
-        const object = await env.IMAGES.get(key);
-        return object && { body: object.body as unknown as ReadableStream, contentType: object.httpMetadata?.contentType ?? 'image/jpeg' };
-      },
-      delete: (keys) => env.IMAGES.delete(keys),
-    },
+    images: r2Images(env.IMAGES),
     admin: (r) => currentAdmin(auth(), r, env.ADMIN_EMAILS),
     handleAuth: (r) => auth().handler(r),
     allow: async (kind, visitor) => (await (kind === 'admin' ? env.ADMIN_LIMIT : env.PUBLIC_LIMIT).limit({ key: visitor })).success,

@@ -26,14 +26,18 @@ npm run db:migrate          # create the tables
 npm run db:seed             # optional: add the sample dishes
 ```
 
-### 2. Cloudflare (website and photos)
-```bash
-npx wrangler login
-npx wrangler r2 bucket create mhob-images
-npm run deploy
-```
+### 2. Cloudflare (website)
+In the Cloudflare dashboard, open **Workers & Pages > Create application** and import this repository:
 
-R2 has to be switched on once in the Cloudflare dashboard and may ask for a payment card. The deploy command prints your address, such as `https://mhob.YOURNAME.workers.dev`.
+- Name: `mhob`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Then open the Worker's **Settings > Variables and Secrets** and add `DATABASE_URL` as a **Secret**. Cloudflare now deploys every push to `main`. Your address looks like `https://mhob.YOURNAME.workers.dev`.
+
+To deploy from your computer instead, run `npx wrangler login` and `npm run deploy`.
+
+**Photos (optional).** The site shows drawings until photo storage is on. Switch on R2 in the dashboard (it may ask for a payment card), create a bucket named `mhob-images`, and uncomment `r2_buckets` in `wrangler.jsonc`.
 
 ### 3. Google (admin sign-in)
 In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type **Web application** with these redirect addresses:
@@ -54,8 +58,8 @@ npx wrangler secret put ADMIN_EMAILS           # you@gmail.com, sister@gmail.com
 
 Open `/admin` and sign in. Removing an email from `ADMIN_EMAILS` removes that person's access.
 
-### 5. GitHub (automatic deployment)
-Push this folder to a repository. In **Settings > Secrets and variables > Actions**, add `DATABASE_URL`, `CLOUDFLARE_API_TOKEN` (use the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`. Then open the **Variables** tab and add `DEPLOY_ENABLED` with the value `true`.
+### 5. GitHub Actions deployment (optional)
+Skip this if Cloudflare is connected to the repository. To deploy from GitHub Actions instead, open **Settings > Secrets and variables > Actions** and add `DATABASE_URL`, `CLOUDFLARE_API_TOKEN` (use the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`. Then open the **Variables** tab and add `DEPLOY_ENABLED` with the value `true`.
 
 Every push to `main` is tested. Once `DEPLOY_ENABLED` is on, it is also migrated and deployed.
 

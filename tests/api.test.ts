@@ -3,6 +3,7 @@ import { eq, sql } from 'drizzle-orm';
 import { createApp } from '../worker/app';
 import { createAuth, currentAdmin, isAdminEmail } from '../worker/auth';
 import { importRecord, loadLibrary } from '../worker/content';
+import { r2Images } from '../worker/images';
 import { atomic, type Db } from '../worker/services';
 import * as s from '../worker/db/schema';
 import { importRecordInput, type ImportRecordInput } from '../shared/schemas';
@@ -180,6 +181,20 @@ describe('managing dishes', () => {
     expect(image.isMain).toBe(true);
     await call(`/api/admin/images/${image.id}`, { method: 'DELETE' });
     expect((await call(`/images/${json.key}/full`)).status).toBe(404);
+  });
+});
+
+describe('photo storage switched off', () => {
+  it('keeps the site working and explains why an upload fails', async () => {
+    const site = createApp(() => localServices(db, { images: r2Images(undefined), admin: async () => ({ email: 'a@mhob.test', name: 'A' }) }));
+    expect((await site.request(`${ORIGIN}/api/foods/fish-amok`)).status).toBe(200);
+    expect((await site.request(`${ORIGIN}/images/${crypto.randomUUID()}/full`)).status).toBe(404);
+    const food = (await call('/api/admin/foods')).json[0];
+    const form = new FormData();
+    for (const k of ['full', 'thumb']) form.set(k, new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], 'x.jpg'));
+    const r = await site.request(`${ORIGIN}/api/admin/foods/${food.id}/images`, { method: 'POST', headers: { Origin: ORIGIN }, body: form });
+    expect(r.status).toBe(503);
+    expect(await r.json()).toMatchObject({ error: expect.stringContaining('not switched on') });
   });
 });
 
