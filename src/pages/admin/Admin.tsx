@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Route, Routes, useSearchParams } from 'react-router';
-import { api, useData } from '../../lib/api';
+import { api, ApiError, useData } from '../../lib/api';
 import { useTitle } from '../../lib/title';
 import { LoadError } from '../../components/ui';
 import { FoodForm } from './FoodForm';
@@ -53,8 +53,8 @@ function SignIn() {
         body: { provider: 'google', callbackURL: '/admin', errorCallbackURL: '/admin' },
       });
       location.href = url;
-    } catch {
-      setError('Google sign-in did not start. Try again in a moment.');
+    } catch (e) {
+      setError(e instanceof ApiError && e.status === 503 ? e.message : 'Google sign-in did not start. Try again in a moment.');
       setBusy(false);
     }
   };

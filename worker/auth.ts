@@ -11,6 +11,20 @@ export interface AuthConfig {
   adminEmails: string;
 }
 
+/**
+ * The key that signs session cookies. BETTER_AUTH_SECRET is used when set.
+ * Otherwise a separate key is derived from the Google client secret, so there is
+ * one less value to manage. Null means sign-in is not set up, and must stay off.
+ */
+export async function signingSecret(env: { BETTER_AUTH_SECRET?: string; GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string }): Promise<string | null> {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return null;
+  if (env.BETTER_AUTH_SECRET) return env.BETTER_AUTH_SECRET;
+  const bytes = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', bytes.encode(env.GOOGLE_CLIENT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const signed = await crypto.subtle.sign('HMAC', key, bytes.encode('mhob session cookies v1'));
+  return [...new Uint8Array(signed)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export function isAdminEmail(email: string, adminEmails: string): boolean {
   const list = adminEmails.split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
   return list.includes(email.trim().toLowerCase());

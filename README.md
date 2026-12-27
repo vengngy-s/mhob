@@ -50,11 +50,12 @@ Run each command and paste the value when asked:
 
 ```bash
 npx wrangler secret put DATABASE_URL
-npx wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
 npx wrangler secret put GOOGLE_CLIENT_ID
 npx wrangler secret put GOOGLE_CLIENT_SECRET
 npx wrangler secret put ADMIN_EMAILS           # you@gmail.com, sister@gmail.com
 ```
+
+`BETTER_AUTH_SECRET` is optional. Without it, the key for session cookies is derived from the Google client secret.
 
 Open `/admin` and sign in. Removing an email from `ADMIN_EMAILS` removes that person's access.
 

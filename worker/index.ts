@@ -1,7 +1,7 @@
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { createApp } from './app';
-import { createAuth, currentAdmin } from './auth';
+import { createAuth, currentAdmin, signingSecret } from './auth';
 import * as schema from './db/schema';
 import { r2Images } from './images';
 import type { Db, Services } from './services';
@@ -13,26 +13,36 @@ export interface Env {
   PUBLIC_LIMIT: RateLimit;
   ADMIN_LIMIT: RateLimit;
   DATABASE_URL: string;
-  BETTER_AUTH_SECRET: string;
-  GOOGLE_CLIENT_ID: string;
-  GOOGLE_CLIENT_SECRET: string;
-  ADMIN_EMAILS: string;
+  BETTER_AUTH_SECRET?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  ADMIN_EMAILS?: string;
 }
 
 function services(env: Env, request: Request): Services {
   const db = drizzle({ client: neon(env.DATABASE_URL), schema }) as unknown as Db;
   // Created only when needed: most visitors never touch sign-in.
-  const auth = () => createAuth(db, new URL(request.url).origin, {
-    secret: env.BETTER_AUTH_SECRET,
-    googleClientId: env.GOOGLE_CLIENT_ID,
-    googleClientSecret: env.GOOGLE_CLIENT_SECRET,
-    adminEmails: env.ADMIN_EMAILS,
-  });
+  const auth = async () => {
+    const secret = await signingSecret(env);
+    if (!secret) return null;
+    return createAuth(db, new URL(request.url).origin, {
+      secret,
+      googleClientId: env.GOOGLE_CLIENT_ID!,
+      googleClientSecret: env.GOOGLE_CLIENT_SECRET!,
+      adminEmails: env.ADMIN_EMAILS ?? '',
+    });
+  };
   return {
     db,
     images: r2Images(env.IMAGES),
-    admin: (r) => currentAdmin(auth(), r, env.ADMIN_EMAILS),
-    handleAuth: (r) => auth().handler(r),
+    admin: async (r) => {
+      const a = await auth();
+      return a ? currentAdmin(a, r, env.ADMIN_EMAILS ?? '') : null;
+    },
+    handleAuth: async (r) => {
+      const a = await auth();
+      return a ? a.handler(r) : Response.json({ error: 'Admin sign-in is not set up yet.' }, { status: 503 });
+    },
     allow: async (kind, visitor) => (await (kind === 'admin' ? env.ADMIN_LIMIT : env.PUBLIC_LIMIT).limit({ key: visitor })).success,
     shell: async (r) => (await env.ASSETS.fetch(new URL('/', r.url).toString())).text(),
   };

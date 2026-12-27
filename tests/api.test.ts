@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { createApp } from '../worker/app';
-import { createAuth, currentAdmin, isAdminEmail } from '../worker/auth';
+import { createAuth, currentAdmin, isAdminEmail, signingSecret } from '../worker/auth';
 import { importRecord, loadLibrary } from '../worker/content';
 import { r2Images } from '../worker/images';
 import { atomic, type Db } from '../worker/services';
@@ -125,6 +125,15 @@ describe('sign-in', () => {
     expect(url).toContain('accounts.google.com');
     expect(new URL(url).searchParams.get('redirect_uri')).toBe(`${ORIGIN}/api/auth/callback/google`);
     expect((await post('/sign-up/email', { email: 'a@b.test', password: 'longpassword', name: 'A' })).ok).toBe(false);
+  });
+  it('stays off until Google is set up, and never signs with a guessable key', async () => {
+    expect(await signingSecret({})).toBeNull();
+    expect(await signingSecret({ BETTER_AUTH_SECRET: 'x'.repeat(40) })).toBeNull();
+    const one = await signingSecret({ GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 'one' });
+    expect(one).toMatch(/^[0-9a-f]{64}$/);
+    expect(one).toBe(await signingSecret({ GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 'one' }));
+    expect(one).not.toBe(await signingSecret({ GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 'two' }));
+    expect(await signingSecret({ GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 'one', BETTER_AUTH_SECRET: 'own' })).toBe('own');
   });
   it('accepts only listed, verified emails with a valid session', async () => {
     expect(isAdminEmail('boss@mhob.test', config.adminEmails)).toBe(true);
