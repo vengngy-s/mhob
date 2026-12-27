@@ -5,6 +5,7 @@ import { recommend, type Candidate } from '../shared/recommend';
 import { compareKey, normalizeText, similarity, slugify } from '../shared/text';
 import { autoMap, buildRecords, matchSheetName, missingColumns, SHEETS, SHEET_NAMES, TEMPLATE_EXAMPLE, type RawSheets } from '../shared/importer';
 import { SAMPLE_RECORDS } from '../shared/sample';
+import { MENU_SOUP_RECORDS } from '../data/menu-soups';
 import { MENU_STIR_FRY_RECORDS } from '../data/menu-stir-fries';
 import { NIPH_RECORDS } from '../data/niph-2025';
 import { importRecordInput, missingForPublish } from '../shared/schemas';
@@ -126,7 +127,8 @@ describe('added recipes', () => {
   it('are complete, bilingual and credited', () => {
     expect(NIPH_RECORDS).toHaveLength(7);
     expect(MENU_STIR_FRY_RECORDS).toHaveLength(10);
-    for (const raw of [...NIPH_RECORDS, ...MENU_STIR_FRY_RECORDS]) {
+    expect(MENU_SOUP_RECORDS).toHaveLength(8);
+    for (const raw of [...NIPH_RECORDS, ...MENU_STIR_FRY_RECORDS, ...MENU_SOUP_RECORDS]) {
       const r = importRecordInput.parse(raw);
       expect(missingForPublish(r)).toEqual([]);
       expect(r.recipe!.source).toMatch(/NIPH|Daily menu shared by Sean/);
