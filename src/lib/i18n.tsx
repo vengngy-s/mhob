@@ -1,0 +1,133 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Meal } from '../../shared/meals';
+import type { Difficulty } from '../../shared/types';
+
+export type Lang = 'km' | 'en';
+
+const strings = {
+  home: ['ទំព័រដើម', 'Home'],
+  library: ['ម្ហូបទាំងអស់', 'All dishes'],
+  today: ['ថ្ងៃនេះញ៉ាំអី?', 'What to eat today'],
+  todayTitle: ['ថ្ងៃនេះញ៉ាំអី?', 'What should we eat today?'],
+  search: ['ស្វែងរក', 'Search'],
+  searchHint: ['ឈ្មោះម្ហូបជាខ្មែរ ឬអង់គ្លេស', 'Dish name in Khmer or English'],
+  categories: ['ប្រភេទម្ហូប', 'Browse by type'],
+  recent: ['ទើបបន្ថែមថ្មី', 'Recently added'],
+  featured: ['ម្ហូបពេញនិយម', 'Khmer favourites'],
+  seeAll: ['មើលម្ហូបទាំងអស់', 'See all dishes'],
+  pickMeal: ['ជ្រើសរើសពេលអាហារ', 'Choose a meal'],
+  lateNight: ['យប់ជ្រៅហើយ។ ចង់រៀបចំអាហារពេលណា?', 'It’s late. Which meal are you planning?'],
+  otherIdeas: ['មុខផ្សេងទៀត', 'Show others'],
+  surprise: ['ជ្រើសរើសឱ្យខ្ញុំ', 'Surprise me'],
+  anyTime: ['រយៈពេលណាក៏បាន', 'Any cooking time'],
+  allCategories: ['គ្រប់ប្រភេទ', 'All types'],
+  allMeals: ['គ្រប់ពេលអាហារ', 'All meals'],
+  allIngredients: ['គ្រប់គ្រឿងផ្សំ', 'Any ingredient'],
+  type: ['ប្រភេទ', 'Type'],
+  meal: ['ពេលអាហារ', 'Meal'],
+  ingredient: ['គ្រឿងផ្សំ', 'Ingredient'],
+  time: ['រយៈពេល', 'Time'],
+  clear: ['លុបតម្រង', 'Clear filters'],
+  none: ['រកមិនឃើញម្ហូបនេះទេ', 'No dishes match'],
+  noneHelp: ['សាកពាក្យផ្សេង ឬលុបតម្រងខ្លះចេញ។', 'Try another word, or clear some filters.'],
+  noneToday: ['គ្មានម្ហូបសមនឹងជម្រើសនេះទេ។ សាកបន្ថែមរយៈពេលចម្អិន។', 'Nothing fits these choices. Try allowing more cooking time.'],
+  emptyLibrary: ['មិនទាន់មានម្ហូបនៅឡើយទេ។', 'There are no dishes here yet.'],
+  more: ['បង្ហាញបន្ថែម', 'Show more'],
+  prep: ['រៀបចំ', 'Prep'],
+  cook: ['ចម្អិន', 'Cook'],
+  total: ['សរុប', 'Total'],
+  level: ['កម្រិត', 'Level'],
+  ingredients: ['គ្រឿងផ្សំ', 'Ingredients'],
+  steps: ['វិធីធ្វើ', 'Method'],
+  tips: ['គន្លឹះ', 'Tip'],
+  servings: ['នាក់', 'servings'],
+  fewer: ['បន្ថយចំនួនអ្នកញ៉ាំ', 'Fewer servings'],
+  moreServings: ['បន្ថែមចំនួនអ្នកញ៉ាំ', 'More servings'],
+  toTaste: ['តាមចំណូលចិត្ត', 'to taste'],
+  or: ['ឬប្រើ', 'or'],
+  related: ['ម្ហូបស្រដៀងគ្នា', 'You might also like'],
+  versions: ['រូបមន្ត', 'Recipe'],
+  version: ['រូបមន្តទី', 'Recipe'],
+  source: ['ប្រភព', 'Source'],
+  region: ['តំបន់', 'Region'],
+  spice: ['ភាពហឹរ', 'Heat'],
+  photo: ['រូបថត', 'Photo'],
+  drawing: ['រូបគំនូរ មិនមែនរូបថតពិត', 'Illustration, not a photo of the dish'],
+  sample: ['គំរូ', 'Sample'],
+  sampleNote: ['នេះជារូបមន្តគំរូ។ បរិមាណ និងវិធីធ្វើមិនទាន់បានពិនិត្យដោយចុងភៅខ្មែរនៅឡើយទេ។', 'This is a sample recipe. A Khmer cook has not checked the amounts or steps yet.'],
+  share: ['ចែករំលែក', 'Share'],
+  copied: ['បានចម្លងតំណ', 'Link copied'],
+  notFound: ['រកមិនឃើញទំព័រនេះទេ', 'This page doesn’t exist'],
+  dishNotFound: ['ម្ហូបនេះមិនមានក្នុងបញ្ជីទេ', 'This dish isn’t in the library'],
+  loadError: ['មិនអាចផ្ទុកទិន្នន័យបានទេ។ ពិនិត្យអ៊ីនធឺណិត រួចសាកម្ដងទៀត។', 'This didn’t load. Check your connection and try again.'],
+  retry: ['សាកម្ដងទៀត', 'Try again'],
+  loading: ['កំពុងផ្ទុក', 'Loading'],
+  footer: ['រូបមន្តម្ហូបខ្មែរ សម្រាប់ចម្អិន និងរក្សាទុកជូនអ្នកជំនាន់ក្រោយ។', 'Khmer recipes to cook today and keep for the next generation.'],
+  skip: ['ទៅកាន់មាតិកា', 'Skip to content'],
+  onlyIn: ['មានតែជាភាសាអង់គ្លេស', 'Khmer only'],
+} satisfies Record<string, [string, string]>;
+
+export type StringKey = keyof typeof strings;
+
+export const MEAL_NAMES: Record<Meal, [string, string]> = {
+  breakfast: ['អាហារពេលព្រឹក', 'Breakfast'], lunch: ['អាហារថ្ងៃត្រង់', 'Lunch'],
+  snack: ['អាហារសម្រន់', 'Snack'], dinner: ['អាហារពេលល្ងាច', 'Dinner'],
+};
+export const MEAL_NOW: Record<Meal, [string, string]> = {
+  breakfast: ['ព្រឹកនេះញ៉ាំអី?', 'What’s for breakfast?'], lunch: ['ថ្ងៃត្រង់នេះញ៉ាំអី?', 'What’s for lunch?'],
+  snack: ['រសៀលនេះញ៉ាំអី?', 'Time for a snack?'], dinner: ['ល្ងាចនេះញ៉ាំអី?', 'What’s for dinner?'],
+};
+export const LEVELS: Record<Difficulty, [string, string]> = {
+  easy: ['ងាយ', 'Easy'], medium: ['មធ្យម', 'Medium'], hard: ['ពិបាក', 'Hard'],
+};
+export const SPICE: Array<[string, string]> = [['មិនហឹរ', 'Not spicy'], ['ហឹរតិច', 'Mild'], ['ហឹរ', 'Spicy'], ['ហឹរខ្លាំង', 'Very spicy']];
+
+interface I18n {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (key: StringKey) => string;
+  pair: (p: [string, string]) => string;
+  minutes: (n: number) => string;
+}
+
+const Context = createContext<I18n>(null!);
+export const useI18n = () => useContext(Context);
+
+function savedLang(): Lang {
+  try { return localStorage.getItem('mhob-lang') === 'en' ? 'en' : 'km'; } catch { return 'km'; }
+}
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>(savedLang);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('mhob-lang', lang); } catch { /* private browsing */ }
+  }, [lang]);
+  const value = useMemo<I18n>(() => {
+    const at = lang === 'km' ? 0 : 1;
+    return {
+      lang, setLang, t: (k) => strings[k][at], pair: (p) => p[at],
+      minutes: (n) => {
+        const h = Math.floor(n / 60);
+        const m = n % 60;
+        const words = lang === 'km' ? ['ម៉ោង', 'នាទី'] : ['hr', 'min'];
+        return [h && `${h} ${words[0]}`, (m || !h) && `${m} ${words[1]}`].filter(Boolean).join(' ');
+      },
+    };
+  }, [lang]);
+  return <Context value={value}>{children}</Context>;
+}
+
+/** Shows recipe text in the chosen language, or the other one with a small label. */
+export function Text({ km, en }: { km: string; en: string }) {
+  const { lang, t } = useI18n();
+  const wanted = lang === 'km' ? km : en;
+  if (wanted) return <>{wanted}</>;
+  const other = lang === 'km' ? en : km;
+  if (!other) return null;
+  return (
+    <span lang={lang === 'km' ? 'en' : 'km'}>
+      {other} <small lang={lang} className="ml-1 rounded bg-husk px-1.5 py-0.5 font-sans text-xs font-medium text-stem">{t('onlyIn')}</small>
+    </span>
+  );
+}

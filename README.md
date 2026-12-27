@@ -1,0 +1,100 @@
+# Mhob ម្ហូប
+
+A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. This is Phase 1: the public site and the admin pages.
+
+> **The 20 included dishes are sample data.** A Khmer cook has not checked the amounts, steps or Khmer wording. Correct or replace them before launch.
+
+## Try it first, with no accounts
+
+You need [Node.js 22](https://nodejs.org) or newer.
+
+```bash
+npm install
+npm run demo
+```
+
+Open http://localhost:8787, and http://localhost:8787/admin for the admin pages. The demo uses a temporary database, so changes disappear when you stop it. It treats you as the admin and only runs on your own computer.
+
+## Put it online
+
+### 1. Neon (database)
+Create a project at [neon.com](https://neon.com), in Singapore if offered, and copy the connection string. Then:
+
+```bash
+cp .env.example .env        # fill in DATABASE_URL
+npm run db:migrate          # create the tables
+npm run db:seed             # optional: add the sample dishes
+```
+
+### 2. Cloudflare (website and photos)
+```bash
+npx wrangler login
+npx wrangler r2 bucket create mhob-images
+npm run deploy
+```
+
+R2 has to be switched on once in the Cloudflare dashboard and may ask for a payment card. The deploy command prints your address, such as `https://mhob.YOURNAME.workers.dev`.
+
+### 3. Google (admin sign-in)
+In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type **Web application** with these redirect addresses:
+
+- `https://mhob.YOURNAME.workers.dev/api/auth/callback/google`
+- `http://localhost:8787/api/auth/callback/google`
+
+### 4. Secrets
+Run each command and paste the value when asked:
+
+```bash
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put BETTER_AUTH_SECRET     # openssl rand -base64 32
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put ADMIN_EMAILS           # you@gmail.com, sister@gmail.com
+```
+
+Open `/admin` and sign in. Removing an email from `ADMIN_EMAILS` removes that person's access.
+
+### 5. GitHub (automatic deployment)
+Push this folder to a repository. In **Settings > Secrets and variables > Actions**, add `DATABASE_URL`, `CLOUDFLARE_API_TOKEN` (use the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID`. Then open the **Variables** tab and add `DEPLOY_ENABLED` with the value `true`.
+
+Every push to `main` is tested. Once `DEPLOY_ENABLED` is on, it is also migrated and deployed.
+
+## Work on it
+
+```bash
+cp .env .dev.vars   # settings for the local Worker
+npm run dev         # the real setup on http://localhost:8787
+npm run watch       # in a second terminal: rebuild pages as you edit
+npm test
+```
+
+`npm run dev` uses the database in `.dev.vars`. Use a separate Neon branch for it, so tests never touch real recipes.
+
+After changing `worker/db/schema.ts`, run `npm run db:generate` and commit the new file in `drizzle/`.
+
+## Import recipes
+
+Go to **Admin > Import** and download the template. Each file has five sheets, joined by `food_code` and `recipe_code`.
+
+- **Meals:** breakfast, lunch, snack, dinner. Separate several with commas.
+- **Units:** g, kg, ml, l, tsp, tbsp, cup, piece, clove, stalk, leaf, slice, bunch, pinch, can. Leave the quantity empty for "to taste".
+- **Spiciness:** 0 (none) to 3 (very spicy).
+- Save CSV files as **CSV UTF-8**, or the Khmer text will be damaged.
+
+Complete records are published, incomplete ones are saved as drafts, exact duplicates are skipped, and possible duplicates wait for you in **Import history**. An import never changes an existing recipe.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `shared/` | Meal times, recommendations, units, import rules, sample dishes |
+| `worker/` | API, sign-in, database tables |
+| `src/` | Pages |
+| `drizzle/` | Database migrations |
+| `tests/` | Automated tests |
+
+To change how suggestions are ranked, edit `WEIGHTS` in `shared/recommend.ts`.
+
+## Backups
+
+Neon can restore a recent point in time. The free plan's window is short, so also save a copy regularly with `pg_dump "$DATABASE_URL" > mhob-backup.sql`.

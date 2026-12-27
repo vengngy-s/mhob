@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-rice: #fbf5e4;
+  --color-husk: #efe5c8;
+  --color-line: #dccfa9;
+  --color-leaf: #1e4a35;
+  --color-leaf-soft: #dfe8cf;
+  --color-ink: #1d2a20;
+  --color-stem: #56624f;
+  --color-turmeric: #efb02e;
+  --color-chilli: #a83226;
+  --font-sans: 'Hanken Grotesk Variable', 'Noto Sans Khmer Variable', sans-serif;
+  --font-display: 'Young Serif', 'Moul', serif;
+}
+
+@layer base {
+  html { background: var(--color-rice); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.65; }
+  /* Khmer stacks marks above and below the line, so it needs more room. */
+  :lang(km) { line-height: 1.85; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; }
+  h1:lang(km), h2:lang(km), h3:lang(km) { line-height: 1.75 !important; }
+  :focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; border-radius: 4px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.55; }
+  ::selection { background: var(--color-turmeric); color: var(--color-ink); }
+}
+
+@layer components {
+  .krama {
+    --thread: color-mix(in srgb, var(--cloth) 62%, transparent);
+    background-color: #fffaf0;
+    background-image:
+      linear-gradient(90deg, var(--thread) 50%, transparent 50%),
+      linear-gradient(var(--thread) 50%, transparent 50%);
+    background-size: 22px 22px;
+  }
+  .krama-soft { --thread: color-mix(in srgb, var(--cloth) 20%, transparent); }
+  .page { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem;
+    padding: 0.35rem 1.1rem; border-radius: 0.6rem; font-weight: 600; line-height: 1.5; text-align: center;
+  }
+  .btn-main { background: var(--color-leaf); color: var(--color-rice); }
+  .btn-main:hover:not(:disabled) { background: #153726; }
+  .btn-line { border: 1.5px solid var(--color-leaf); color: var(--color-leaf); }
+  .btn-line:hover:not(:disabled) { background: var(--color-leaf-soft); }
+  .btn-danger { color: var(--color-chilli); }
+  .btn-danger:hover:not(:disabled) { background: #f6ddd3; }
+  .field {
+    width: 100%; min-height: 2.75rem; padding: 0.45rem 0.8rem; border: 1.5px solid #a89f7d; border-radius: 0.6rem;
+    background: #fffdf6; color: var(--color-ink); line-height: 1.5;
+  }
+  .field:focus { border-color: var(--color-leaf); outline: 3px solid color-mix(in srgb, var(--color-turmeric) 55%, transparent); }
+  .link { color: var(--color-leaf); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

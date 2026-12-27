@@ -1,0 +1,115 @@
+/**
+ * Placeholder drawings, seen from above, used until a dish has a real photo.
+ * Known sample dishes get their own drawing. Others get one from their category.
+ */
+type Shape = 'dot' | 'slice' | 'leaf' | 'strip' | 'noodle' | 'cube' | 'ring' | 'ball' | 'stick' | 'fish' | 'mound';
+interface Art { vessel: 'bowl' | 'plate' | 'leaf' | 'glass'; base: string; bits: Array<[Shape, string, number]> }
+
+const G = '#4C8A46', D = '#2F6239', R = '#C23B2A', W = '#FFF9EA', B = '#7A4326', Y = '#EFB02E', O = '#D9772B', P = '#C58A4A';
+
+const ART: Record<string, Art> = {
+  'fish-amok': { vessel: 'leaf', base: '#E9B24A', bits: [['slice', '#F6D88C', 6], ['strip', R, 5], ['leaf', D, 3]] },
+  'beef-lok-lak': { vessel: 'plate', base: '#A9C97A', bits: [['leaf', G, 7], ['ring', R, 4], ['cube', B, 9]] },
+  'samlor-korko': { vessel: 'bowl', base: '#8C8A3A', bits: [['cube', O, 5], ['strip', G, 6], ['slice', '#CFE0A0', 5], ['leaf', D, 3]] },
+  'sour-beef-soup-with-kroeung': { vessel: 'bowl', base: '#B58A2C', bits: [['cube', B, 7], ['strip', D, 9], ['dot', R, 4]] },
+  'grilled-pork-with-rice': { vessel: 'plate', base: W, bits: [['mound', '#FFFFFF', 1], ['slice', '#A6532B', 7], ['ring', '#A9CF86', 4], ['strip', O, 5]] },
+  'nom-banh-chok': { vessel: 'bowl', base: '#C9C765', bits: [['noodle', W, 8], ['ring', '#A9CF86', 4], ['strip', '#B2657A', 5], ['leaf', G, 4]] },
+  'pork-kuy-teav': { vessel: 'bowl', base: '#E8CF96', bits: [['noodle', W, 8], ['slice', '#D9A38A', 5], ['dot', G, 12]] },
+  'crab-with-green-pepper': { vessel: 'plate', base: '#E9D3A2', bits: [['slice', '#D9502B', 8], ['dot', D, 16], ['strip', G, 5]] },
+  'prahok-ktis': { vessel: 'bowl', base: '#C9803D', bits: [['dot', '#8A4B26', 18], ['dot', R, 5], ['leaf', G, 3]] },
+  'khmer-red-chicken-curry': { vessel: 'bowl', base: '#CF5A2A', bits: [['cube', O, 6], ['slice', '#F0C08A', 5], ['strip', G, 5], ['dot', '#F3D7A6', 6]] },
+  'lemongrass-beef-skewers': { vessel: 'plate', base: W, bits: [['stick', '#8A4324', 5], ['leaf', G, 2]] },
+  'grilled-fish-with-tamarind-sauce': { vessel: 'plate', base: '#DDE6BE', bits: [['leaf', G, 5], ['fish', '#A8703A', 1], ['strip', '#E7E39A', 5]] },
+  'chicken-rice-porridge': { vessel: 'bowl', base: '#FBF1D6', bits: [['strip', '#E9C79A', 7], ['dot', G, 10], ['dot', '#B9772E', 7]] },
+  'ginger-chicken-stir-fry': { vessel: 'plate', base: '#EBCB88', bits: [['slice', '#D79A58', 8], ['strip', '#F6E2A0', 9], ['strip', G, 5]] },
+  'green-papaya-salad': { vessel: 'plate', base: '#E3EBC0', bits: [['noodle', '#D3E3A0', 8], ['strip', O, 7], ['ring', R, 3], ['dot', P, 9]] },
+  'nom-krok-coconut-rice-cakes': { vessel: 'plate', base: '#4A4640', bits: [['ball', W, 7], ['dot', G, 9]] },
+  'fried-bananas': { vessel: 'plate', base: W, bits: [['slice', '#D9932F', 7], ['dot', '#FBEBC0', 14]] },
+  'pumpkin-custard': { vessel: 'plate', base: '#E48A2C', bits: [['mound', '#F6D67E', 1], ['strip', D, 3]] },
+  'nom-plae-ai-palm-sugar-rice-balls': { vessel: 'leaf', base: '#5E9150', bits: [['ball', W, 7]] },
+  'tuk-kralok-fruit-shake': { vessel: 'glass', base: '#F2A63B', bits: [['ball', '#FFF3CF', 4], ['leaf', G, 1]] },
+};
+const BY_CATEGORY: Record<string, Art> = {
+  main: { vessel: 'bowl', base: P, bits: [['slice', '#F0D8A8', 6], ['leaf', G, 4]] },
+  rice: { vessel: 'bowl', base: W, bits: [['mound', '#FFFFFF', 1], ['leaf', G, 3]] },
+  noodle: { vessel: 'bowl', base: '#E8CF96', bits: [['noodle', W, 9], ['dot', G, 8]] },
+  soup: { vessel: 'bowl', base: '#B9A03F', bits: [['cube', O, 4], ['leaf', D, 5]] },
+  curry: { vessel: 'bowl', base: '#CF6A2A', bits: [['cube', Y, 5], ['slice', '#F0C08A', 4]] },
+  'stir-fried': { vessel: 'plate', base: '#E9D9A6', bits: [['strip', G, 8], ['slice', P, 6]] },
+  grilled: { vessel: 'plate', base: W, bits: [['stick', B, 4], ['leaf', G, 3]] },
+  snack: { vessel: 'plate', base: W, bits: [['ball', Y, 6]] },
+  dessert: { vessel: 'leaf', base: '#5E9150', bits: [['ball', '#F5E3B0', 6]] },
+  drink: { vessel: 'glass', base: '#CFE08A', bits: [['ball', W, 4]] },
+};
+
+const CLOTH: Record<string, string> = {
+  main: '#A83226', rice: '#D99A1E', noodle: '#2F4470', soup: '#3E7C59', curry: '#C2571F', 'stir-fried': '#A83226',
+  grilled: '#2F4470', snack: '#D99A1E', dessert: '#B8567A', drink: '#3E7C59',
+};
+export const clothFor = (category: string) => CLOTH[category] ?? '#3E7C59';
+
+function seeded(text: string) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+
+function Bit({ shape, color, angle }: { shape: Shape; color: string; angle: number }) {
+  const edge = { stroke: '#1d2a20', strokeOpacity: 0.16, strokeWidth: 1.2 };
+  switch (shape) {
+    case 'dot': return <circle r="3.2" fill={color} />;
+    case 'slice': return <ellipse rx="15" ry="9" fill={color} {...edge} />;
+    case 'cube': return <rect x="-9" y="-9" width="18" height="18" rx="4" fill={color} {...edge} />;
+    case 'leaf': return <g><path d="M-16 0Q0-13 17 0Q0 13-16 0Z" fill={color} /><path d="M-14 0H15" stroke="#fff" strokeOpacity=".35" /></g>;
+    case 'strip': return <path d="M-14 2Q0-7 14 2" stroke={color} strokeWidth="4.5" fill="none" strokeLinecap="round" />;
+    case 'noodle': return <path d="M-34 6Q-14-18 4 2T36-4M-32 12Q-10-10 6 8T34 4M-30 0Q-12-22 6-5T34-11" stroke={color} strokeWidth="4" fill="none" strokeLinecap="round" />;
+    case 'ring': return <g><circle r="12" fill={color} {...edge} /><circle r="8" fill="#fff" fillOpacity=".38" /></g>;
+    case 'ball': return <g><circle r="13.5" fill={color} {...edge} /><circle cx="-4" cy="-4" r="3.6" fill="#fff" fillOpacity=".6" /></g>;
+    case 'mound': return <g><circle r="33" fill={color} {...edge} /><path d="M-18-8q8-10 18-8M-20 8q6 14 22 12" stroke="#1d2a20" strokeOpacity=".12" strokeWidth="2" fill="none" /></g>;
+    case 'stick': return <g transform={`rotate(${-angle})`}><path d="M-66 0H66" stroke="#D9BE85" strokeWidth="3" strokeLinecap="round" />{[-36, -14, 8, 30].map((x) => <rect key={x} x={x} y="-8" width="19" height="16" rx="6" fill={color} {...edge} />)}</g>;
+    case 'fish': return <g transform={`rotate(${-angle - 18})`}><path d="M-52 0Q-16-30 34-5L58-20V20L34 5Q-16 30-52 0Z" fill={color} {...edge} /><path d="M-14-14L-6 14M2-13L10 12M18-9L24 8" stroke="#5B3519" strokeWidth="3" /><circle cx="-38" cy="-3" r="3" fill="#1d2a20" /></g>;
+  }
+}
+
+export function BowlArt({ slug, category, className }: { slug: string; category: string; className?: string }) {
+  const art = ART[slug] ?? BY_CATEGORY[category] ?? BY_CATEGORY.main;
+  const random = seeded(slug);
+  const inner = art.vessel === 'plate' ? 68 : art.vessel === 'glass' ? 50 : 66;
+  let order = 0;
+  return (
+    <svg viewBox="0 0 200 200" className={className} aria-hidden="true" focusable="false">
+      <ellipse cx="104" cy="110" rx={art.vessel === 'glass' ? 64 : 88} ry={art.vessel === 'glass' ? 62 : 84} fill="#1d2a20" opacity=".2" />
+      {art.vessel === 'leaf' ? (
+        <g>
+          <path d="M100 8L124 26Q160 24 172 50L192 76Q196 104 180 124Q178 160 148 170L122 190Q96 196 76 178Q40 178 28 150L10 122Q6 94 22 76Q24 40 54 30L78 12Z" fill="#2F6239" />
+          <circle cx="100" cy="100" r="75" fill="#4C8A46" />
+        </g>
+      ) : art.vessel === 'glass' ? (
+        <g><circle cx="100" cy="100" r="61" fill="#E7EFE6" /><circle cx="100" cy="100" r="61" fill="none" stroke="#9DB3A5" strokeWidth="3" /></g>
+      ) : (
+        <g>
+          <circle cx="100" cy="100" r="88" fill="#FFFDF5" />
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#1d2a20" strokeOpacity=".14" strokeWidth="1.5" />
+          <circle cx="100" cy="100" r="81" fill="none" stroke="#2F4470" strokeWidth="2.5" strokeDasharray={art.vessel === 'bowl' ? '7 5' : undefined} strokeOpacity=".75" />
+        </g>
+      )}
+      <circle cx="100" cy="100" r={inner} fill={art.base} />
+      <circle cx="100" cy="100" r={inner} fill="none" stroke="#1d2a20" strokeOpacity=".18" strokeWidth="3" />
+      {art.bits.flatMap(([shape, color, count], layer) =>
+        Array.from({ length: count }, (_, i) => {
+          // Sunflower spacing spreads pieces evenly without a visible grid.
+          const n = order++;
+          const wide = shape === 'noodle' ? 0.42 : shape === 'stick' ? 0 : count === 1 ? 0 : 0.74;
+          const reach = inner * wide * Math.sqrt((i + 0.6) / count);
+          const theta = n * 2.39996 + layer * 0.8 + random() * 0.5;
+          const x = 100 + reach * Math.cos(theta);
+          const y = shape === 'stick' ? 100 + (i - (count - 1) / 2) * 25 : 100 + reach * Math.sin(theta);
+          const angle = Math.round(random() * 360);
+          return <g key={n} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle})`}><Bit shape={shape} color={color} angle={angle} /></g>;
+        }))}
+    </svg>
+  );
+}

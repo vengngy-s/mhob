@@ -1,0 +1,66 @@
+import { lazy, Suspense, useEffect } from 'react';
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { useI18n } from './lib/i18n';
+import { Home } from './pages/Home';
+import { Library } from './pages/Library';
+import { Food } from './pages/Food';
+import { Today } from './pages/Today';
+
+const Admin = lazy(() => import('./pages/admin/Admin'));
+
+function Header() {
+  const { t, lang, setLang } = useI18n();
+  const nav = ({ isActive }: { isActive: boolean }) =>
+    `py-2 font-semibold underline-offset-8 decoration-2 decoration-turmeric hover:underline ${isActive ? 'underline' : ''}`;
+  return (
+    <header className="bg-leaf text-rice">
+      <div className="page flex flex-wrap items-center gap-x-7 gap-y-0 py-2">
+        <Link to="/" className="flex items-baseline gap-2 py-1 font-display text-2xl" aria-label="Mhob">
+          <span lang="km" className="leading-[1.8]">ម្ហូប</span><span lang="en" className="text-xl">Mhob</span>
+        </Link>
+        <div className="order-2 ml-auto flex gap-1 rounded-lg bg-[#153726] p-1 sm:order-3" role="group" aria-label="Language">
+          {(['km', 'en'] as const).map((l) => (
+            <button key={l} lang={l} onClick={() => setLang(l)} aria-pressed={lang === l}
+              className={`min-h-9 rounded-md px-3 text-[0.95rem] leading-normal font-semibold ${lang === l ? 'bg-rice text-leaf' : 'text-rice'}`}>
+              {l === 'km' ? 'ខ្មែរ' : 'English'}
+            </button>
+          ))}
+        </div>
+        <nav className="order-3 flex w-full gap-6 sm:order-2 sm:w-auto">
+          <NavLink to="/today" className={nav}>{t('today')}</NavLink>
+          <NavLink to="/food" end className={nav}>{t('library')}</NavLink>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function NotFound() {
+  const { t } = useI18n();
+  return <div className="page py-20"><h1 className="text-3xl">{t('notFound')}</h1><Link to="/food" className="btn btn-main mt-6">{t('seeAll')}</Link></div>;
+}
+
+export function App() {
+  const { t } = useI18n();
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-turmeric focus:p-3">{t('skip')}</a>
+      <Header />
+      <main id="main" className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/food" element={<Library />} />
+          <Route path="/food/:slug" element={<Food key={pathname} />} />
+          <Route path="/today" element={<Today />} />
+          <Route path="/admin/*" element={<Suspense fallback={<p className="page py-20">{t('loading')}…</p>}><Admin /></Suspense>} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <footer className="mt-20 border-t border-line">
+        <p className="page py-8 text-stem">{t('footer')}</p>
+      </footer>
+    </div>
+  );
+}
