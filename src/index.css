@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+/* Khmer letters only, so English text keeps its own fonts. */
+@font-face {
+  font-family: 'Khmer OS Muol Light';
+  src: url('./fonts/KhmerOSmuollight.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Khmer OS Siemreap';
+  src: url('./fonts/KhmerOSsiemreap.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+
 @theme {
   --color-rice: #fbf5e4;
   --color-husk: #efe5c8;
@@ -10,8 +24,8 @@
   --color-stem: #56624f;
   --color-turmeric: #efb02e;
   --color-chilli: #a83226;
-  --font-sans: 'Hanken Grotesk Variable', 'Noto Sans Khmer Variable', sans-serif;
-  --font-display: 'Young Serif', 'Moul', serif;
+  --font-sans: 'Hanken Grotesk Variable', 'Khmer OS Siemreap', sans-serif;
+  --font-display: 'Young Serif', 'Khmer OS Muol Light', serif;
 }
 
 @layer base {

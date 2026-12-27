@@ -20,8 +20,6 @@
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^6.0.1",
-    "@fontsource-variable/noto-sans-khmer": "^6.0.0",
-    "@fontsource/moul": "^6.0.0",
     "@fontsource/young-serif": "^6.0.1",
     "@neondatabase/serverless": "^1.2.2",
     "better-auth": "^1.7.32",
