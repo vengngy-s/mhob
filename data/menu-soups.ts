@@ -21,6 +21,9 @@ const SOUR: Row[] = [WATER, ['ស្លឹកគ្រៃ', 'Lemongrass', 3, 'st
 
 const BALLS: Text = ['លាយសាច់ជ្រូកជាមួយម្រេច រួចមូលជាដុំតូចៗ។', 'Mix the pork with the pepper and roll it into small balls.'];
 const BOIL_BALLS: Text = ['ដាំទឹកឱ្យពុះ ដាក់ខ្ទឹមស និងសាច់ ស្ងោរ 6 នាទី រហូតដល់ឆ្អិន។', 'Boil the water, add the garlic and pork balls, and cook for 6 minutes, until cooked through.'];
+// The menu lists ហៃប៊ី and យូហ៊ឺ (dried shrimp and dried squid) for the first three soups.
+const DRIED: Row[] = [['បង្គាក្រៀម', 'Dried shrimp', 2, 'tbsp', 'លាងទឹក', 'rinsed'], ['មឹកក្រៀម', 'Dried squid', 1, 'piece', 'តូច លាងទឹក កាត់ជាបន្ទះ', 'small, rinsed and cut into strips']];
+const BOIL_DRIED: Text = ['ដាំទឹកឱ្យពុះ ដាក់ខ្ទឹមស បង្គាក្រៀម មឹកក្រៀម និងសាច់ ស្ងោរ 6 នាទី រហូតដល់សាច់ឆ្អិន។', 'Boil the water, add the garlic, dried shrimp, dried squid and pork balls, and cook for 6 minutes, until the pork is cooked through.'];
 const TOP: Text = ['រោយស្លឹកខ្ទឹម រួចបិទភ្លើង។', 'Add the spring onion and turn off the heat.'];
 const BOIL_CHICKEN: Text = ['ដាំទឹកឱ្យពុះ ដាក់គល់ស្លឹកគ្រៃដំ សាច់មាន់ និងអំបិល។', 'Boil the water, then add the smashed lemongrass, chicken and salt.'];
 const SEASON: Text = ['ដាក់ទឹកត្រី និងស្ករ រួចបិទភ្លើង។', 'Add the fish sauce and sugar, then turn off the heat.'];
@@ -31,14 +34,14 @@ const NO_CHILI: Text = ['បើធ្វើសម្រាប់ក្មេង 
 interface Dish { km: string; en: string; about: Text; tags: string[]; spicy: number; cook: number; rows: Row[]; steps: Text[]; tip?: Text }
 const DISHES: Dish[] = [
   { km: 'ស្ងោរត្រឡាច', en: 'Winter melon soup', about: ['ស៊ុបថ្លា មានត្រឡាច ការ៉ុត និងសាច់ជ្រូកចិញ្ច្រាំមូល។', 'A clear soup of winter melon, carrot and small pork balls.'], tags: ['sngor tralach'], spicy: 0, cook: 25,
-    rows: [['ត្រឡាច', 'Winter melon', 500, 'g', 'ចិតសំបក ហាន់ជាដុំ', 'peeled, cut into chunks'], ['ការ៉ុត', 'Carrot', 1, 'piece', 'ហាន់ជាកង់', 'sliced'], PORK, ...clear(true)],
-    steps: [BALLS, BOIL_BALLS, ['ដាក់ត្រឡាច ការ៉ុត ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 12 នាទី រហូតដល់ទន់។', 'Add the winter melon, carrot, fish sauce, salt and sugar and cook for 12 minutes, until soft.'], TOP] },
+    rows: [['ត្រឡាច', 'Winter melon', 500, 'g', 'ចិតសំបក ហាន់ជាដុំ', 'peeled, cut into chunks'], ['ការ៉ុត', 'Carrot', 1, 'piece', 'ហាន់ជាកង់', 'sliced'], PORK, ...clear(true), ...DRIED],
+    steps: [BALLS, BOIL_DRIED, ['ដាក់ត្រឡាច ការ៉ុត ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 12 នាទី រហូតដល់ទន់។', 'Add the winter melon, carrot, fish sauce, salt and sugar and cook for 12 minutes, until soft.'], TOP] },
   { km: 'ស្ងោរស្ពៃ', en: 'Leafy greens soup', about: ['ស៊ុបថ្លា ងាយធ្វើ មានស្ពៃ និងសាច់ជ្រូកចិញ្ច្រាំមូល។', 'A simple clear soup of leafy greens and small pork balls.'], tags: ['sngor spey', 'quick'], spicy: 0, cook: 15,
-    rows: [['ស្ពៃក្រញ៉ាញ់', 'Leafy greens (spey kranhanh)', 400, 'g', 'ហាន់ជាកង់', 'cut into pieces'], PORK, ...clear(true)],
-    steps: [BALLS, BOIL_BALLS, ['ដាក់ស្ពៃ ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 3 នាទី។', 'Add the greens, fish sauce, salt and sugar and cook for 3 minutes.'], TOP] },
+    rows: [['ស្ពៃក្រញ៉ាញ់', 'Leafy greens (spey kranhanh)', 400, 'g', 'ហាន់ជាកង់', 'cut into pieces'], PORK, ...clear(true), ...DRIED],
+    steps: [BALLS, BOIL_DRIED, ['ដាក់ស្ពៃ ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 3 នាទី។', 'Add the greens, fish sauce, salt and sugar and cook for 3 minutes.'], TOP] },
   { km: 'ស្ងោរម្រះ', en: 'Bitter melon soup', about: ['ស៊ុបថ្លា រសល្វីងតិចៗ មានម្រះ មីសួ និងសាច់ជ្រូកចិញ្ច្រាំមូល។', 'A clear, gently bitter soup with glass noodles and small pork balls.'], tags: ['sngor mreah', 'bitter gourd'], spicy: 0, cook: 25,
-    rows: [['ម្រះ', 'Bitter melon', 400, 'g', 'យកគ្រាប់ចេញ ហាន់ជាកង់', 'seeds removed, sliced'], ['មីសួ', 'Glass noodles', 50, 'g', 'ត្រាំទឹកឱ្យទន់', 'soaked until soft'], PORK, ...clear(true)],
-    steps: [BALLS, BOIL_BALLS, ['ដាក់ម្រះ ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 9 នាទី រួចដាក់មីសួ ស្ងោរ 3 នាទីទៀត។', 'Add the bitter melon, fish sauce, salt and sugar and cook for 9 minutes. Add the glass noodles and cook for 3 more minutes.'], TOP] },
+    rows: [['ម្រះ', 'Bitter melon', 400, 'g', 'យកគ្រាប់ចេញ ហាន់ជាកង់', 'seeds removed, sliced'], ['មីសួ', 'Glass noodles', 50, 'g', 'ត្រាំទឹកឱ្យទន់', 'soaked until soft'], PORK, ...clear(true), ...DRIED],
+    steps: [BALLS, BOIL_DRIED, ['ដាក់ម្រះ ទឹកត្រី អំបិល និងស្ករ ស្ងោរ 9 នាទី រួចដាក់មីសួ ស្ងោរ 3 នាទីទៀត។', 'Add the bitter melon, fish sauce, salt and sugar and cook for 9 minutes. Add the glass noodles and cook for 3 more minutes.'], TOP] },
   { km: 'ស្ងោរស្ពៃកំប៉ុង', en: 'Canned pickled greens soup', about: ['ស៊ុបរសប្រៃជូរតិចៗ មានស្ពៃកំប៉ុង និងសាច់ជ្រូកចិញ្ច្រាំមូល។', 'A lightly salty, sour soup of canned pickled greens and small pork balls.'], tags: ['sngor spey kampong', 'pickled'], spicy: 0, cook: 20,
     rows: [['ស្ពៃកំប៉ុង', 'Canned pickled greens', 300, 'g', 'លាងទឹក ហាន់', 'rinsed and cut'], PORK, ...clear(false)],
     steps: [BALLS, BOIL_BALLS, ['ដាក់ស្ពៃកំប៉ុង និងស្ករ ស្ងោរ 10 នាទី រួចភ្លក់ ហើយដាក់ទឹកត្រីតាមចំណូលចិត្ត។', 'Add the pickled greens and sugar and cook for 10 minutes. Taste, then add fish sauce as needed.'], TOP],
