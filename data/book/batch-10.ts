@@ -1,14 +1,4 @@
 export default `
-140|ដំណាប់ស្វាយល្ហួត|Candied half-ripe mango|dessert|S|damnab svay,mango,candied|0|60|40|12|medium
-ស្វាយហាន់សរសៃ កូរទឹកស្ករឱ្យស្អិតថ្លា ទុកញ៉ាំលេង។ // Strips of half-ripe mango cooked in syrup until clear and chewy.
-= Half-ripe mango:1.5 kg; Sugar:700 g; Salt:1.5 tsp; Food-grade alum:0.5 tsp; Water:300 ml
-បកសំបកស្វាយ ហាន់ជាសរសៃវែងៗ ច្របាច់ជាមួយអំបិល រួចចាក់ទឹកជូរចោល។ // Peel the mango, cut it into long strips, rub with the salt and pour off the sour juice.
-ត្រាំក្នុងទឹក 2 លីត្រ លាយសាច់ជូរ 30 នាទី លាងទឹកឱ្យស្អាត ច្របាច់ និងហាល ឬសម្ងួត។ // Soak for 30 minutes in 2 liters of water with the alum, rinse very well, squeeze and leave to dry.
-ដាំស្ករជាមួយទឹកឱ្យពុះ ដាក់ស្វាយ 5 នាទី រួចស្រង់ចេញ។ // Boil the sugar and water, add the mango for 5 minutes and lift it out.
-ដាំទឹកស្ករបន្ត 10 នាទី ឱ្យស្អិត ដាក់ស្វាយវិញ កូរលើភ្លើងតិច 20 នាទី រហូតដល់ដាច់ទឹក រួចទុកឱ្យត្រជាក់។ // Boil the syrup for 10 more minutes until sticky, return the mango and stir over low heat for 20 minutes, until almost dry. Cool.
-! ប្រើតែសាច់ជូរសម្រាប់អាហារ។ ទុកដំណាប់ក្នុងកែវបិទជិត ក្នុងទូទឹកកក។ // Use only food-grade alum. Keep the sweets in a closed jar in the fridge.
-@ plate FFF9EA strip EFA82E 12, dot FBE3A0 8
-
 140|ដំណាប់ប៉េងប៉ោះ|Candied tomatoes|dessert|S|damnab pengpoh,tomato,candied|0|150|45|10|medium
 ប៉េងប៉ោះត្រាំទឹកកំបោរ រួចកូរទឹកស្ករឱ្យស្រួយខាងក្រៅ។ // Small tomatoes firmed in limewater and cooked slowly in syrup until glossy.
 = Tomato:1 kg:small, just ripe; Sugar:500 g; Limewater (food grade):1.5 l; Food-grade alum:0.25 tsp; Water:250 ml

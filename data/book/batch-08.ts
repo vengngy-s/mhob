@@ -116,15 +116,6 @@ export default `
 ! សៀវភៅប្រើត្រីឆៅច្របាច់ក្រូចឆ្មារ។ ត្រីទន្លេឆៅអាចមានប៉ារ៉ាស៊ីតថ្លើម ដូច្នេះត្រូវចម្អិនឱ្យឆ្អិនជានិច្ច។ // The book uses raw fish in lime juice. Raw river fish can carry liver flukes, so always cook it.
 @ plate EEF0D0 slice FFFFFF 7, noodle F7F1DE 4, leaf 4C8A46 6, dot E3B873 9
 
-124|ញាំស្វាយល្ហួត|Half-ripe mango salad with smoked fish|main|LD|nhoam svay,mango salad,smoked fish|0|25|20|4
-ស្វាយចិតស្ដើង ញាំជាមួយសាច់ជ្រូក បង្គាក្រៀម និងត្រីឆ្អើរ។ // Shaved half-ripe mango with pork belly, dried shrimp and smoked fish, topped with fried shallots.
-= Half-ripe mango:3 piece; Pork belly:200 g; Dried shrimp:3 tbsp:rinsed; Smoked fish:80 g:flesh only; Garlic:4 clove:thinly sliced; Shallot:4 piece:thinly sliced; Fish sauce:2 tbsp; Sugar:1.5 tbsp; Salt:0.25 tsp; Cooking oil:2 tbsp
-ស្ងោរសាច់ជ្រូក 20 នាទី ឱ្យឆ្អិនល្អ រួចហាន់ជាសរសៃតូចៗ។ // Boil the pork for 20 minutes, until cooked through, and cut it into thin strips.
-បុកបង្គាក្រៀម និងត្រីឆ្អើរឱ្យបែកល្មម។ ចៀនខ្ទឹមឱ្យលឿង។ // Pound the dried shrimp and smoked fish roughly. Fry the garlic and shallots until golden.
-បកសំបកស្វាយ ហាន់ជាសរសៃស្ដើងៗ។ // Peel the mango and shave it into fine strips.
-ច្របល់ទាំងអស់ជាមួយទឹកត្រី ស្ករ និងអំបិល រួចរោយខ្ទឹមចៀន។ // Toss everything with the fish sauce, sugar and salt and scatter with the fried garlic and shallots.
-@ plate F2E8A8 strip EFC83A 10, slice E3BFA6 4, dot E8825A 6, dot 8A4B26 5
-
 125|ញាំក្បាលត្រីសណ្ដាយ|Catfish head salad with lemongrass|main|LD|nhoam kbal trey,catfish,lemongrass|0|30|25|4
 សាច់ក្បាលត្រីសណ្ដាយស្ងោរ ញាំជាមួយស្លឹកគ្រៃ ជីរ និងសណ្ដែកដី។ // The rich meat of a boiled catfish head tossed with lemongrass, herbs, bean sprouts and peanuts.
 = Catfish head:1 kg:cleaned; Lemongrass:3 stalk:thinly sliced; Garlic:4 clove:thinly sliced; Shallot:4 piece:thinly sliced; Fresh herbs:1 bunch; Bean sprouts:250 g; Roasted peanuts:5 tbsp:crushed; Cucumber:2 piece:thinly sliced; Lime juice:3 tbsp; Fish sauce:2 tbsp; Sugar:2 tbsp; Salt:0.25 tsp; Prahok (fermented fish):1 tbsp; Water:80 ml; Cooking oil:2 tbsp
@@ -160,15 +151,6 @@ export default `
 ច្របល់កំពឹស ជីរ សណ្ដែកបណ្ដុះ ខ្ទឹមស និងខ្ទឹមក្រហម ជាមួយទឹកជ្រលក់។ // Toss the shrimp, herbs, bean sprouts, garlic and shallots with the dressing.
 រោយសណ្ដែកដី និងវ៉ាន់ស៊ុយ។ // Top with the peanuts and coriander.
 @ plate F0EDCB strip E8703E 10, noodle FFF9EA 5, leaf 4C8A46 6, dot E3B873 6
-
-127|ញាំប្រោះស្វា|Proh sva leaf salad with pork and coconut|main|LD|nhoam proh,salad,herb leaves|0|25|25|4
-ស្លឹកប្រោះស្វាហាន់ឆ្មារ ញាំជាមួយសាច់ជ្រូក បង្គាក្រៀម និងដូងលីង។ // Finely shredded leaves of the local herb proh sva, with pork, dried shrimp and toasted coconut.
-= Proh sva leaves:200 g:thinly sliced; Pork belly:200 g; Dried shrimp:4 tbsp:rinsed; Grated coconut:60 g; Lime juice:3 tbsp; Fish sauce:2 tbsp; Sugar:1.5 tbsp; Salt:0.25 tsp; Garlic:5 clove:thinly sliced; Cooking oil:1 tbsp
-ស្ងោរសាច់ជ្រូក 20 នាទី ឱ្យឆ្អិនល្អ រួចហាន់ស្ដើងៗ។ // Boil the pork for 20 minutes, until cooked through, and slice it thinly.
-បុកបង្គាក្រៀម លីងដូងកោសឱ្យលឿង និងចៀនខ្ទឹមសឱ្យស្រួយ។ // Pound the dried shrimp, toast the coconut until golden and fry the garlic until crisp.
-ច្របល់ស្លឹកប្រោះស្វា សាច់ បង្គាក្រៀម និងដូង ជាមួយទឹកក្រូចឆ្មារ ទឹកត្រី ស្ករ និងអំបិល។ // Toss the leaves, pork, dried shrimp and coconut with the lime juice, fish sauce, sugar and salt.
-រោយខ្ទឹមសចៀនពីលើ។ // Scatter the fried garlic on top.
-@ plate E3EBC0 strip 2F6239 11, slice E3BFA6 5, dot D9B07A 9, dot E8825A 5
 
 127|ញាំស្ដៅ|Neem salad with pork and cucumber|main|LD|nhoam sdao,neem salad,bitter|0|25|30|4
 ស្ដៅស្រុះ ញាំជាមួយសាច់ជ្រូក ត្រសក់ និងអំពិលទុំ។ // Blanched neem shoots with pork, cucumber and dried shrimp in a tamarind dressing, pleasantly bitter.
