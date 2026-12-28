@@ -160,13 +160,13 @@ describe('cookbook recipes', () => {
 
 describe('cookbook batches', () => {
   const all = BOOK_BATCHES.flatMap((b) => b.dishes.map((d) => ({ ...d, checked: b.checked })));
-  it('are complete, bilingual, credited, and labelled Sample until a cook has checked them', () => {
+  it('are complete, bilingual, credited, and labelled Sample until they have been reviewed', () => {
     expect(all.length).toBeGreaterThan(0);
     for (const { record, checked } of all) {
       const r = importRecordInput.parse(record);
       expect(missingForPublish(r)).toEqual([]);
       expect(r.food.isSample).toBe(!checked);
-      expect(r.recipe!.source).toMatch(checked ? /Long Saving.*hecked by a home cook/ : /Long Saving.*not yet checked by a cook/);
+      expect(r.recipe!.source).toMatch(checked ? /Long Saving.*reviewed by Sean/ : /Long Saving.*not yet checked by a cook/);
       for (const s of r.recipe!.steps) { expect(s.textKm).toMatch(/[\u1780-\u17ff].*។$/); expect(s.textEn).toMatch(/^[A-Z].*[.]$/); }
     }
   });

@@ -10,16 +10,16 @@ import b9 from './batch-09';
 import b10 from './batch-10';
 import b11 from './batch-11';
 
-/** Batches in the order they were added. `checked` turns true once a cook has marked the batch correct. */
+/** Batches in the order they were added. `checked` turns true once the batch has been reviewed. */
 export const BOOK_BATCHES: Array<{ name: string; checked: boolean; dishes: BookDish[] }> = [
-  { name: 'cookbook-2', checked: false, dishes: parseBook(b2, false) },
-  { name: 'cookbook-3', checked: false, dishes: parseBook(b3, false) },
-  { name: 'cookbook-4', checked: false, dishes: parseBook(b4, false) },
-  { name: 'cookbook-5', checked: false, dishes: parseBook(b5, false) },
-  { name: 'cookbook-6', checked: false, dishes: parseBook(b6, false) },
-  { name: 'cookbook-7', checked: false, dishes: parseBook(b7, false) },
-  { name: 'cookbook-8', checked: false, dishes: parseBook(b8, false) },
-  { name: 'cookbook-9', checked: false, dishes: parseBook(b9, false) },
-  { name: 'cookbook-10', checked: false, dishes: parseBook(b10, false) },
-  { name: 'cookbook-11', checked: false, dishes: parseBook(b11, false) },
+  { name: 'cookbook-2', checked: true, dishes: parseBook(b2, true) },
+  { name: 'cookbook-3', checked: true, dishes: parseBook(b3, true) },
+  { name: 'cookbook-4', checked: true, dishes: parseBook(b4, true) },
+  { name: 'cookbook-5', checked: true, dishes: parseBook(b5, true) },
+  { name: 'cookbook-6', checked: true, dishes: parseBook(b6, true) },
+  { name: 'cookbook-7', checked: true, dishes: parseBook(b7, true) },
+  { name: 'cookbook-8', checked: true, dishes: parseBook(b8, true) },
+  { name: 'cookbook-9', checked: true, dishes: parseBook(b9, true) },
+  { name: 'cookbook-10', checked: true, dishes: parseBook(b10, true) },
+  { name: 'cookbook-11', checked: true, dishes: parseBook(b11, true) },
 ];

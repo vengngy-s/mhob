@@ -7,7 +7,7 @@
  */
 import type { ImportRecordInput } from '../../shared/schemas';
 import type { Meal } from '../../shared/meals';
-import { COOKBOOK_NEW_SOURCE, COOKBOOK_SOURCE } from '../../shared/sources';
+import { COOKBOOK_NEW_SOURCE, COOKBOOK_REVIEWED_SOURCE } from '../../shared/sources';
 import { UNITS, type Unit } from '../../shared/units';
 import { CATEGORIES } from '../../shared/sample';
 import { NOTES, PANTRY } from './pantry';
@@ -40,7 +40,7 @@ export function parseBook(text: string, checked: boolean): BookDish[] {
         food: { nameKm: km, nameEn: en, descriptionKm: about[0], descriptionEn: about[1], categorySlug: slug, mealTypes: [...meals].map((m) => MEAL[m] ?? fail(`${en}: meal ${m}`)), spiciness: Number(spicy), tags: tags.split(',').map((t) => t.trim()), isSample: !checked },
         category: { slug, nameKm, nameEn },
         recipe: { nameKm: '', nameEn: '', prepMinutes: Number(prep), cookMinutes: Number(cook), servings: Number(serves), difficulty: (level || 'easy') as 'easy' | 'medium' | 'hard', tipsKm: tip?.[0], tipsEn: tip?.[1],
-          source: checked ? COOKBOOK_SOURCE : COOKBOOK_NEW_SOURCE, ingredients, steps: steps.map(([textKm, textEn]) => ({ textKm, textEn })) },
+          source: checked ? COOKBOOK_REVIEWED_SOURCE : COOKBOOK_NEW_SOURCE, ingredients, steps: steps.map(([textKm, textEn]) => ({ textKm, textEn })) },
       },
     };
   });
