@@ -51,6 +51,47 @@
     background-size: 22px 22px;
   }
   .krama-soft { --thread: color-mix(in srgb, var(--cloth) 20%, transparent); }
+  /* Header. Sizes are in units of the original picture: see Header.tsx. */
+  .site-header { --u: 0.6px; position: relative; padding: calc(68 * var(--u)) 0.5rem 0.75rem; color: var(--color-rice); overflow: hidden; }
+  .bar { position: relative; max-width: 100rem; margin-inline: auto; filter: drop-shadow(0 3px 5px rgb(29 42 32 / 0.16)); }
+  .bar-green { position: relative; display: flex; align-items: center; height: calc(92 * var(--u)); background: linear-gradient(#1b5a2f, #17472a); border-top: 1px solid #e0c88a; border-radius: 0.8rem 0.8rem 0 0; }
+  .brand { position: relative; display: flex; align-items: center; gap: 0.6rem; margin-left: calc(68 * var(--u)); font-family: var(--font-display); }
+  .brand-logo { width: calc(74 * var(--u)); height: calc(74 * var(--u)); }
+  .bar-tools { position: absolute; top: 0; right: 0.6rem; z-index: 2; display: flex; align-items: center; gap: 0.6rem; height: calc(92 * var(--u)); }
+  .bar-nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.1rem; padding: 0.3rem 0.75rem 0.45rem; background: #fdf4d8; border-top: 4px solid #f8c40c; border-radius: 0 0 0.8rem 0.8rem; color: var(--color-leaf); font-size: 0.95rem; }
+  .art-leaf { position: absolute; left: calc(-10 * var(--u)); bottom: 0; height: calc(162 * var(--u)); }
+  .art-angkor { position: absolute; left: calc(128 * var(--u)); bottom: 100%; height: calc(64 * var(--u)); }
+  .art-curve, .art-basket-curve, .art-basket { display: none; }
+  /* Beside the menu the flower would cover the buttons, so small screens show only the leaves above the bar. */
+  .art-flower { position: absolute; right: calc(-10 * var(--u)); top: calc(-71 * var(--u)); height: calc(162 * var(--u)); clip-path: inset(0 0 calc(91 * var(--u)) 0); }
+  @media (width < 22.5rem) { .bar-nav { gap: 0 0.7rem; padding-inline: 0.25rem; font-size: 0.86rem; } }
+  @media (width >= 48rem) {
+    .site-header { --u: 0.72px; }
+    .bar-nav { gap: 0 2.25rem; font-size: 1.05rem; }
+    .art-flower { clip-path: none; }
+    .bar-tools { right: calc(166 * var(--u)); }
+  }
+  @media (width >= 60rem) {
+    .art-basket { display: block; position: absolute; right: calc(13.5rem + 150 * var(--u)); bottom: 0; height: calc(162 * var(--u)); }
+  }
+  @media (width >= 80rem) {
+    .bar { display: flex; height: calc(92 * var(--u)); background: linear-gradient(#1b5a2f, #17472a); border-top: 1px solid #e0c88a; border-radius: 0.8rem; }
+    .bar-green { flex-shrink: 0; height: 100%; background: none; border: 0; }
+    .bar-nav { flex: 1; flex-wrap: nowrap; align-items: center; gap: 1.35rem; padding: 0; border: 0; border-radius: 0; font-size: 1rem; }
+    .bar-nav > a { margin-inline: 0; }
+    .art-basket { display: none; }
+    .art-curve, .art-basket-curve { display: block; align-self: flex-end; }
+    .art-curve { height: calc(91 * var(--u)); margin-left: calc(-18 * var(--u)); }
+    .art-basket-curve { height: calc(162 * var(--u)); margin-right: calc(-14 * var(--u)); }
+    .bar-tools { position: relative; right: 0; height: 100%; margin-right: calc(168 * var(--u)); }
+  }
+  @media (width >= 90rem) {
+    .site-header { --u: 0.8px; }
+    .bar-nav { gap: 1.6rem; font-size: 1.05rem; }
+  }
+  @media (width >= 96rem) {
+    .bar-nav { gap: 2rem; font-size: 1.1rem; }
+  }
   .page { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem;
