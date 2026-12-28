@@ -101,6 +101,7 @@ export const COMMONS_PHOTOS: Array<[slug: string, path: string, width: number, a
   ['fried-fish-with-tamarind-sauce', 'b/b8/Snapper_with_Tamarindsauce_%283677835199%29.jpg', 1152, 'nakhon100', 'CC BY 2.0'],
   ['sweet-corn-in-coconut-milk', '5/5f/Ch%C3%A8_B%E1%BA%AFp.jpg', 4928, 'Zxcvasdfqwer888', 'CC BY-SA 3.0'],
   ['stir-fried-morning-glory', '4/46/DFC_2102_Crispy_fried_pork_stir-fried_with_vibrant_morning_glory_and_chili_peppers_glistening_with_savory_sauce.jpg', 5568, 'PattayaPatrol', 'CC BY-SA 4.0'],
+  ['tuk-kralok-fruit-shake', 'c/c3/Mango_Banana_Smoothie.jpg', 3000, 'Irma Sakul', 'CC BY-SA 4.0'],
 ];
 export const commonsKey = (path: string, width: number) => `commons:${width}:${path}`;
 
