@@ -56,6 +56,12 @@ const ART: Record<string, Art> = {
   'chicken-with-holy-basil': { vessel: 'plate', base: '#DDBB80', bits: [['slice', '#B9773A', 7], ['leaf', D, 8], ['strip', R, 5]] },
   'fried-fish-with-ginger-and-sweet-soybean': { vessel: 'plate', base: '#EAD9A8', bits: [['fish', '#C68A3E', 1], ['strip', '#F6E2A0', 10], ['dot', B, 9], ['strip', G, 4]] },
   'fried-fish-with-tamarind-sauce': { vessel: 'plate', base: '#D98B4A', bits: [['ring', '#A9CF86', 4], ['fish', '#B8742E', 1], ['strip', R, 4], ['leaf', G, 3]] },
+  'vietnamese-style-sour-soup': { vessel: 'bowl', base: '#EBCB8A', bits: [['slice', '#FFFFFF', 5], ['cube', Y, 4], ['slice', R, 3], ['strip', '#A9CF86', 5], ['leaf', G, 3]] },
+  'water-lily-sour-soup': { vessel: 'bowl', base: '#D8C49A', bits: [['strip', '#8A9A4E', 11], ['slice', '#B9C2C4', 4], ['strip', R, 3], ['leaf', G, 3]] },
+  'sour-chicken-soup-with-holy-basil': { vessel: 'bowl', base: '#CFC07A', bits: [['slice', '#D9A566', 5], ['ring', '#8FBF73', 5], ['leaf', D, 6]] },
+  'dried-fish-and-green-mango-soup': { vessel: 'bowl', base: '#EFE6C2', bits: [['slice', '#9A6236', 5], ['ball', Y, 3], ['strip', '#CFE08A', 9], ['dot', G, 7]] },
+  'tom-yum-chicken-soup': { vessel: 'bowl', base: '#E0773A', bits: [['slice', '#F0D3A6', 6], ['ball', '#E9DCC0', 4], ['slice', R, 3], ['leaf', G, 4]] },
+  'steamed-prahok-with-pork-and-egg': { vessel: 'bowl', base: '#EBC25A', bits: [['dot', '#A9673A', 16], ['strip', R, 5], ['dot', G, 9], ['mound', '#F3A32E', 1]] },
 };
 const BY_CATEGORY: Record<string, Art> = {
   main: { vessel: 'bowl', base: P, bits: [['slice', '#F0D8A8', 6], ['leaf', G, 4]] },
