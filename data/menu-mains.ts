@@ -19,7 +19,7 @@ const PEANUTS: Row = ['សណ្ដែកដី', 'Roasted peanuts', 3, 'tbsp', 
 
 interface Dish { km: string; en: string; about: Text; category: keyof typeof CATEGORIES; tags: string[]; spicy: number; cook: number; rows: Row[]; steps: Text[]; tip?: Text }
 const DISHES: Dish[] = [
-  { km: 'ខ', en: 'Braised pork with duck eggs', category: 'main', tags: ['kho', 'khor', 'caramel pork'], spicy: 0, cook: 50,
+  { km: 'ខ សាច់ជ្រូក', en: 'Braised pork with duck eggs', category: 'main', tags: ['kho', 'khor', 'caramel pork'], spicy: 0, cook: 50,
     about: ['សាច់ជ្រូកបីជាន់ និងពងទារំងាស់ជាមួយស្ករក្រហម ញ៉ាំជាមួយបាយក្ដៅៗ។', 'Pork belly and duck eggs simmered in a dark, sweet and salty gravy, served with hot rice.'],
     rows: [['សាច់ជ្រូកបីជាន់', 'Pork belly', 800, 'g'], ['ពងទា', 'Duck egg', 4, 'piece'], ['ស្ករក្រហម', 'Brown sugar', 3, 'tbsp'], garlic(5), ['ម្រេចខ្មៅ', 'Black pepper', 1, 'tsp', 'កិន', 'ground'], fishSauce(3), ['ទឹក', 'Water', 800, 'ml']],
     steps: [['ស្ងោរពងទា 10 នាទី រួចបកសំបក។ ហាន់សាច់ជាដុំ 3 ស.ម.។', 'Boil the eggs for 10 minutes and peel them. Cut the pork into 3 cm pieces.'], ['រំលាយស្ករលើភ្លើងតិច រហូតដល់ពណ៌ត្នោតចាស់។', 'Melt the sugar over low heat until dark brown.'],
