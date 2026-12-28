@@ -12,6 +12,40 @@
     <meta property="og:title" content="Mhob ម្ហូប">
     <meta property="og:description" content="រូបមន្តម្ហូបខ្មែរជាភាសាខ្មែរ និងអង់គ្លេស។ Khmer recipes in Khmer and English.">
     <meta property="og:image" content="/share.png"><!--/meta-->
+    <script>
+      // While an update spreads, a page can ask for a file that is not there yet (or no longer). Fetch it past the
+      // browser's own cache and reload, a few times at most, instead of leaving a blank page.
+      (function () {
+        var KEY = 'mhob-reload', busy = false;
+        function retry(url) {
+          if (busy) return;
+          busy = true;
+          try {
+            var last = JSON.parse(sessionStorage.getItem(KEY) || '[0,0]');
+            var tries = Date.now() - last[1] < 60000 ? last[0] : 0;
+            if (tries >= 5) return;
+            sessionStorage.setItem(KEY, JSON.stringify([tries + 1, Date.now()]));
+          } catch (e) { return; }
+          var root = document.getElementById('root');
+          if (root && !root.childNodes.length) root.textContent = 'កំពុងធ្វើបច្ចុប្បន្នភាព Mhob… Mhob is updating…';
+          setTimeout(function () {
+            var done = function () { location.reload(); };
+            if (url) fetch(url, { cache: 'reload' }).then(done, done); else done();
+          }, 1000 + tries * 2000);
+        }
+        addEventListener('error', function (e) {
+          var url = e.target && (e.target.src || e.target.href);
+          if (typeof url === 'string' && url.indexOf(location.origin + '/assets/') === 0) retry(url);
+        }, true);
+        // A style file answered with a web page is not reported as an error, but it holds no rules.
+        addEventListener('load', function () {
+          document.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
+            if (l.href.indexOf(location.origin + '/assets/') === 0 && !(l.sheet && l.sheet.cssRules.length)) retry(l.href);
+          });
+        });
+        addEventListener('vite:preloadError', function () { retry(); });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
