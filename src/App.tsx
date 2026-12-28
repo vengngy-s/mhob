@@ -23,15 +23,16 @@ function Header() {
     `py-2 font-semibold underline-offset-8 decoration-2 decoration-turmeric hover:underline ${isActive ? 'underline' : ''}`;
   return (
     <header className="bg-leaf text-rice">
-      <div className="page flex flex-wrap items-center gap-y-0 py-2 sm:gap-x-7">
-        <Link to="/" className="flex items-baseline gap-2 py-1 font-display text-2xl" aria-label="Mhob">
-          <span lang="km" className="leading-[1.8]">ម្ហូប</span><span lang="en" className="text-xl max-[359px]:hidden">Mhob</span>
+      <div className="page flex flex-wrap items-center gap-y-0 py-2 lg:gap-x-7">
+        <Link to="/" className="flex items-center gap-2.5 py-1 font-display text-2xl" aria-label="Mhob">
+          <img src="/logo.png" alt="" width="48" height="48" className="size-12" />
+          <span lang="km" className="leading-[1.8] max-[359px]:hidden">ម្ហូប</span><span lang="en" className="text-xl max-sm:hidden">Mhob</span>
         </Link>
-        <NavLink to="/list" aria-label={`${t('list')} (${dishes.length})`} className={({ isActive }) => `relative order-2 mr-2 ml-auto grid size-11 place-items-center rounded-lg hover:bg-[#153726] sm:order-3 ${isActive ? 'bg-[#153726]' : ''}`}>
+        <NavLink to="/list" aria-label={`${t('list')} (${dishes.length})`} className={({ isActive }) => `relative order-2 mr-2 ml-auto grid size-11 place-items-center rounded-lg hover:bg-[#153726] lg:order-3 ${isActive ? 'bg-[#153726]' : ''}`}>
           <ShoppingBasket size={24} aria-hidden />
           {!!dishes.length && <span aria-hidden className="absolute top-0 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-turmeric px-1 text-xs leading-none font-bold text-ink">{dishes.length}</span>}
         </NavLink>
-        <div className="order-2 flex gap-1 rounded-lg bg-[#153726] p-1 sm:order-3" role="group" aria-label="Language">
+        <div className="order-2 flex gap-1 rounded-lg bg-[#153726] p-1 lg:order-3" role="group" aria-label="Language">
           {(['km', 'en'] as const).map((l) => (
             <button key={l} lang={l} onClick={() => setLang(l)} aria-pressed={lang === l}
               className={`min-h-9 rounded-md px-3 text-[0.95rem] leading-normal font-semibold ${lang === l ? 'bg-rice text-leaf' : 'text-rice'}`}>
@@ -39,7 +40,7 @@ function Header() {
             </button>
           ))}
         </div>
-        <nav className="order-3 flex w-full flex-wrap gap-x-4 text-[0.95rem] sm:order-2 sm:w-auto sm:gap-x-6 sm:text-base">
+        <nav className="order-3 flex w-full flex-wrap gap-x-4 text-[0.95rem] lg:order-2 lg:w-auto sm:gap-x-6 sm:text-base">
           <NavLink to="/today" className={nav}>{t('navToday')}</NavLink>
           <NavLink to="/food" end className={nav}>{t('library')}</NavLink>
           <NavLink to="/plan" className={nav}>{t('navPlan')}</NavLink>
