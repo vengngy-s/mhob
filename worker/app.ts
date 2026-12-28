@@ -82,7 +82,7 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
   app.get('/api/foods', async (c) => {
     const q = parse(foodQuery, c.req.query());
     c.header('Cache-Control', publicCache);
-    return c.json(await listFoods(c.var.services.db, { ...q, pageSize: 24 }));
+    return c.json(await listFoods(c.var.services.db, { ...q, pageSize: 40 }));
   });
   app.get('/api/foods/:slug', async (c) => {
     const food = await getFood(c.var.services.db, c.req.param('slug'));
