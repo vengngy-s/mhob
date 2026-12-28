@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { amountText, formatQuantity, parseUnit, scaleQuantity } from '../shared/units';
 import { lineAmount, shoppingLines, type ListDish } from '../shared/shopping';
 import { mealAt } from '../shared/meals';
+import { isOver, suggestPlan } from '../shared/plan';
 import { recommend, type Candidate } from '../shared/recommend';
 import { compareKey, normalizeText, similarity, slugify } from '../shared/text';
 import { autoMap, buildRecords, matchSheetName, missingColumns, SHEETS, SHEET_NAMES, TEMPLATE_EXAMPLE, type RawSheets } from '../shared/importer';
@@ -95,6 +96,28 @@ describe('recommendations', () => {
     expect(seen.reasons.map((r) => r.code)).toEqual(['meal', 'slow']);
     const [fresh] = recommend([food('b', { totalMinutes: 20 })], { meal: 'lunch', recent: ['a'], random });
     expect(fresh.reasons.map((r) => r.code)).toEqual(['meal', 'quick', 'notRecent']);
+  });
+});
+
+describe('weekly meal plan', () => {
+  const kinds = ['main', 'soup', 'stir-fried', 'curry', 'snack'];
+  const foods: Candidate[] = Array.from({ length: 40 }, (_, i) => ({ slug: `d${i}`, category: kinds[i % 5], mealTypes: i < 4 ? ['breakfast'] : ['lunch', 'dinner'], totalMinutes: 30, isFeatured: false }));
+  const kind = (slug: string | null) => foods.find((f) => f.slug === slug)!.category;
+
+  it('never repeats a dish, changes the kind of dish, and keeps snacks out of lunch and dinner', () => {
+    const plan = suggestPlan(foods, Array.from({ length: 14 }, (_, i) => (i % 2 ? 'dinner' : 'lunch')), ['d5', 'd6']);
+    expect(new Set([...plan, 'd5', 'd6']).size).toBe(16);
+    expect(plan.map(kind)).not.toContain('snack');
+    plan.slice(1).forEach((slug, i) => expect(kind(slug)).not.toBe(kind(plan[i])));
+  });
+  it('repeats only when there is nothing else, and leaves a meal empty when nothing suits it', () => {
+    const plan = suggestPlan(foods, Array.from({ length: 6 }, () => 'breakfast' as const));
+    expect(plan.every(Boolean)).toBe(true);
+    expect(new Set(plan).size).toBe(4);
+    expect(suggestPlan(foods, ['snack'])).toEqual([null]);
+  });
+  it('knows which meals have passed', () => {
+    expect([isOver('breakfast', 9), isOver('breakfast', 10), isOver('lunch', 21), isOver('dinner', 21), isOver('dinner', 22)]).toEqual([false, true, true, false, true]);
   });
 });
 

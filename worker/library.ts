@@ -3,6 +3,7 @@ import * as s from './db/schema';
 import type { Db } from './services';
 import { normalizeText } from '../shared/text';
 import type { Meal } from '../shared/meals';
+import type { ListDish } from '../shared/shopping';
 import { imageUrl, type Category, type FoodCard, type FoodDetail, type FoodList, type IngredientOption, type Rating, type Recipe } from '../shared/types';
 
 /* A dish is public when it is published and has at least one published recipe.
@@ -139,6 +140,27 @@ export async function savedCards(db: Db, userId: string): Promise<FoodCard[]> {
     .innerJoin(s.favorites, eq(s.favorites.foodId, s.foods.id))
     .where(and(eq(s.favorites.userId, userId), isPublic)).orderBy(desc(s.favorites.createdAt), asc(s.foods.slug));
   return rows.map(toCard);
+}
+
+/** The main recipe of each dish, ready for the shopping list. Dishes that are no longer public are left out. */
+export async function listDishes(db: Db, slugs: string[]): Promise<ListDish[]> {
+  if (!slugs.length) return [];
+  const mainRecipe = sql<string>`(select r.id from recipes r where r.food_id = foods.id and r.status = 'published' order by r.is_default desc, r.created_at limit 1)`;
+  const foods = await db.select({ slug: s.foods.slug, nameKm: s.foods.nameKm, nameEn: s.foods.nameEn, category: s.foodCategories.slug, imageKey: mainImage, recipe: mainRecipe })
+    .from(s.foods).innerJoin(s.foodCategories, eq(s.foods.categoryId, s.foodCategories.id)).where(and(inArray(s.foods.slug, slugs), isPublic));
+  if (!foods.length) return [];
+  const ids = foods.map((f) => f.recipe);
+  const [recipes, lines] = await Promise.all([
+    db.select({ id: s.recipes.id, servings: s.recipes.servings }).from(s.recipes).where(inArray(s.recipes.id, ids)),
+    db.select({ recipe: s.recipeIngredients.recipeId, km: s.ingredients.nameKm, en: s.ingredients.nameEn, quantity: s.recipeIngredients.quantity, unit: s.recipeIngredients.unit })
+      .from(s.recipeIngredients).innerJoin(s.ingredients, eq(s.ingredients.id, s.recipeIngredients.ingredientId))
+      .where(inArray(s.recipeIngredients.recipeId, ids)).orderBy(asc(s.recipeIngredients.position)),
+  ]);
+  const servings = new Map(recipes.map((r) => [r.id, r.servings]));
+  return foods.map(({ imageKey, ...f }) => ({
+    ...f, image: imageKey ? imageUrl(imageKey, 'thumb') : null, base: servings.get(f.recipe)!, servings: servings.get(f.recipe)!,
+    ingredients: lines.filter((l) => l.recipe === f.recipe).map(({ recipe: _, ...l }) => l),
+  })).sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
 }
 
 /** Just enough for a link preview. */

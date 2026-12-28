@@ -56,6 +56,20 @@ describe('public library', () => {
     expect((await call('/api/foods?ingredient=abc')).status).toBe(400);
     expect((await call('/api/foods?page=-1')).status).toBe(400);
   });
+  it('suggests a week and gives the ingredients for the shopping list', async () => {
+    const plan = (await call('/api/plan?meals=lunch,dinner,dinner&used=fish-amok')).json;
+    expect(plan).toHaveLength(3);
+    expect(new Set([...plan.map((f: any) => f.slug), 'fish-amok']).size).toBe(4);
+    expect(plan[0].mealTypes).toContain('lunch');
+    const list = (await call('/api/shopping?dishes=beef-lok-lak,not-a-dish,fish-amok')).json;
+    expect(list.map((d: any) => d.slug)).toEqual(['beef-lok-lak', 'fish-amok']);
+    const amok = (await call('/api/foods/fish-amok')).json.recipes[0];
+    expect(list[1]).toMatchObject({ recipe: amok.id, base: amok.servings });
+    expect(list[1].ingredients).toEqual(amok.ingredients.map((i: any) => ({ km: i.ingredientKm, en: i.ingredientEn, quantity: i.quantity, unit: i.unit })));
+    expect((await call('/api/shopping')).json).toEqual([]);
+    expect((await call('/api/plan?meals=brunch')).status).toBe(400);
+    expect((await call('/api/plan')).status).toBe(400);
+  });
   it('returns a full recipe with ordered steps and numbers', async () => {
     const { json } = await call('/api/foods/fish-amok');
     expect(json.recipes[0].steps).toHaveLength(6);

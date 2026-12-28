@@ -5,7 +5,7 @@ import { amountText, scaleQuantity } from '../../shared/units';
 import { photoCredit, postSite } from '../../shared/photos';
 import { imageUrl, type FoodDetail, type FoodImage, type Recipe } from '../../shared/types';
 import { useData } from '../lib/api';
-import { putDish, useList } from '../lib/list';
+import { putDishes, useList } from '../lib/list';
 import { useTitle } from '../lib/title';
 import { sourceText } from '../../shared/sources';
 import { LEVELS, MEAL_NAMES, SPICE, Text, useI18n } from '../lib/i18n';
@@ -148,11 +148,11 @@ function Facts({ recipe, food }: { recipe: Recipe; food: FoodDetail }) {
 function AddToList({ recipe, food, servings }: { recipe: Recipe; food: FoodDetail; servings: number }) {
   const { t, people } = useI18n();
   const listed = useList().dishes.find((d) => d.recipe === recipe.id);
-  const add = () => putDish({
+  const add = () => putDishes([{
     slug: food.slug, recipe: recipe.id, nameKm: food.nameKm, nameEn: food.nameEn, category: food.category.slug,
     image: food.images[0] ? imageUrl(food.images[0].key, 'thumb') : null, base: recipe.servings, servings,
     ingredients: recipe.ingredients.map((i) => ({ km: i.ingredientKm, en: i.ingredientEn, quantity: i.quantity, unit: i.unit })),
-  });
+  }]);
   return (
     <div className="no-print mt-4 flex flex-wrap items-center gap-x-5 gap-y-2" aria-live="polite">
       {listed?.servings !== servings && <button className="btn btn-main" onClick={add}><ShoppingBasket size={19} aria-hidden />{listed ? `${t('changeInList')} ${people(servings)}` : t('addToList')}</button>}

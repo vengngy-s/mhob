@@ -9,6 +9,7 @@ import { Library } from './pages/Library';
 import { Food } from './pages/Food';
 import { Today } from './pages/Today';
 import { Saved } from './pages/Saved';
+import { Plan } from './pages/Plan';
 import { Shopping } from './pages/Shopping';
 import { Privacy } from './pages/Privacy';
 
@@ -38,10 +39,11 @@ function Header() {
             </button>
           ))}
         </div>
-        <nav className="order-3 flex w-full gap-5 sm:order-2 sm:gap-6 sm:w-auto">
-          <NavLink to="/today" className={nav}>{t('today')}</NavLink>
+        <nav className="order-3 flex w-full flex-wrap gap-x-4 text-[0.95rem] sm:order-2 sm:w-auto sm:gap-x-6 sm:text-base">
+          <NavLink to="/today" className={nav}>{t('navToday')}</NavLink>
           <NavLink to="/food" end className={nav}>{t('library')}</NavLink>
-          <NavLink to="/saved" className={nav}>{user ? t('saved') : t('signIn')}</NavLink>
+          <NavLink to="/plan" className={nav}>{t('navPlan')}</NavLink>
+          <NavLink to="/saved" className={nav}>{user ? t('navSaved') : t('signIn')}</NavLink>
         </nav>
       </div>
     </header>
@@ -68,6 +70,7 @@ export function App() {
           <Route path="/food/:slug" element={<Food key={pathname} />} />
           <Route path="/today" element={<Today />} />
           <Route path="/saved" element={<Saved />} />
+          <Route path="/plan" element={<Plan />} />
           <Route path="/list" element={<Shopping />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/admin/*" element={<Suspense fallback={<p className="page py-20">{t('loading')}…</p>}><Admin /></Suspense>} />

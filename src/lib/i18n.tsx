@@ -100,14 +100,36 @@ const strings = {
   remove: ['ដកចេញ', 'Remove'],
   sendList: ['ផ្ញើបញ្ជី', 'Send list'],
   copyList: ['ចម្លងបញ្ជី', 'Copy list'],
-  listCopied: ['បានចម្លងបញ្ជី', 'List copied'],
   listHere: ['បញ្ជីនេះរក្សាទុកតែក្នុងឧបករណ៍នេះប៉ុណ្ណោះ។', 'This list is kept only on this device.'],
   noList: ['បញ្ជីទិញឥវ៉ាន់នៅទទេ', 'Your shopping list is empty'],
   noListHelp: ['បើកម្ហូបណាមួយ រួចចុច “ដាក់ក្នុងបញ្ជីទិញឥវ៉ាន់”។ គ្រឿងផ្សំពីម្ហូបទាំងអស់នឹងបូកបញ្ចូលគ្នានៅទីនេះ។', 'Open a dish and press “Add to shopping list”. The ingredients of all your dishes are added up here.'],
   clearList: ['សម្អាតបញ្ជី', 'Clear list'],
   clearAsk: ['ដកម្ហូប និងគ្រឿងផ្សំទាំងអស់ចេញពីបញ្ជីមែនទេ?', 'Take every dish and ingredient off the list?'],
-  clearYes: ['បាទ/ចាស សម្អាតបញ្ជី', 'Yes, clear it'],
-  clearNo: ['ទេ ទុកបញ្ជី', 'No, keep it'],
+  clearYes: ['បាទ/ចាស សម្អាត', 'Yes, clear it'],
+  clearNo: ['ទេ ទុកសិន', 'No, keep it'],
+  textCopied: ['បានចម្លង', 'Copied'],
+  close: ['បិទ', 'Close'],
+  navToday: ['ថ្ងៃនេះញ៉ាំអី?', 'Today'],
+  navPlan: ['ផែនការ', 'Meal plan'],
+  navSaved: ['រក្សាទុក', 'Saved'],
+  plan: ['ផែនការម្ហូបប្រចាំសប្ដាហ៍', 'Weekly meal plan'],
+  planHelp: ['រៀបម្ហូបសម្រាប់ 7 ថ្ងៃ រួចដាក់គ្រឿងផ្សំទាំងអស់ក្នុងបញ្ជីទិញឥវ៉ាន់តែម្ដង។', 'Plan the next 7 days, then put all the ingredients on your shopping list at once.'],
+  planMeals: ['រៀបសម្រាប់', 'Plan for'],
+  planPeople: ['ចំនួនអ្នកញ៉ាំ', 'How many people'],
+  suggestPlan: ['ណែនាំម្ហូបពេញមួយសប្ដាហ៍', 'Suggest my week'],
+  fillPlan: ['ណែនាំម្ហូបសម្រាប់ពេលដែលនៅទំនេរ', 'Suggest dishes for empty meals'],
+  planToList: ['ដាក់ទាំងអស់ក្នុងបញ្ជីទិញឥវ៉ាន់', 'Add all to shopping list'],
+  openList: ['បើកបញ្ជី', 'Open the list'],
+  sendPlan: ['ផ្ញើផែនការ', 'Send plan'],
+  copyPlan: ['ចម្លងផែនការ', 'Copy plan'],
+  todayShort: ['ថ្ងៃនេះ', 'Today'],
+  tomorrow: ['ថ្ងៃស្អែក', 'Tomorrow'],
+  addDish: ['បន្ថែមម្ហូប', 'Add a dish'],
+  swapDish: ['ប្ដូរម្ហូប', 'Suggest another'],
+  noDishYet: ['មិនទាន់មានម្ហូប', 'Nothing planned'],
+  planHere: ['ផែនការនេះរក្សាទុកតែក្នុងឧបករណ៍នេះប៉ុណ្ណោះ។ ថ្ងៃដែលកន្លងផុតនឹងបាត់ដោយខ្លួនឯង។', 'This plan is kept only on this device. Days that have passed disappear by themselves.'],
+  clearPlan: ['សម្អាតផែនការ', 'Clear plan'],
+  clearPlanAsk: ['ដកម្ហូបទាំងអស់ចេញពីផែនការមែនទេ? បញ្ជីទិញឥវ៉ាន់មិនប្រែប្រួលទេ។', 'Take every dish off the plan? Your shopping list stays as it is.'],
   skip: ['ទៅកាន់មាតិកា', 'Skip to content'],
   onlyIn: ['មានតែជាភាសាអង់គ្លេស', 'Khmer only'],
 } satisfies Record<string, [string, string]>;
@@ -127,6 +149,9 @@ export const LEVELS: Record<Difficulty, [string, string]> = {
 };
 export const SPICE: Array<[string, string]> = [['មិនហឹរ', 'Not spicy'], ['ហឹរតិច', 'Mild'], ['ហឹរ', 'Spicy'], ['ហឹរខ្លាំង', 'Very spicy']];
 
+const WEEKDAYS = ['អាទិត្យ', 'ច័ន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍'];
+const MONTHS = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
+
 interface I18n {
   lang: Lang;
   setLang: (l: Lang) => void;
@@ -135,6 +160,8 @@ interface I18n {
   minutes: (n: number) => string;
   /** "4 servings" or "4 នាក់". */
   people: (n: number) => string;
+  /** "Monday 28 December". Khmer names are written out because some phones lack them. */
+  date: (d: Date) => string;
 }
 
 const Context = createContext<I18n>(null!);
@@ -155,6 +182,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return {
       lang, setLang, t: (k) => strings[k][at], pair: (p) => p[at],
       people: (n) => `${n} ${lang === 'en' && n === 1 ? 'serving' : strings.servings[at]}`,
+      date: (d) => (lang === 'km' ? `ថ្ងៃ${WEEKDAYS[d.getDay()]} ទី${d.getDate()} ${MONTHS[d.getMonth()]}` : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')),
       minutes: (n) => {
         const h = Math.floor(n / 60);
         const m = n % 60;

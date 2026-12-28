@@ -7,8 +7,9 @@ import type { Services } from './services';
 import { adminRoutes } from './admin';
 import { meRoutes } from './me';
 import { isUuid, parse, type AppEnv } from './http';
-import { allCards, getFood, getPreview, listCategories, listFoods, usedIngredients } from './library';
+import { allCards, getFood, getPreview, listCategories, listDishes, listFoods, usedIngredients } from './library';
 import { MEALS, mealAt } from '../shared/meals';
+import { suggestPlan } from '../shared/plan';
 import { recommend } from '../shared/recommend';
 import { imageUrl, type FoodCard, type TodayResult } from '../shared/types';
 
@@ -31,6 +32,11 @@ const todayQuery = z.object({
   recent: query(z.string().max(1500)),
   surprise: query(z.literal('1')),
 });
+
+const commaList = (v: unknown) => (typeof v === 'string' ? v.split(',').filter(Boolean) : []);
+const slugList = z.preprocess(commaList, z.array(z.string().max(120)).max(120));
+const planQuery = z.object({ meals: z.preprocess(commaList, z.array(z.enum(MEALS)).min(1).max(28)), used: slugList });
+const shoppingQuery = z.object({ dishes: slugList });
 
 export function createApp(services: (c: Context) => Services, now: () => Date = () => new Date()) {
   const app = new Hono<AppEnv>();
@@ -94,21 +100,39 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
 
   // The dish list changes rarely, so keep it in memory for a minute.
   let cards: { at: number; items: FoodCard[] } | null = null;
+  const recentCards = async (db: Services['db']) => {
+    if (!cards || Date.now() - cards.at > 60_000) cards = { at: Date.now(), items: await allCards(db) };
+    return cards.items;
+  };
   app.get('/api/today', async (c) => {
     const q = parse(todayQuery, c.req.query());
     c.header('Cache-Control', 'no-store');
     const currentMeal = mealAt(now());
     const meal = q.meal ?? currentMeal;
     if (!meal) return c.json<TodayResult>({ meal: null, currentMeal, items: [] });
-    if (!cards || Date.now() - cards.at > 60_000) cards = { at: Date.now(), items: await allCards(c.var.services.db) };
-    const bySlug = new Map(cards.items.map((f) => [f.slug, f]));
-    const picks = recommend(cards.items, {
+    const foods = await recentCards(c.var.services.db);
+    const bySlug = new Map(foods.map((f) => [f.slug, f]));
+    const picks = recommend(foods, {
       meal, maxMinutes: q.maxMinutes, recent: q.recent?.split(',').filter(Boolean).slice(0, 12),
       surprise: q.surprise === '1', count: q.surprise === '1' ? 1 : 3,
     });
     return c.json<TodayResult>({
       meal, currentMeal, items: picks.map((p) => ({ ...bySlug.get(p.slug)!, reasons: p.reasons })),
     });
+  });
+
+  // One suggestion for each meal asked for, in the same order.
+  app.get('/api/plan', async (c) => {
+    const { meals, used } = parse(planQuery, c.req.query());
+    c.header('Cache-Control', 'no-store');
+    const foods = await recentCards(c.var.services.db);
+    const bySlug = new Map(foods.map((f) => [f.slug, f]));
+    return c.json(suggestPlan(foods, meals, used).map((slug) => (slug ? bySlug.get(slug)! : null)));
+  });
+  app.get('/api/shopping', async (c) => {
+    const { dishes } = parse(shoppingQuery, c.req.query());
+    c.header('Cache-Control', publicCache);
+    return c.json(await listDishes(c.var.services.db, dishes));
   });
 
   app.get('/images/:key/:size', async (c) => {
