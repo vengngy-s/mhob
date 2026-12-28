@@ -9,10 +9,12 @@ Radish=រ៉ាឌី; Coconut water=ទឹកដូង; Salted radish=ឆៃ�
 Dark leafy greens=ស្ពៃខ្មៅ; Crispy rice crackers=បាយក្ដាំងបំពង; Bamboo shoots=ទំពាំង; Neem shoots and flowers=ស្ដៅ; Moringa pods=ផ្លែម្រុំ; Green bananas=ចេកជ្វាខ្ចី; Seasoning sauce=ទឹកម៉ាស៊ី; Green beans=សណ្ដែកបំពង់; Green chilli=ម្ទេសខ្ចី; Dove or pigeon=លលក; Beetroot=បែតឺរ៉ាវ; French beans=សណ្ដែកបារាំង; Salad oil=ប្រេងសាឡាត់
 Bread=នំប៉័ង; Canned mushrooms=ផ្សិតកំប៉ុង; Butter=ប័រ; Pea eggplants=ត្រប់ពុតរំញង; Mackerel=ត្រីប្លាធូ; Chilli leaves=ស្លឹកម្ទេស; Saraman curry paste=គ្រឿងសារ៉ាម៉ាន់; Whole coconuts=ផ្លែដូង; Dried sandan=សណ្ដាន់ក្រៀម; Salted crab=ក្ដាមប្រៃ; Whole duck=ទាទាំងមូល; Dried lotus seeds=គ្រាប់ឈូកក្រៀម; Chayote=ផ្លែស៊ូ
 Eel=អន្ទង់; Crickets=ចង្រិត; Quail=ក្រួច; Krasang (sour fruit)=ក្រសាំង; Green tamarind=អំពិលខ្ចី; Watercress=ក្រែសសុង
+Brandy=ស្រាបារាំង; Indian mackerel=ត្រីកាម៉ុង; Whole chicken=មាន់ទាំងមូល; Tim spice mix=គ្រឿងទឹម; River catfish fillet=សាច់ត្រីសណ្ដាយ; Half-ripe mango=ស្វាយល្ហួត; Pig's ear=ត្រចៀកជ្រូក; Pomelo=ក្រូចថ្លុង; Proh leaves=ស្លឹកប្រោះ
 `);
 
 export const NOTES = table(`
 thinly sliced=ហាន់ស្ដើង; chopped=ចិញ្ច្រាំ; finely chopped=ចិញ្ច្រាំឱ្យល្អិត; ground=កិន; crushed=បុកបែក; rinsed=លាងទឹក; soaked=ត្រាំទឹក; peeled=បកសំបក; cut into pieces=កាត់ជាដុំ; cut into bite-size pieces=កាត់ជាដុំល្មម; cut into short lengths=កាត់ខ្លីៗ; beaten=វាយឱ្យសព្វ; for frying=សម្រាប់ចៀន; for deep frying=សម្រាប់បំពង; to serve=សម្រាប់ញ៉ាំជាមួយ; for the dip=សម្រាប់ទឹកជ្រលក់; roasted and skinned=លីងរួចបកសំបក; flesh only=យកតែសាច់; soaked, seeds removed=ត្រាំទឹក យកគ្រាប់ចេញ; bones removed=យកឆ្អឹងចេញ; or any firm white fish=ឬត្រីសាច់សផ្សេង; day-old=បាយសល់ពីម្សិល; or minced chicken=ឬសាច់មាន់ចិញ្ច្រាំ; cleaned=លាងស្អាត; cleaned with salt=លាងជាមួយអំបិល; halved=ពុះជាពីរ; sliced=ហាន់; or 1 tsp turmeric powder=ឬម្សៅរមៀត 1 ស្លាបព្រាកាហ្វេ; optional=បើចង់; paste=ទឹកអំពិល; grated=កោស; cut into thin strips=ហាន់ជាសរសៃ; cut into cubes=កាត់ជាដុំការ៉េ; or the same weight of catfish=ឬត្រីអណ្ដែងទម្ងន់ដូចគ្នា; snakehead or catfish, cleaned=ត្រីរ៉ស់ ឬត្រីឆ្ដោ លាងស្អាត
 croaker or similar, chopped=ត្រីប្រមា ឬត្រីស្រដៀង ចិញ្ច្រាំ
 sheatfish or similar, cleaned=ត្រីកែស ឬត្រីស្រដៀង លាងស្អាត; or the same weight of chicken=ឬសាច់មាន់ទម្ងន់ដូចគ្នា
+goby or similar, cleaned=ត្រីដំរី ឬត្រីស្រដៀង លាងស្អាត
 `);
