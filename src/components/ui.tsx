@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { FoodCard } from '../../shared/types';
 import { Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from './BowlArt';
+import { Average, HeartButton } from './Social';
 
 export const cloth = (color: string) => ({ '--cloth': color }) as CSSProperties;
 
@@ -18,19 +19,22 @@ export function DishTile({ food }: { food: FoodCard }) {
   const second = lang === 'km' ? food.nameEn : food.nameKm;
   const first = lang === 'km' ? food.nameKm : food.nameEn;
   return (
-    <Link to={`/food/${food.slug}`} className="group block">
-      <div className="krama krama-soft aspect-square overflow-hidden rounded-xl" style={cloth(clothFor(food.category))}>
-        <DishPhoto src={food.image} lazy className="size-full object-cover">
-          <BowlArt slug={food.slug} category={food.category} className="size-full p-[9%] transition-transform duration-300 group-hover:rotate-6" />
-        </DishPhoto>
-      </div>
-      <p className="mt-3 text-lg leading-snug font-bold group-hover:underline group-hover:underline-offset-4"><Text km={food.nameKm} en={food.nameEn} /></p>
-      {first && second && <p lang={lang === 'km' ? 'en' : 'km'} className="text-[0.95rem] leading-relaxed text-stem">{second}</p>}
-      <p className="text-[0.95rem] text-stem">
-        {minutes(food.totalMinutes)}
-        {food.isSample && <span className="ml-2 rounded bg-husk px-1.5 py-0.5 text-xs font-medium">{t('sample')}</span>}
-      </p>
-    </Link>
+    <div className="relative">
+      <Link to={`/food/${food.slug}`} className="group block">
+        <div className="krama krama-soft aspect-square overflow-hidden rounded-xl" style={cloth(clothFor(food.category))}>
+          <DishPhoto src={food.image} lazy className="size-full object-cover">
+            <BowlArt slug={food.slug} category={food.category} className="size-full p-[9%] transition-transform duration-300 group-hover:rotate-6" />
+          </DishPhoto>
+        </div>
+        <p className="mt-3 text-lg leading-snug font-bold group-hover:underline group-hover:underline-offset-4"><Text km={food.nameKm} en={food.nameEn} /></p>
+        {first && second && <p lang={lang === 'km' ? 'en' : 'km'} className="text-[0.95rem] leading-relaxed text-stem">{second}</p>}
+        <p className="text-[0.95rem] text-stem">
+          {minutes(food.totalMinutes)}{food.stars !== null && <span className="ml-3"><Average {...food} /></span>}
+          {food.isSample && <span className="ml-2 rounded bg-husk px-1.5 py-0.5 text-xs font-medium">{t('sample')}</span>}
+        </p>
+      </Link>
+      <HeartButton slug={food.slug} name={first || second} />
+    </div>
   );
 }
 

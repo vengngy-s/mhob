@@ -5,6 +5,7 @@ import { BATCH } from './batch';
 import { z } from 'zod';
 import type { Services } from './services';
 import { adminRoutes } from './admin';
+import { meRoutes } from './me';
 import { isUuid, parse, type AppEnv } from './http';
 import { allCards, getFood, getPreview, listCategories, listFoods, usedIngredients } from './library';
 import { MEALS, mealAt } from '../shared/meals';
@@ -123,6 +124,7 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
     });
   });
 
+  app.route('/api/me', meRoutes);
   app.route('/api/admin', adminRoutes);
   app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
 

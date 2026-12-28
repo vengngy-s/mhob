@@ -8,13 +8,17 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
 import { createApp } from '../worker/app';
+import { user } from '../worker/db/schema';
 import { localDb, localServices } from './local-services';
 import { seed } from './seed-data';
 
 const db = await localDb();
 await seed(db);
+const visitor = { id: 'demo', name: 'Demo visitor', email: 'demo@localhost', isAdmin: true };
+await db.insert(user).values({ ...visitor, emailVerified: true });
 const services = localServices(db, {
   admin: async () => ({ email: 'demo@localhost', name: 'Demo admin' }),
+  user: async () => (process.env.SIGNED_OUT ? null : visitor),
   shell: () => readFile('dist/index.html', 'utf8'),
 });
 const app = createApp(() => services);

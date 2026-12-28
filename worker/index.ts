@@ -1,7 +1,7 @@
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import { createApp } from './app';
-import { createAuth, currentAdmin, signingSecret } from './auth';
+import { createAuth, currentAdmin, currentUser, signingSecret } from './auth';
 import * as schema from './db/schema';
 import { r2Images } from './images';
 import type { Db, Services } from './services';
@@ -39,9 +39,15 @@ function services(env: Env, request: Request): Services {
       const a = await auth();
       return a ? currentAdmin(a, r, env.ADMIN_EMAILS ?? '') : null;
     },
+    user: async (r) => {
+      // Most visitors are not signed in, so answer without asking the database.
+      if (!r.headers.get('cookie')?.includes('session_token')) return null;
+      const a = await auth();
+      return a ? currentUser(a, r, env.ADMIN_EMAILS ?? '') : null;
+    },
     handleAuth: async (r) => {
       const a = await auth();
-      return a ? a.handler(r) : Response.json({ error: 'Admin sign-in is not set up yet.' }, { status: 503 });
+      return a ? a.handler(r) : Response.json({ error: 'Sign-in is not set up yet.' }, { status: 503 });
     },
     allow: async (kind, visitor) => (await (kind === 'admin' ? env.ADMIN_LIMIT : env.PUBLIC_LIMIT).limit({ key: visitor })).success,
     shell: async (r) => (await env.ASSETS.fetch(new URL('/', r.url).toString())).text(),

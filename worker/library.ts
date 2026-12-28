@@ -3,7 +3,7 @@ import * as s from './db/schema';
 import type { Db } from './services';
 import { normalizeText } from '../shared/text';
 import type { Meal } from '../shared/meals';
-import { imageUrl, type Category, type FoodCard, type FoodDetail, type FoodList, type IngredientOption, type Recipe } from '../shared/types';
+import { imageUrl, type Category, type FoodCard, type FoodDetail, type FoodList, type IngredientOption, type Rating, type Recipe } from '../shared/types';
 
 /* A dish is public when it is published and has at least one published recipe.
    Raw table names are used because drizzle drops them in single-table selects. */
@@ -11,19 +11,24 @@ const mainMinutes = sql<number>`(select r.prep_minutes + r.cook_minutes from rec
   where r.food_id = foods.id and r.status = 'published' order by r.is_default desc, r.created_at limit 1)`;
 const mainImage = sql<string | null>`(select i.key from food_images i
   where i.food_id = foods.id order by i.is_main desc, i.created_at limit 1)`;
-const isPublic = sql`foods.status = 'published' and exists
+/** Average of all ratings to one decimal, or null when nobody has rated the dish. */
+const averageStars = sql<string | null>`(select round(avg(x.stars), 1) from ratings x where x.food_id = foods.id)`;
+const ratingCount = sql<string>`(select count(*) from ratings x where x.food_id = foods.id)`;
+export const isPublic = sql`foods.status = 'published' and exists
   (select 1 from recipes r where r.food_id = foods.id and r.status = 'published')`;
 
 const cardColumns = {
   slug: s.foods.slug, nameKm: s.foods.nameKm, nameEn: s.foods.nameEn, category: s.foodCategories.slug,
   mealTypes: s.foods.mealTypes, totalMinutes: mainMinutes, isFeatured: s.foods.isFeatured,
-  isSample: s.foods.isSample, imageKey: mainImage,
+  isSample: s.foods.isSample, imageKey: mainImage, stars: averageStars, ratings: ratingCount,
 };
-type CardRow = Omit<FoodCard, 'image'> & { imageKey: string | null };
+type CardRow = Omit<FoodCard, 'image' | 'stars' | 'ratings'> & { imageKey: string | null; stars: string | null; ratings: string };
+const toRating = (row: { stars: string | null; ratings: string }): Rating =>
+  ({ stars: row.stars === null ? null : Number(row.stars), ratings: Number(row.ratings) });
 const toCard = ({ imageKey, ...row }: CardRow): FoodCard => ({
   slug: row.slug, nameKm: row.nameKm, nameEn: row.nameEn, category: row.category, mealTypes: row.mealTypes,
   totalMinutes: Number(row.totalMinutes), isFeatured: row.isFeatured, isSample: row.isSample,
-  image: imageKey ? imageUrl(imageKey, 'thumb') : null,
+  image: imageKey ? imageUrl(imageKey, 'thumb') : null, ...toRating(row),
 });
 
 export interface FoodQuery {
@@ -97,7 +102,7 @@ export async function loadRecipes(db: Db, foodId: string, publishedOnly: boolean
 }
 
 export async function getFood(db: Db, slug: string): Promise<FoodDetail | null> {
-  const [row] = await db.select({ food: s.foods, category: s.foodCategories }).from(s.foods)
+  const [row] = await db.select({ food: s.foods, category: s.foodCategories, stars: averageStars, ratings: ratingCount }).from(s.foods)
     .innerJoin(s.foodCategories, eq(s.foods.categoryId, s.foodCategories.id))
     .where(and(eq(s.foods.slug, slug), isPublic));
   if (!row) return null;
@@ -118,8 +123,22 @@ export async function getFood(db: Db, slug: string): Promise<FoodDetail | null> 
     mealTypes: food.mealTypes, region: food.region, spiciness: food.spiciness, tags: food.tags, isSample: food.isSample,
     photoLink: food.photoLink, photoLinkBy: food.photoLinkBy,
     images: images.map(({ id, key, altText, credit, isMain }) => ({ id, key, altText, credit, isMain })),
-    recipes, related: related.map(toCard),
+    recipes, related: related.map(toCard), ...toRating(row),
   };
+}
+
+export async function getRating(db: Db, foodId: string): Promise<Rating> {
+  const [row] = await db.select({ stars: averageStars, ratings: ratingCount }).from(s.foods).where(eq(s.foods.id, foodId));
+  return row ? toRating(row) : { stars: null, ratings: 0 };
+}
+
+/** Dishes this visitor saved, newest first. */
+export async function savedCards(db: Db, userId: string): Promise<FoodCard[]> {
+  const rows = await db.select(cardColumns).from(s.foods)
+    .innerJoin(s.foodCategories, eq(s.foods.categoryId, s.foodCategories.id))
+    .innerJoin(s.favorites, eq(s.favorites.foodId, s.foods.id))
+    .where(and(eq(s.favorites.userId, userId), isPublic)).orderBy(desc(s.favorites.createdAt), asc(s.foods.slug));
+  return rows.map(toCard);
 }
 
 /** Just enough for a link preview. */

@@ -1,8 +1,16 @@
 import { HTTPException } from 'hono/http-exception';
 import type { z } from 'zod';
-import type { Services } from './services';
+import type { Context } from 'hono';
+import type { Services, SignedIn } from './services';
 
-export type AppEnv = { Variables: { services: Services; admin: { email: string; name: string } } };
+export type AppEnv = { Variables: { services: Services; admin: { email: string; name: string }; user: SignedIn } };
+
+/** Another website must not be able to use a visitor's cookies. */
+export function sameOrigin(c: Context) {
+  if (c.req.method !== 'GET' && c.req.header('origin') !== new URL(c.req.url).origin) {
+    throw new HTTPException(403, { message: 'This request did not come from Mhob.' });
+  }
+}
 
 export function parse<T extends z.ZodType>(schema: T, value: unknown): z.output<T> {
   const r = schema.safeParse(value);

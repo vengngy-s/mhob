@@ -3,7 +3,7 @@ import { HTTPException } from 'hono/http-exception';
 import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import * as s from './db/schema';
-import { isUuid, parse, type AppEnv } from './http';
+import { isUuid, parse, sameOrigin, type AppEnv } from './http';
 import { atomic, type Db } from './services';
 import { createRecipeQueries, foodValues, importRecord, loadLibrary, uniqueSlug, updateRecipe } from './content';
 import { loadRecipes } from './library';
@@ -50,12 +50,7 @@ export const adminRoutes = new Hono<AppEnv>();
 
 adminRoutes.use('*', async (c, next) => {
   c.header('Cache-Control', 'no-store');
-  if (c.req.method !== 'GET') {
-    // Another website must not be able to use an admin's cookies.
-    if (c.req.header('origin') !== new URL(c.req.url).origin) {
-      throw new HTTPException(403, { message: 'This request did not come from Mhob.' });
-    }
-  }
+  sameOrigin(c);
   const admin = await c.var.services.admin(c.req.raw);
   if (!admin) throw new HTTPException(401, { message: 'Sign in with an admin account.' });
   c.set('admin', admin);

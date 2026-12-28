@@ -25,6 +25,7 @@ export function localServices(db: Db, over: Partial<Services> = {}): Services {
     db,
     images: memoryImages(),
     admin: async () => null,
+    user: async () => null,
     handleAuth: async () => new Response('Sign-in is not available here', { status: 501 }),
     allow: async () => true,
     shell: async () => '<html><head><!--meta--><title>Mhob</title><!--/meta--></head></html>',

@@ -1,6 +1,6 @@
 # Mhob ម្ហូប
 
-A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. This is Phase 1: the public site and the admin pages.
+A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. Visitors can sign in with Google to save dishes and rate them. Reading recipes needs no account.
 
 > **74 recipes were checked by a home cook on 28 December 2026.** Apart from the NIPH recipes, nobody has cooked them with these exact amounts yet, and each page says so. **The other 190, from the Khmer cookbook, were reviewed by Sean on the same day**, also not kitchen-tested. They are in `data/book`. A new batch starts with `checked: false`, which gives its dishes the Sample label.
 
@@ -39,11 +39,13 @@ To deploy from your computer instead, run `npx wrangler login` and `npm run depl
 
 **Photos.** Some dishes show free-to-use photos straight from Wikimedia Commons and Flickr, listed with their photographers and licences in `shared/photos.ts`. The other dishes show drawings. To upload your own photos on the admin page, turn on photo storage. Switch on R2 in the dashboard (it may ask for a payment card), create a bucket named `mhob-images`, and uncomment `r2_buckets` in `wrangler.jsonc`.
 
-### 3. Google (admin sign-in)
+### 3. Google sign-in (visitors and admins)
 In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type **Web application** with these redirect addresses:
 
 - `https://mhob.YOURNAME.workers.dev/api/auth/callback/google`
 - `http://localhost:8787/api/auth/callback/google`
+
+Then open **Google Auth Platform > Audience** and press **Publish app**. While the app is in testing, only the test users listed there can sign in.
 
 ### 4. Secrets
 Run each command and paste the value when asked:

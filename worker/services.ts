@@ -4,6 +4,8 @@ import type * as schema from './db/schema';
 
 export type Db = PgDatabase<any, typeof schema>;
 
+export interface SignedIn { id: string; name: string; email: string; isAdmin: boolean }
+
 export interface ImageStore {
   put(key: string, data: ArrayBuffer, contentType: string): Promise<void>;
   get(key: string): Promise<{ body: ReadableStream | ArrayBuffer; contentType: string } | null>;
@@ -16,6 +18,8 @@ export interface Services {
   images: ImageStore;
   /** Signed-in admin, or null. Must never return a non-admin. */
   admin(request: Request): Promise<{ email: string; name: string } | null>;
+  /** Signed-in visitor, or null. */
+  user(request: Request): Promise<SignedIn | null>;
   handleAuth(request: Request): Promise<Response>;
   /** False when this visitor has made too many requests. */
   allow(kind: 'public' | 'admin', visitor: string): Promise<boolean>;

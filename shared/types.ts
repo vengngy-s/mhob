@@ -9,7 +9,17 @@ export type Status = 'draft' | 'published';
 export interface Category { slug: string; nameKm: string; nameEn: string; count: number }
 export interface IngredientOption { id: string; nameKm: string; nameEn: string }
 
-export interface FoodCard {
+/** `stars` is the average, or null when nobody has rated the dish. */
+export interface Rating { stars: number | null; ratings: number }
+
+/** The signed-in visitor, with the dishes they saved and rated. */
+export interface Me {
+  user: { name: string; email: string; isAdmin: boolean } | null;
+  saved: string[];
+  rated: Record<string, number>;
+}
+
+export interface FoodCard extends Rating {
   slug: string;
   nameKm: string;
   nameEn: string;
@@ -51,7 +61,7 @@ export interface Recipe {
 
 export interface FoodImage { id: string; key: string; altText: string; credit: string; isMain: boolean }
 
-export interface FoodDetail {
+export interface FoodDetail extends Rating {
   slug: string;
   nameKm: string;
   nameEn: string;

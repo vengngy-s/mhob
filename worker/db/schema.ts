@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
-  boolean, check, doublePrecision, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid,
+  boolean, check, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
 } from 'drizzle-orm/pg-core';
 import type { Meal } from '../../shared/meals';
 import type { Unit } from '../../shared/units';
@@ -113,6 +113,26 @@ export const foodImages = pgTable('food_images', {
 }, (t) => [
   index('food_images_food_idx').on(t.foodId),
   uniqueIndex('food_images_one_main').on(t.foodId).where(sql`${t.isMain}`),
+]);
+
+/* What signed-in visitors keep. Deleting the user or the dish deletes these too. */
+
+export const favorites = pgTable('favorites', {
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  foodId: uuid('food_id').notNull().references(() => foods.id, { onDelete: 'cascade' }),
+  createdAt: created,
+}, (t) => [primaryKey({ columns: [t.userId, t.foodId] }), index('favorites_food_idx').on(t.foodId)]);
+
+export const ratings = pgTable('ratings', {
+  userId: text('user_id').notNull().references(() => user.id, { onDelete: 'cascade' }),
+  foodId: uuid('food_id').notNull().references(() => foods.id, { onDelete: 'cascade' }),
+  stars: integer('stars').notNull(),
+  createdAt: created,
+  updatedAt: updated,
+}, (t) => [
+  primaryKey({ columns: [t.foodId, t.userId] }), // Dish first, because averages are read far more often.
+  index('ratings_user_idx').on(t.userId),
+  check('ratings_stars_range', sql`${t.stars} between 1 and 5`),
 ]);
 
 export const recipes = pgTable('recipes', {

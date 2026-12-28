@@ -1,10 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { eq, sql } from 'drizzle-orm';
 import { createApp } from '../worker/app';
-import { createAuth, currentAdmin, isAdminEmail, signingSecret } from '../worker/auth';
+import { createAuth, currentAdmin, currentUser, isAdminEmail, signingSecret } from '../worker/auth';
 import { importRecord, loadLibrary } from '../worker/content';
 import { r2Images } from '../worker/images';
-import { atomic, type Db } from '../worker/services';
+import { atomic, type Db, type SignedIn } from '../worker/services';
 import * as s from '../worker/db/schema';
 import { importRecordInput, type ImportRecordInput } from '../shared/schemas';
 import { SAMPLE_RECORDS } from '../shared/sample';
@@ -16,9 +16,10 @@ const ORIGIN = 'https://mhob.test';
 let db: Db;
 let isAdmin = true;
 let allowed = true;
+let visitor: SignedIn | null = null;
 const images = memoryImages();
 const app = createApp(() => localServices(db, {
-  images, allow: async () => allowed,
+  images, allow: async () => allowed, user: async () => visitor,
   admin: async () => (isAdmin ? { email: 'admin@mhob.test', name: 'Admin' } : null),
 }), () => new Date('2026-12-27T07:00:00+07:00'));
 
@@ -34,7 +35,7 @@ const call = async (path: string, options: { method?: string; body?: unknown; or
 };
 
 beforeAll(async () => { db = await neonLocalDb(); await seed(db); });
-beforeEach(() => { isAdmin = true; allowed = true; });
+beforeEach(() => { isAdmin = true; allowed = true; visitor = null; });
 
 describe('public library', () => {
   it('finds a dish in Khmer, English and by another spelling', async () => {
@@ -140,7 +141,6 @@ describe('sign-in', () => {
     expect(isAdminEmail('', '')).toBe(false);
     const auth = createAuth(db, ORIGIN, config);
     const ctx = await auth.$context as any;
-    await expect(ctx.internalAdapter.createUser({ email: 'stranger@x.test', name: 'S', emailVerified: true })).rejects.toThrow();
     const user = await ctx.internalAdapter.createUser({ email: 'boss@mhob.test', name: 'Boss', emailVerified: true });
     const session = await ctx.internalAdapter.createSession(user.id);
     const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(config.secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -149,8 +149,71 @@ describe('sign-in', () => {
     expect(await currentAdmin(auth, request(`${session.token}.${signature}`), config.adminEmails)).toMatchObject({ email: 'boss@mhob.test' });
     expect(await currentAdmin(auth, request(`${session.token}.${signature}`), 'two@mhob.test')).toBeNull();
     expect(await currentAdmin(auth, request(`${session.token}.wrong`), config.adminEmails)).toBeNull();
+    expect(await currentUser(auth, request(`${session.token}.${signature}`), 'two@mhob.test')).toMatchObject({ id: user.id, isAdmin: false });
     await db.update(s.user).set({ emailVerified: false }).where(eq(s.user.id, user.id));
     expect(await currentAdmin(auth, request(`${session.token}.${signature}`), config.adminEmails)).toBeNull();
+    expect(await currentUser(auth, request(`${session.token}.${signature}`), '')).toBeNull();
+  });
+  it('lets anyone sign in, and does not keep their Google keys', async () => {
+    const ctx = await createAuth(db, ORIGIN, config).$context as any;
+    const user = await ctx.internalAdapter.createUser({ email: 'visitor@x.test', name: 'V', emailVerified: true });
+    await ctx.internalAdapter.createAccount({ userId: user.id, providerId: 'google', accountId: '1', accessToken: 'a', refreshToken: 'r', idToken: 'i' });
+    const [account] = await db.select().from(s.account).where(eq(s.account.userId, user.id));
+    expect(account).toMatchObject({ accountId: '1', accessToken: null, refreshToken: null, idToken: null });
+  });
+});
+
+describe('saved dishes and ratings', () => {
+  const person = (id: string): SignedIn => ({ id, name: id, email: `${id}@x.test`, isAdmin: false });
+  const [dara, sophea] = [person('dara'), person('sophea')];
+  beforeAll(async () => { await db.insert(s.user).values([dara, sophea].map(({ id, name, email }) => ({ id, name, email, emailVerified: true }))); });
+
+  it('need sign-in, and requests from Mhob itself', async () => {
+    expect((await call('/api/me')).json).toEqual({ user: null, saved: [], rated: {} });
+    expect((await call('/api/me/saved')).status).toBe(401);
+    expect((await call('/api/me/saved/fish-amok', { method: 'PUT' })).status).toBe(401);
+    expect((await call('/api/me/ratings/fish-amok', { method: 'PUT', body: { stars: 5 } })).status).toBe(401);
+    expect((await call('/api/me', { method: 'DELETE' })).status).toBe(401);
+    visitor = dara;
+    expect((await call('/api/me/saved/fish-amok', { method: 'PUT', origin: 'https://evil.test' })).status).toBe(403);
+    expect((await call('/api/me', { method: 'DELETE', origin: null })).status).toBe(403);
+  });
+  it('save and remove a dish, for this person only', async () => {
+    visitor = dara;
+    expect((await call('/api/me/saved/fish-amok', { method: 'PUT' })).status).toBe(200);
+    expect((await call('/api/me/saved/fish-amok', { method: 'PUT' })).status).toBe(200);
+    await call('/api/me/saved/beef-lok-lak', { method: 'PUT' });
+    expect((await call('/api/me/saved')).json.map((f: any) => f.slug).sort()).toEqual(['beef-lok-lak', 'fish-amok']);
+    expect((await call('/api/me/saved/nope', { method: 'PUT' })).status).toBe(404);
+    visitor = sophea;
+    expect((await call('/api/me/saved')).json).toEqual([]);
+    await call('/api/me/saved/fish-amok', { method: 'DELETE' });
+    visitor = dara;
+    expect((await call('/api/me')).json.saved).toHaveLength(2);
+    await call('/api/me/saved/beef-lok-lak', { method: 'DELETE' });
+    expect((await call('/api/me')).json.saved).toEqual(['fish-amok']);
+  });
+  it('count one rating per person and show the average', async () => {
+    expect((await call('/api/foods/fish-amok')).json).toMatchObject({ stars: null, ratings: 0 });
+    visitor = dara;
+    await call('/api/me/ratings/fish-amok', { method: 'PUT', body: { stars: 2 } });
+    expect((await call('/api/me/ratings/fish-amok', { method: 'PUT', body: { stars: 5 } })).json).toEqual({ stars: 5, ratings: 1 });
+    visitor = sophea;
+    expect((await call('/api/me/ratings/fish-amok', { method: 'PUT', body: { stars: 4 } })).json).toEqual({ stars: 4.5, ratings: 2 });
+    expect((await call('/api/me')).json.rated).toEqual({ 'fish-amok': 4 });
+    expect((await call('/api/foods?q=amok')).json.items[0]).toMatchObject({ stars: 4.5, ratings: 2 });
+    for (const body of [{ stars: 0 }, { stars: 6 }, { stars: 4.5 }, { stars: '5' }, {}]) {
+      expect((await call('/api/me/ratings/fish-amok', { method: 'PUT', body })).status).toBe(400);
+    }
+    expect((await call('/api/me/ratings/fish-amok', { method: 'DELETE' })).json).toEqual({ stars: 5, ratings: 1 });
+  });
+  it('disappear when the person deletes the account', async () => {
+    visitor = dara;
+    expect((await call('/api/me', { method: 'DELETE' })).status).toBe(200);
+    expect(await db.select().from(s.user).where(eq(s.user.id, 'dara'))).toEqual([]);
+    expect(await db.select().from(s.favorites)).toEqual([]);
+    expect((await call('/api/foods/fish-amok')).json).toMatchObject({ stars: null, ratings: 0 });
+    expect(await db.select().from(s.user).where(eq(s.user.id, 'sophea'))).toHaveLength(1);
   });
 });
 

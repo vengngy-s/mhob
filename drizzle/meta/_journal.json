@@ -15,6 +15,13 @@
       "when": 1798446582882,
       "tag": "0001_futuristic_red_hulk",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798462119771,
+      "tag": "0002_favorites_ratings",
+      "breakpoints": true
     }
   ]
 }

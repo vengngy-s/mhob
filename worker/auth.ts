@@ -1,6 +1,5 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { APIError } from 'better-auth/api';
 import * as schema from './db/schema';
 import type { Db } from './services';
 
@@ -40,24 +39,28 @@ export function createAuth(db: Db, origin: string, config: AuthConfig) {
       google: { clientId: config.googleClientId, clientSecret: config.googleClientSecret, prompt: 'select_account' },
     },
     advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] } },
+    // Google is only asked who the person is, so its keys are not kept.
+    account: { updateAccountOnSignIn: false },
     databaseHooks: {
-      user: {
-        create: {
-          // Phase 1 has no public accounts. Remove this check in Phase 2.
-          before: async (user) => {
-            if (!isAdminEmail(user.email, config.adminEmails)) {
-              throw new APIError('FORBIDDEN', { message: 'not_admin' });
-            }
-          },
-        },
+      account: {
+        create: { before: async (account) => ({ data: { ...account, accessToken: null, refreshToken: null, idToken: null } }) },
       },
     },
   });
 }
 
-/** Checks the current list every time, so removing an email takes effect at once. */
-export async function currentAdmin(auth: ReturnType<typeof createAuth>, request: Request, adminEmails: string) {
+type Auth = ReturnType<typeof createAuth>;
+
+/** The signed-in visitor, or null. */
+export async function currentUser(auth: Auth, request: Request, adminEmails: string) {
   const session = await auth.api.getSession({ headers: request.headers });
-  if (!session?.user.emailVerified || !isAdminEmail(session.user.email, adminEmails)) return null;
-  return { email: session.user.email, name: session.user.name };
+  if (!session?.user.emailVerified) return null;
+  const { id, name, email } = session.user;
+  return { id, name, email, isAdmin: isAdminEmail(email, adminEmails) };
+}
+
+/** Checks the current list every time, so removing an email takes effect at once. */
+export async function currentAdmin(auth: Auth, request: Request, adminEmails: string) {
+  const user = await currentUser(auth, request, adminEmails);
+  return user?.isAdmin ? { email: user.email, name: user.name } : null;
 }

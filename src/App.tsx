@@ -1,15 +1,19 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
 import { useI18n } from './lib/i18n';
+import { useMe } from './lib/me';
 import { Home } from './pages/Home';
 import { Library } from './pages/Library';
 import { Food } from './pages/Food';
 import { Today } from './pages/Today';
+import { Saved } from './pages/Saved';
+import { Privacy } from './pages/Privacy';
 
 const Admin = lazy(() => import('./pages/admin/Admin'));
 
 function Header() {
   const { t, lang, setLang } = useI18n();
+  const { user } = useMe();
   const nav = ({ isActive }: { isActive: boolean }) =>
     `py-2 font-semibold underline-offset-8 decoration-2 decoration-turmeric hover:underline ${isActive ? 'underline' : ''}`;
   return (
@@ -26,9 +30,10 @@ function Header() {
             </button>
           ))}
         </div>
-        <nav className="order-3 flex w-full gap-6 sm:order-2 sm:w-auto">
+        <nav className="order-3 flex w-full gap-5 sm:order-2 sm:gap-6 sm:w-auto">
           <NavLink to="/today" className={nav}>{t('today')}</NavLink>
           <NavLink to="/food" end className={nav}>{t('library')}</NavLink>
+          <NavLink to="/saved" className={nav}>{user ? t('saved') : t('signIn')}</NavLink>
         </nav>
       </div>
     </header>
@@ -54,12 +59,14 @@ export function App() {
           <Route path="/food" element={<Library />} />
           <Route path="/food/:slug" element={<Food key={pathname} />} />
           <Route path="/today" element={<Today />} />
+          <Route path="/saved" element={<Saved />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/admin/*" element={<Suspense fallback={<p className="page py-20">{t('loading')}…</p>}><Admin /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <footer className="mt-20 border-t border-line">
-        <p className="page py-8 text-stem">{t('footer')}</p>
+        <p className="page flex flex-wrap gap-x-6 gap-y-2 py-8 text-stem">{t('footer')} <Link className="link" to="/privacy">{t('privacy')}</Link></p>
       </footer>
     </div>
   );

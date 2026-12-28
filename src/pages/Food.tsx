@@ -9,6 +9,7 @@ import { useTitle } from '../lib/title';
 import { sourceText } from '../../shared/sources';
 import { LEVELS, MEAL_NAMES, SPICE, Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from '../components/BowlArt';
+import { RateDish, SaveButton } from '../components/Social';
 import { cloth, DishGrid, DishPhoto, LoadError } from '../components/ui';
 
 function Credit({ image }: { image: FoodImage }) {
@@ -97,7 +98,11 @@ export function Food() {
             <Link className="link" to={`/food?category=${food.category.slug}`}>{lang === 'km' ? food.category.nameKm : food.category.nameEn}</Link>
             {food.mealTypes.map((m) => <Link key={m} className="link" to={`/food?meal=${m}`}>{pair(MEAL_NAMES[m])}</Link>)}
           </p>
-          <button className="btn btn-line no-print mt-5" onClick={() => void share()}><Share2 size={18} aria-hidden /><span aria-live="polite">{copied ? t('copied') : t('share')}</span></button>
+          <div className="no-print mt-5 flex flex-wrap gap-3">
+            <SaveButton slug={food.slug} />
+            <button className="btn btn-line" onClick={() => void share()}><Share2 size={18} aria-hidden /><span aria-live="polite">{copied ? t('copied') : t('share')}</span></button>
+          </div>
+          <RateDish slug={food.slug} rating={food} />
           {food.isSample && <p className="mt-6 max-w-[60ch] rounded-xl bg-husk px-4 py-3 text-[0.98rem]">{t('sampleNote')}</p>}
         </div>
       </div>
