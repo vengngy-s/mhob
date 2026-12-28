@@ -9,7 +9,10 @@ Radish=រ៉ាឌី; Coconut water=ទឹកដូង; Salted radish=ឆៃ�
 Dark leafy greens=ស្ពៃខ្មៅ; Crispy rice crackers=បាយក្ដាំងបំពង; Bamboo shoots=ទំពាំង; Neem shoots and flowers=ស្ដៅ; Moringa pods=ផ្លែម្រុំ; Green bananas=ចេកជ្វាខ្ចី; Seasoning sauce=ទឹកម៉ាស៊ី; Green beans=សណ្ដែកបំពង់; Green chilli=ម្ទេសខ្ចី; Dove or pigeon=លលក; Beetroot=បែតឺរ៉ាវ; French beans=សណ្ដែកបារាំង; Salad oil=ប្រេងសាឡាត់
 Bread=នំប៉័ង; Canned mushrooms=ផ្សិតកំប៉ុង; Butter=ប័រ; Pea eggplants=ត្រប់ពុតរំញង; Mackerel=ត្រីប្លាធូ; Chilli leaves=ស្លឹកម្ទេស; Saraman curry paste=គ្រឿងសារ៉ាម៉ាន់; Whole coconuts=ផ្លែដូង; Dried sandan=សណ្ដាន់ក្រៀម; Salted crab=ក្ដាមប្រៃ; Whole duck=ទាទាំងមូល; Dried lotus seeds=គ្រាប់ឈូកក្រៀម; Chayote=ផ្លែស៊ូ
 Eel=អន្ទង់; Crickets=ចង្រិត; Quail=ក្រួច; Krasang (sour fruit)=ក្រសាំង; Green tamarind=អំពិលខ្ចី; Watercress=ក្រែសសុង
-Brandy=ស្រាបារាំង; Indian mackerel=ត្រីកាម៉ុង; Whole chicken=មាន់ទាំងមូល; Tim spice mix=គ្រឿងទឹម; River catfish fillet=សាច់ត្រីសណ្ដាយ; Half-ripe mango=ស្វាយល្ហួត; Pig's ear=ត្រចៀកជ្រូក; Pomelo=ក្រូចថ្លុង; Proh leaves=ស្លឹកប្រោះ
+Brandy=ស្រាបារាំង; Indian mackerel=ត្រីកាម៉ុង; Whole chicken=មាន់ទាំងមូល; Tim spice mix=គ្រឿងទឹម; River catfish fillet=សាច់ត្រីសណ្ដាយ; Half-ripe mango=ស្វាយល្ហួត; Pig's ear=ត្រចៀកជ្រូក; Pomelo=ក្រូចថ្លុង; Proh sva leaves=ស្លឹកប្រោះស្វា
+Dried seaweed strands=សារាយក្រៀម; Winged beans=ផ្លែពពាយ; Shrimp paste relish (kapi phao)=កាពិផាវ; Black glutinous rice=អង្ករដំណើបខ្មៅ; Hot water=ទឹកក្ដៅ; Purple yam=ដំឡូងដូង; Tapioca starch=ម្សៅដំឡូង; Red food coloring=ពណ៌ក្រហមសម្រាប់អាហារ; Jasmine flowers=ផ្កាម្លិះ; Cassava=ដំឡូងឈើ; Coconut oil=ប្រេងដូង; Water chestnuts=មើមផ្លុង; Agar strands=សារាយធ្វើចាហួយ
+Food-grade alum=សាច់ជូរ; Limewater (food grade)=ទឹកកំបោរ; Star gooseberries=កន្ទួត; Dried red dates (jujubes)=ពុទ្រាស្រុកចិន; Pandan leaves=ស្លឹកតើយ; Durian=ធូរេន; Tamarind seeds=គ្រាប់អំពិល; Baking powder=ម្សៅប៉ោង; Unripe nam wah bananas=ចេកណាំវ៉ាចាស់
+Ripe jackfruit=ខ្នុរទុំ; Ripe melon (trasak srov)=ត្រសក់ស្រូវ; Sugarcane=អំពៅ; Mature coconut flesh=សាច់ដូងចាស់; Red bell pepper=ម្ទេសប្លោកទុំ; Bael fruit=ផ្លែព្នៅ; Rice washing water=ទឹកអង្ករ
 `);
 
 export const NOTES = table(`
@@ -17,4 +20,6 @@ thinly sliced=ហាន់ស្ដើង; chopped=ចិញ្ច្រាំ; 
 croaker or similar, chopped=ត្រីប្រមា ឬត្រីស្រដៀង ចិញ្ច្រាំ
 sheatfish or similar, cleaned=ត្រីកែស ឬត្រីស្រដៀង លាងស្អាត; or the same weight of chicken=ឬសាច់មាន់ទម្ងន់ដូចគ្នា
 goby or similar, cleaned=ត្រីដំរី ឬត្រីស្រដៀង លាងស្អាត
+optional, unsprayed=បើចង់ កុំប្រើផ្កាបាញ់ថ្នាំ; peeled, soaked=បកសំបក ត្រាំទឹក
+small, just ripe=ផ្លែតូច ទុំល្មម
 `);

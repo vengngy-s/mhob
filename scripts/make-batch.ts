@@ -20,7 +20,9 @@ import { compareKey, slugify } from '../shared/text';
 
 const at = BOOK_BATCHES.findIndex((b) => b.name === process.argv[2]);
 if (at < 0) throw new Error('Name a batch, for example cookbook-2');
-const { name, dishes } = BOOK_BATCHES[at];
+const to = process.argv[3] ? BOOK_BATCHES.findIndex((b) => b.name === process.argv[3]) : at; // Optional last batch, to load several together.
+if (to < at) throw new Error('The last batch must come after the first');
+const picked = BOOK_BATCHES.slice(at, to + 1), dishes = picked.flatMap((b) => b.dishes), name = picked.map((b) => b.name).join('+');
 const before = [...NIPH_RECORDS, ...MENU_STIR_FRY_RECORDS, ...MENU_SOUP_RECORDS, ...MENU_MAIN_RECORDS, ...MENU_SOUR_SOUP_RECORDS, ...COOKBOOK_RECORDS, ...BOOK_BATCHES.slice(0, at).flatMap((b) => b.dishes.map((d) => d.record))];
 type Rows = Array<Record<string, any>>;
 const run = async (db: any, q: string): Promise<Rows> => (await db.execute(sql.raw(q))).rows;
@@ -76,7 +78,7 @@ a.forEach((x, i) => { console.log(x.t, x.n, x.h); if (x.h !== b[i].h || x.n !== 
 const expected = a.map((x) => x.h);
 const total = await run(test, 'select count(*)::int n from foods'); console.log('dishes on the site after this batch:', total[0].n);
 mkdirSync('.setup', { recursive: true });
-writeFileSync('worker/batch.ts', `/** Written by scripts/make-batch.ts. */\nexport const BATCH = ${J({ name, statement, check, expected })};\n`);
+writeFileSync('worker/batch.ts', `/** Written by scripts/make-batch.ts. Set back to null once the batch is live. */\nexport const BATCH: { name: string; statement: string; check: string; expected: string[] } | null = ${J({ name, statement, check, expected })};\n`);
 const art = BOOK_BATCHES.flatMap((x) => x.dishes.map((d) => [slugify(d.record.food.nameEn!), d.art]));
 writeFileSync('src/components/book-art.ts', `/** Written by scripts/make-batch.ts. Drawings of the cookbook dishes: vessel, base color, then shape, color and count. */\nexport const BOOK_ART: Record<string, string> = {\n${art.map(([s, x]) => `  '${s}': '${x}',`).join('\n')}\n};\n`);
 writeFileSync('.setup/sheet.json', J(dishes.map((d) => ({ page: d.page, ...d.record }))));

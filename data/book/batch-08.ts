@@ -161,12 +161,12 @@ export default `
 រោយសណ្ដែកដី និងវ៉ាន់ស៊ុយ។ // Top with the peanuts and coriander.
 @ plate F0EDCB strip E8703E 10, noodle FFF9EA 5, leaf 4C8A46 6, dot E3B873 6
 
-127|ញាំប្រោះស្វា|Proh leaf salad with pork and coconut|main|LD|nhoam proh,salad,herb leaves|0|25|25|4
-ស្លឹកប្រោះហាន់ឆ្មារ ញាំជាមួយសាច់ជ្រូក បង្គាក្រៀម និងដូងលីង។ // Finely shredded proh leaves, a fragrant leaf of the ginger family, with pork, dried shrimp and toasted coconut.
-= Proh leaves:200 g:thinly sliced; Pork belly:200 g; Dried shrimp:4 tbsp:rinsed; Grated coconut:60 g; Lime juice:3 tbsp; Fish sauce:2 tbsp; Sugar:1.5 tbsp; Salt:0.25 tsp; Garlic:5 clove:thinly sliced; Cooking oil:1 tbsp
+127|ញាំប្រោះស្វា|Proh sva leaf salad with pork and coconut|main|LD|nhoam proh,salad,herb leaves|0|25|25|4
+ស្លឹកប្រោះស្វាហាន់ឆ្មារ ញាំជាមួយសាច់ជ្រូក បង្គាក្រៀម និងដូងលីង។ // Finely shredded leaves of the local herb proh sva, with pork, dried shrimp and toasted coconut.
+= Proh sva leaves:200 g:thinly sliced; Pork belly:200 g; Dried shrimp:4 tbsp:rinsed; Grated coconut:60 g; Lime juice:3 tbsp; Fish sauce:2 tbsp; Sugar:1.5 tbsp; Salt:0.25 tsp; Garlic:5 clove:thinly sliced; Cooking oil:1 tbsp
 ស្ងោរសាច់ជ្រូក 20 នាទី ឱ្យឆ្អិនល្អ រួចហាន់ស្ដើងៗ។ // Boil the pork for 20 minutes, until cooked through, and slice it thinly.
 បុកបង្គាក្រៀម លីងដូងកោសឱ្យលឿង និងចៀនខ្ទឹមសឱ្យស្រួយ។ // Pound the dried shrimp, toast the coconut until golden and fry the garlic until crisp.
-ច្របល់ស្លឹកប្រោះ សាច់ បង្គាក្រៀម និងដូង ជាមួយទឹកក្រូចឆ្មារ ទឹកត្រី ស្ករ និងអំបិល។ // Toss the leaves, pork, dried shrimp and coconut with the lime juice, fish sauce, sugar and salt.
+ច្របល់ស្លឹកប្រោះស្វា សាច់ បង្គាក្រៀម និងដូង ជាមួយទឹកក្រូចឆ្មារ ទឹកត្រី ស្ករ និងអំបិល។ // Toss the leaves, pork, dried shrimp and coconut with the lime juice, fish sauce, sugar and salt.
 រោយខ្ទឹមសចៀនពីលើ។ // Scatter the fried garlic on top.
 @ plate E3EBC0 strip 2F6239 11, slice E3BFA6 5, dot D9B07A 9, dot E8825A 5
 

@@ -6,6 +6,9 @@ import b5 from './batch-05';
 import b6 from './batch-06';
 import b7 from './batch-07';
 import b8 from './batch-08';
+import b9 from './batch-09';
+import b10 from './batch-10';
+import b11 from './batch-11';
 
 /** Batches in the order they were added. `checked` turns true once a cook has marked the batch correct. */
 export const BOOK_BATCHES: Array<{ name: string; checked: boolean; dishes: BookDish[] }> = [
@@ -16,4 +19,7 @@ export const BOOK_BATCHES: Array<{ name: string; checked: boolean; dishes: BookD
   { name: 'cookbook-6', checked: false, dishes: parseBook(b6, false) },
   { name: 'cookbook-7', checked: false, dishes: parseBook(b7, false) },
   { name: 'cookbook-8', checked: false, dishes: parseBook(b8, false) },
+  { name: 'cookbook-9', checked: false, dishes: parseBook(b9, false) },
+  { name: 'cookbook-10', checked: false, dishes: parseBook(b10, false) },
+  { name: 'cookbook-11', checked: false, dishes: parseBook(b11, false) },
 ];
