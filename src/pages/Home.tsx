@@ -6,6 +6,7 @@ import { useData } from '../lib/api';
 import { useTitle } from '../lib/title';
 import { useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from '../components/BowlArt';
+import { InstallCard } from '../components/Install';
 import { Suggestions } from '../components/Suggestions';
 import { cloth, DishGrid, GridSkeleton, LoadError } from '../components/ui';
 
@@ -25,6 +26,7 @@ export function Home() {
       <h1 className="sr-only">Mhob ម្ហូប</h1>
       <Suggestions />
       <div className="page">
+        <InstallCard />
         <form role="search" className="mt-10 flex max-w-2xl gap-2" onSubmit={(e) => { e.preventDefault(); void navigate(`/food?q=${encodeURIComponent(q.trim())}`); }}>
           <label className="min-w-0 flex-1"><span className="sr-only">{t('search')}</span>
             <input type="search" className="field min-h-13 text-lg" placeholder={t('searchHint')} value={q} onChange={(e) => setQ(e.target.value)} />

@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Mhob ម្ហូប",
+  "short_name": "Mhob",
+  "description": "រូបមន្តម្ហូបខ្មែរ ផែនការម្ហូប និងបញ្ជីទិញឥវ៉ាន់។ Khmer recipes, meal plan and shopping list.",
+  "lang": "km",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf5e4",
+  "theme_color": "#fbf5e4",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "/logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "បញ្ជីទិញឥវ៉ាន់", "url": "/list", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] },
+    { "name": "ផែនការម្ហូប", "url": "/plan", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] },
+    { "name": "ថ្ងៃនេះញ៉ាំអី?", "url": "/today", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] }
+  ]
+}

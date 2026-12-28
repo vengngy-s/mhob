@@ -6,3 +6,9 @@
 /assets/*
   # Not "immutable": while an update spreads, a missing file is answered with the home page, and browsers must not keep that.
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json

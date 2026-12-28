@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router';
 import { useI18n } from './lib/i18n';
+import { InstallButton } from './components/Install';
 import { Header } from './components/Header';
 import { Home } from './pages/Home';
 import { Library } from './pages/Library';
@@ -41,7 +42,7 @@ export function App() {
         </Routes>
       </main>
       <footer className="mt-20 border-t border-line">
-        <p className="page flex flex-wrap gap-x-6 gap-y-2 py-8 text-stem">{t('footer')} <Link className="link" to="/privacy">{t('privacy')}</Link></p>
+        <div className="page flex flex-wrap items-center gap-x-6 gap-y-3 py-8 text-stem"><p>{t('footer')}</p><Link className="link" to="/privacy">{t('privacy')}</Link><InstallButton className="btn btn-line" /></div>
       </footer>
     </div>
   );
