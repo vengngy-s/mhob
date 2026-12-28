@@ -102,6 +102,14 @@ export const COMMONS_PHOTOS: Array<[slug: string, path: string, width: number, a
   ['sweet-corn-in-coconut-milk', '5/5f/Ch%C3%A8_B%E1%BA%AFp.jpg', 4928, 'Zxcvasdfqwer888', 'CC BY-SA 3.0'],
   ['stir-fried-morning-glory', '4/46/DFC_2102_Crispy_fried_pork_stir-fried_with_vibrant_morning_glory_and_chili_peppers_glistening_with_savory_sauce.jpg', 5568, 'PattayaPatrol', 'CC BY-SA 4.0'],
   ['tuk-kralok-fruit-shake', 'c/c3/Mango_Banana_Smoothie.jpg', 3000, 'Irma Sakul', 'CC BY-SA 4.0'],
+  ['stir-fried-cabbage', '6/6f/Stir_Fried_Cabbage_and_Bacon_%E5%9F%B9%E6%A0%B9%E9%AB%98%E4%B8%BD%E8%8F%9C.jpg', 3568, 'Christopher', 'CC BY 2.0'],
+  ['crispy-fried-shrimp', '1/13/Deep-Fried_Shrimp_%2816507010215%29.jpg', 3840, 'Kurt Bauschardt', 'CC BY-SA 2.0'],
+  ['sweet-pork-sausage-with-star-anise', '3/39/Lapchong.JPG', 2592, 'Taman Renyah', 'CC BY 3.0'],
+  ['mixed-vegetable-pickles', '0/05/Dua_gop_2.jpg', 1201, 'Yun Huang Yong, edited by Phó Nháy', 'CC BY 2.0'],
+  ['tomatoes-stuffed-with-pork', '5/51/Tomates_farcies.jpg', 4000, 'Véronique Pagnier', 'CC BY-SA 3.0'],
+  ['baked-cassava-coconut-cake-nom-bak-ben', '7/79/Khu_ngh%E1%BB%89_d%C6%B0%E1%BB%A1ng_%E1%BB%9F_C%C3%A1i_B%C3%A8_%28%C4%90%E1%BB%93_%C4%83n%2C_ti%E1%BB%87c_%C4%91%E1%BB%A9ng%2C_b%C3%A1nh_khoai_m%C3%AC_n%C6%B0%E1%BB%9Bng%29.jpg', 3024, 'Phương Huy', 'CC BY-SA 4.0'],
+  ['lotus-seeds-in-syrup', '0/06/Ch%C3%A8_h%E1%BA%A1t_sen_%C4%90%C3%B4ng_H%C3%A0_nh%C3%A0_l%C3%A0m_v%C3%A0o_n%C4%83m_2016.jpg', 480, 'Phương Huy', 'CC BY-SA 4.0'],
+  ['crispy-sugar-glazed-banana-chips', '0/01/Keripik_pisang_Lampung.JPG', 2592, 'Taman Renyah', 'CC BY-SA 3.0'],
 ];
 export const commonsKey = (path: string, width: number) => `commons:${width}:${path}`;
 
