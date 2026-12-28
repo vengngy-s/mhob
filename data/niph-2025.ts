@@ -6,9 +6,8 @@
  * Where the book gives a range (4-5 slices), one amount is used so servings can scale.
  */
 import type { ImportRecordInput } from '../shared/schemas';
+import { NIPH_SOURCE } from '../shared/sources';
 import type { Unit } from '../shared/units';
-
-export const NIPH_SOURCE = 'Nutrition Laboratory, School of Public Health, NIPH (2025), adapted from the Nham cookbook';
 
 type Row = [km: string, en: string, quantity: number | null, unit?: Unit | null, noteKm?: string, noteEn?: string];
 interface Version { km: string; en: string; change: Record<string, Row | null>; add?: Row[]; tip: [string, string] }
@@ -90,7 +89,7 @@ export const NIPH_RECORDS: ImportRecordInput[] = DISHES.flatMap((d) => {
     rowRef: `${d.en} ${name.en}`.trim(),
     food: {
       nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: slug,
-      mealTypes: ['lunch', 'dinner'], spiciness: 0, tags: d.tags, isSample: true,
+      mealTypes: ['lunch', 'dinner'], spiciness: 0, tags: d.tags, isSample: false,
     },
     category: { slug, nameKm, nameEn },
     recipe: {

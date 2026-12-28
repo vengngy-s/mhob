@@ -135,19 +135,20 @@ describe('added recipes', () => {
     for (const raw of [...NIPH_RECORDS, ...MENU_STIR_FRY_RECORDS, ...MENU_SOUP_RECORDS, ...MENU_MAIN_RECORDS, ...MENU_SOUR_SOUP_RECORDS]) {
       const r = importRecordInput.parse(raw);
       expect(missingForPublish(r)).toEqual([]);
-      expect(r.recipe!.source).toMatch(/NIPH|Daily menu shared by Sean/);
+      expect(r.recipe!.source).toMatch(/(NIPH|Daily menu shared by Sean).*hecked by a home cook/);
       for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
     }
   });
 });
 
 describe('sample data', () => {
-  it('is complete, bilingual and marked as a sample', () => {
+  it('is complete, bilingual and credited to the cook who checked it', () => {
     expect(SAMPLE_RECORDS).toHaveLength(20);
     for (const raw of SAMPLE_RECORDS) {
       const r = importRecordInput.parse(raw);
       expect(missingForPublish(r)).toEqual([]);
-      expect(r.food.isSample).toBe(true);
+      expect(r.food.isSample).toBe(false);
+      expect(r.recipe!.source).toMatch(/hecked by a home cook/);
       for (const s of r.recipe!.steps) expect(s.textKm && s.textEn).toBeTruthy();
       for (const i of r.recipe!.ingredients) expect(i.ingredientKm && i.ingredientEn).toBeTruthy();
     }

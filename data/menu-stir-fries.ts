@@ -1,11 +1,10 @@
 /**
  * Ten everyday stir-fries. The dish names and main ingredients come from a daily menu shared by Sean.
- * The menu has no amounts, times or steps, so those were written for Mhob and are not kitchen-tested yet.
+ * The menu has no amounts, times or steps, so those were written for Mhob. A home cook checked them, but they are not kitchen-tested yet.
  */
 import type { ImportRecordInput } from '../shared/schemas';
+import { MENU_SOURCE } from '../shared/sources';
 import type { Unit } from '../shared/units';
-
-export const MENU_SOURCE = 'Daily menu shared by Sean. Amounts and steps written for Mhob, not yet kitchen-tested';
 
 type Row = [km: string, en: string, quantity: number, unit: Unit, noteKm?: string, noteEn?: string];
 const PORK: Row = ['សាច់ជ្រូក', 'Pork', 200, 'g', 'ហាន់ស្ដើង', 'thinly sliced'];
@@ -63,7 +62,7 @@ export const MENU_STIR_FRY_RECORDS: ImportRecordInput[] = DISHES.map((d) => ({
   rowRef: d.en,
   food: {
     nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: 'stir-fried',
-    mealTypes: ['lunch', 'dinner'], spiciness: 0, tags: d.tags, isSample: true,
+    mealTypes: ['lunch', 'dinner'], spiciness: 0, tags: d.tags, isSample: false,
   },
   category: { slug: 'stir-fried', nameKm: 'ម្ហូបឆា', nameEn: 'Stir-fried dishes' },
   recipe: {

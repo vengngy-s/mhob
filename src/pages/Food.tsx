@@ -5,6 +5,7 @@ import { formatQuantity, scaleQuantity, UNITS } from '../../shared/units';
 import { imageUrl, type FoodDetail, type Recipe } from '../../shared/types';
 import { useData } from '../lib/api';
 import { useTitle } from '../lib/title';
+import { sourceText } from '../../shared/sources';
 import { LEVELS, MEAL_NAMES, SPICE, Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from '../components/BowlArt';
 import { cloth, DishGrid, LoadError } from '../components/ui';
@@ -161,7 +162,7 @@ function RecipeBody({ recipe }: { recipe: Recipe }) {
         {(recipe.tipsKm || recipe.tipsEn) && (
           <div className="mt-8 rounded-xl bg-leaf-soft px-5 py-4"><h3 className="font-sans text-lg font-bold">{t('tips')}</h3><p className="mt-1 max-w-[60ch]"><Text km={recipe.tipsKm} en={recipe.tipsEn} /></p></div>
         )}
-        {recipe.source && <p className="mt-6 text-sm text-stem">{t('source')}: {recipe.source}</p>}
+        {recipe.source && <p className="mt-6 text-sm text-stem">{t('source')}: {sourceText(recipe.source, lang)}</p>}
       </section>
     </div>
   );

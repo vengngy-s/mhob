@@ -2,7 +2,7 @@
 
 A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. This is Phase 1: the public site and the admin pages.
 
-> **The 20 included dishes are sample data.** A Khmer cook has not checked the amounts, steps or Khmer wording. Correct or replace them before launch.
+> **The recipes were checked by a home cook on 28 December 2026.** Apart from the NIPH recipes, nobody has cooked them with these exact amounts yet, and each page says so.
 
 ## Try it first, with no accounts
 

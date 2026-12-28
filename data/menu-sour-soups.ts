@@ -1,10 +1,10 @@
 /**
  * The last six dishes of the daily menu shared by Sean: names and main ingredients come from the menu.
- * The menu has no amounts, times or steps, so those were written for Mhob and are not kitchen-tested yet.
+ * The menu has no amounts, times or steps, so those were written for Mhob. A home cook checked them, but they are not kitchen-tested yet.
  */
 import type { ImportRecordInput } from '../shared/schemas';
 import type { Unit } from '../shared/units';
-import { MENU_SOURCE } from './menu-stir-fries';
+import { MENU_SOURCE } from '../shared/sources';
 
 type Row = [km: string, en: string, quantity: number | null, unit: Unit | null, noteKm?: string, noteEn?: string];
 type Text = [km: string, en: string];
@@ -61,7 +61,7 @@ const DISHES: Dish[] = [
 
 export const MENU_SOUR_SOUP_RECORDS: ImportRecordInput[] = DISHES.map((d) => ({
   rowRef: d.en,
-  food: { nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: d.category, mealTypes: ['lunch', 'dinner'], spiciness: d.spicy, tags: d.tags, isSample: true },
+  food: { nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: d.category, mealTypes: ['lunch', 'dinner'], spiciness: d.spicy, tags: d.tags, isSample: false },
   category: { slug: d.category, nameKm: CATEGORIES[d.category][0], nameEn: CATEGORIES[d.category][1] },
   recipe: {
     nameKm: '', nameEn: '', prepMinutes: d.prep, cookMinutes: d.cook, servings: 4, difficulty: 'easy', tipsKm: d.tip?.[0], tipsEn: d.tip?.[1], source: MENU_SOURCE,

@@ -1,8 +1,8 @@
 /**
- * SAMPLE DATA. Simplified home-style versions written to fill the site while it
- * is being built. The amounts, steps and Khmer wording have not been checked by
- * a Khmer cook. Replace or correct them before launch.
+ * The first 20 dishes. Simplified home-style versions written for Mhob.
+ * A home cook checked them on 28 December 2026. They are not kitchen-tested yet.
  */
+import { MHOB_SOURCE } from './sources';
 import type { Meal } from './meals';
 import type { Unit } from './units';
 import type { CategoryInput, ImportRecordInput } from './schemas';
@@ -278,12 +278,12 @@ export const SAMPLE_RECORDS: ImportRecordInput[] = DISHES.map((d) => {
     rowRef: d.en,
     food: {
       nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: d.cat,
-      mealTypes: d.meals, region: d.region ?? '', spiciness: d.spice ?? null, tags: d.tags, isFeatured: !!d.featured, isSample: true,
+      mealTypes: d.meals, region: d.region ?? '', spiciness: d.spice ?? null, tags: d.tags, isFeatured: !!d.featured, isSample: false,
     },
     category: { slug: category.slug, nameKm: category.nameKm, nameEn: category.nameEn },
     recipe: {
       prepMinutes: d.time[0], cookMinutes: d.time[1], servings: d.serves, difficulty: d.level ?? 'easy',
-      tipsKm: d.tip?.[0], tipsEn: d.tip?.[1], source: 'Sample data – not yet checked by a cook',
+      tipsKm: d.tip?.[0], tipsEn: d.tip?.[1], source: MHOB_SOURCE,
       ingredients: d.ing.map(([key, quantity, unit, extra]) => ({
         ingredientKm: I[key][0], ingredientEn: I[key][1], quantity, unit: unit ?? null,
         noteKm: extra?.note?.[0], noteEn: extra?.note?.[1], substituteKm: extra?.or?.[0], substituteEn: extra?.or?.[1],
