@@ -110,6 +110,13 @@ export const COMMONS_PHOTOS: Array<[slug: string, path: string, width: number, a
   ['baked-cassava-coconut-cake-nom-bak-ben', '7/79/Khu_ngh%E1%BB%89_d%C6%B0%E1%BB%A1ng_%E1%BB%9F_C%C3%A1i_B%C3%A8_%28%C4%90%E1%BB%93_%C4%83n%2C_ti%E1%BB%87c_%C4%91%E1%BB%A9ng%2C_b%C3%A1nh_khoai_m%C3%AC_n%C6%B0%E1%BB%9Bng%29.jpg', 3024, 'Phương Huy', 'CC BY-SA 4.0'],
   ['lotus-seeds-in-syrup', '0/06/Ch%C3%A8_h%E1%BA%A1t_sen_%C4%90%C3%B4ng_H%C3%A0_nh%C3%A0_l%C3%A0m_v%C3%A0o_n%C4%83m_2016.jpg', 480, 'Phương Huy', 'CC BY-SA 4.0'],
   ['crispy-sugar-glazed-banana-chips', '0/01/Keripik_pisang_Lampung.JPG', 2592, 'Taman Renyah', 'CC BY-SA 3.0'],
+  // Close to the recipe, not exact. Approved by Sean.
+  ['winter-melon-soup', '5/52/Winter_melon_soup_in_home.jpg', 4000, 'Peachyeung316', 'CC BY-SA 4.0'],
+  ['siu-mai-pork-meatballs', 'f/f1/Homemade_style_pork_shumai_in_Hong_Kong.jpg', 5184, 'Peachyeung316', 'CC BY-SA 4.0'],
+  ['rice-porridge-with-pork-balls-liver-and-fish', 'f/f2/Jok_mu_sap.JPG', 1920, 'Takeaway', 'CC BY-SA 3.0'],
+  ['kling-style-chicken-curry-with-potatoes', '1/1c/Cambodian_chicken_curry.jpg', 1760, 'stu_spivack', 'CC BY-SA 2.0'],
+  ['sweet-and-sour-pork-with-carrot-and-pineapple', '2/2e/Sweet_and_sour_pork.jpg', 3920, 'ProjectManhattan', 'CC BY-SA 3.0'],
+  ['braised-pork-ribs-with-ginger', 'c/c9/%E7%BA%A2%E7%83%A7%E6%8E%92%E9%AA%A8_Braised_Pork_Ribs_-_Dainty_Sichuan_%282283778476%29.jpg', 2048, 'Alpha', 'CC BY-SA 2.0'],
 ];
 export const commonsKey = (path: string, width: number) => `commons:${width}:${path}`;
 
@@ -124,6 +131,7 @@ export const FLICKR_PHOTOS: Array<[slug: string, member: string, photo: string, 
   ['coconut-agar-jelly', 'camusa', '1145/1308656036_f1a40d75c7', 'ssour', 'CC BY 2.0'],
   ['shrimp-lime-soup', 'camusa', '1329/1350335009_c8cbeeb5f8', 'ssour', 'CC BY 2.0'],
   ['durian-sticky-rice', 'insatiablemunchies', '700/23091046563_71bbc140cf', 'insatiablemunch', 'CC BY 2.0'],
+  ['stir-fried-kuy-teav', 'stuart_spivack', '2325/2101877665_78d5e9d653', 'stu_spivack', 'CC BY-SA 2.0'], // Shrimp, not pork. Approved by Sean.
 ];
 export const flickrKey = (member: string, photo: string) => `flickr:${member}:${photo}`;
 
