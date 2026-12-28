@@ -63,11 +63,12 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
   // Loads the recipe batch that was deployed with this version. It takes no input and can only run once (see scripts/make-batch.ts).
   app.get('/api/batch', async (c) => {
     c.header('Cache-Control', 'no-store');
-    if (!BATCH) return c.json({ batch: null });
+    const batch = BATCH;
+    if (!batch) return c.json({ batch: null });
     const { db } = c.var.services;
-    await db.execute(sql.raw(BATCH.statement));
-    const rows = (await db.execute(sql.raw(BATCH.check))).rows as Array<{ t: string; n: number; h: string }>;
-    return c.json({ batch: BATCH.name, loaded: rows.map((r) => `${r.t} ${r.n}`), matches: rows.every((r, i) => r.h === BATCH.expected[i]) });
+    await db.execute(sql.raw(batch.statement));
+    const rows = (await db.execute(sql.raw(batch.check))).rows as Array<{ t: string; n: number; h: string }>;
+    return c.json({ batch: batch.name, loaded: rows.map((r) => `${r.t} ${r.n}`), matches: rows.every((r, i) => r.h === batch.expected[i]) });
   });
 
   app.get('/api/categories', async (c) => {
