@@ -5,6 +5,7 @@ import { recommend, type Candidate } from '../shared/recommend';
 import { compareKey, normalizeText, similarity, slugify } from '../shared/text';
 import { autoMap, buildRecords, matchSheetName, missingColumns, SHEETS, SHEET_NAMES, TEMPLATE_EXAMPLE, type RawSheets } from '../shared/importer';
 import { SAMPLE_RECORDS } from '../shared/sample';
+import { COOKBOOK_RECORDS } from '../data/cookbook-1';
 import { MENU_MAIN_RECORDS } from '../data/menu-mains';
 import { MENU_SOUP_RECORDS } from '../data/menu-soups';
 import { MENU_SOUR_SOUP_RECORDS } from '../data/menu-sour-soups';
@@ -136,6 +137,19 @@ describe('added recipes', () => {
       const r = importRecordInput.parse(raw);
       expect(missingForPublish(r)).toEqual([]);
       expect(r.recipe!.source).toMatch(/(NIPH|Daily menu shared by Sean).*hecked by a home cook/);
+      for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
+    }
+  });
+});
+
+describe('cookbook recipes', () => {
+  it('are complete, bilingual, credited and marked as samples until a cook checks them', () => {
+    expect(COOKBOOK_RECORDS).toHaveLength(20);
+    for (const raw of COOKBOOK_RECORDS) {
+      const r = importRecordInput.parse(raw);
+      expect(missingForPublish(r)).toEqual([]);
+      expect(r.recipe!.source.includes('not yet checked by a cook')).toBe(r.food.isSample);
+      expect(r.recipe!.source).toMatch(/Long Saving/);
       for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
     }
   });
