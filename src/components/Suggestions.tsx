@@ -7,7 +7,7 @@ import type { TodayResult } from '../../shared/types';
 import { api, recentDishes, rememberDishes } from '../lib/api';
 import { MEAL_NAMES, MEAL_NOW, Text, useI18n } from '../lib/i18n';
 import { BowlArt } from './BowlArt';
-import { cloth, LoadError, Select } from './ui';
+import { cloth, DishPhoto, LoadError, Select } from './ui';
 
 /** The cloth changes with the time of day. */
 const MEAL_CLOTH: Record<Meal | 'late', string> = {
@@ -99,9 +99,9 @@ export function Suggestions({ full = false }: { full?: boolean }) {
                     <li key={f.slug}>
                       <Link to={`/food/${f.slug}`} className="group flex items-center gap-4 text-ink sm:block">
                         <div className={`w-[42%] shrink-0 sm:mx-auto sm:w-full ${i === 1 && items.length === 3 ? 'sm:max-w-[19rem]' : 'sm:max-w-[16.5rem] sm:pt-6'}`}>
-                          {f.image
-                            ? <img src={f.image} alt="" className="aspect-square w-full rounded-full border-[7px] border-[#fffdf5] object-cover shadow-[6px_9px_0_rgb(29_42_32/0.18)]" />
-                            : <BowlArt slug={f.slug} category={f.category} className="w-full transition-transform duration-500 group-hover:rotate-12" />}
+                          <DishPhoto src={f.image} className="aspect-square w-full rounded-full border-[7px] border-[#fffdf5] object-cover shadow-[6px_9px_0_rgb(29_42_32/0.18)]">
+                            <BowlArt slug={f.slug} category={f.category} className="w-full transition-transform duration-500 group-hover:rotate-12" />
+                          </DishPhoto>
                         </div>
                         <div className="min-w-0 flex-1 rounded-xl bg-rice px-4 py-3 sm:mt-3 sm:text-center">
                           <h3 className="font-sans text-xl leading-snug font-bold group-hover:underline group-hover:underline-offset-4"><Text km={f.nameKm} en={f.nameEn} /></h3>

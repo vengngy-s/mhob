@@ -1,10 +1,17 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { FoodCard } from '../../shared/types';
 import { Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from './BowlArt';
 
 export const cloth = (color: string) => ({ '--cloth': color }) as CSSProperties;
+
+/** A dish photo. If it cannot be loaded, the drawing is shown instead. */
+export function DishPhoto({ src, alt = '', lazy, className, onBroken, children }: { src: string | null; alt?: string; lazy?: boolean; className: string; onBroken?: () => void; children: ReactNode }) {
+  const [broken, setBroken] = useState<string | null>(null);
+  if (!src || broken === src) return children;
+  return <img src={src} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" onError={() => { setBroken(src); onBroken?.(); }} className={className} />;
+}
 
 export function DishTile({ food }: { food: FoodCard }) {
   const { t, minutes, lang } = useI18n();
@@ -13,9 +20,9 @@ export function DishTile({ food }: { food: FoodCard }) {
   return (
     <Link to={`/food/${food.slug}`} className="group block">
       <div className="krama krama-soft aspect-square overflow-hidden rounded-xl" style={cloth(clothFor(food.category))}>
-        {food.image
-          ? <img src={food.image} alt="" loading="lazy" className="size-full object-cover" />
-          : <BowlArt slug={food.slug} category={food.category} className="size-full p-[9%] transition-transform duration-300 group-hover:rotate-6" />}
+        <DishPhoto src={food.image} lazy className="size-full object-cover">
+          <BowlArt slug={food.slug} category={food.category} className="size-full p-[9%] transition-transform duration-300 group-hover:rotate-6" />
+        </DishPhoto>
       </div>
       <p className="mt-3 text-lg leading-snug font-bold group-hover:underline group-hover:underline-offset-4"><Text km={food.nameKm} en={food.nameEn} /></p>
       {first && second && <p lang={lang === 'km' ? 'en' : 'km'} className="text-[0.95rem] leading-relaxed text-stem">{second}</p>}

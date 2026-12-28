@@ -15,6 +15,8 @@ import { importRecordInput, missingForPublish } from '../shared/schemas';
 import { BOOK_BATCHES } from '../data/book';
 import { readArt } from '../src/components/BowlArt';
 import { BOOK_ART } from '../src/components/book-art';
+import { commonsKey, COMMONS_PHOTOS, photoCredit } from '../shared/photos';
+import { imageUrl } from '../shared/types';
 
 describe('serving sizes', () => {
   it('scales and rounds amounts the way a cook would write them', () => {
@@ -192,6 +194,27 @@ describe('sample data', () => {
       expect(r.recipe!.source).toMatch(/hecked by a home cook/);
       for (const s of r.recipe!.steps) expect(s.textKm && s.textEn).toBeTruthy();
       for (const i of r.recipe!.ingredients) expect(i.ingredientKm && i.ingredientEn).toBeTruthy();
+    }
+  });
+});
+
+describe('photos from Wikimedia Commons', () => {
+  it('uses a small size for cards and the original when it is already small', () => {
+    expect(imageUrl('commons:3456:2/2c/Fish_Amok.jpg', 'thumb')).toBe('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fish_Amok.jpg/500px-Fish_Amok.jpg');
+    expect(imageUrl('commons:640:8/8a/Kor_Ko.jpg')).toBe('https://upload.wikimedia.org/wikipedia/commons/8/8a/Kor_Ko.jpg');
+    expect(imageUrl('0b5f', 'thumb')).toBe('/images/0b5f/thumb');
+  });
+  it('credits every photo with its photographer, source and licence', () => {
+    const slugs = new Set([SAMPLE_RECORDS, COOKBOOK_RECORDS, MENU_MAIN_RECORDS, MENU_SOUP_RECORDS, MENU_SOUR_SOUP_RECORDS, MENU_STIR_FRY_RECORDS, NIPH_RECORDS, BOOK_BATCHES.flatMap((b) => b.dishes.map((d) => d.record))]
+      .flat().map((r) => slugify(r.food.nameEn!)));
+    expect(new Set(COMMONS_PHOTOS.map(([slug]) => slug)).size).toBe(COMMONS_PHOTOS.length);
+    for (const [slug, path, width, author, licence] of COMMONS_PHOTOS) {
+      expect(slugs, slug).toContain(slug);
+      const key = commonsKey(path, width), c = photoCredit(key, `${author}, ${licence}`);
+      expect(imageUrl(key), slug).toMatch(/^https:\/\/(thumb|upload)\.wikimedia\.org\//);
+      expect(c, slug).toMatchObject({ author, licence });
+      expect(Boolean(c.licenceUrl) || licence === 'Public domain', slug).toBe(true);
+      expect(decodeURIComponent(c.source!)).toContain('/File:');
     }
   });
 });

@@ -136,7 +136,7 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
     const origin = new URL(c.req.url).origin;
     const title = [food.nameKm, food.nameEn].filter(Boolean).join(' – ');
     const description = food.descriptionKm || food.descriptionEn || 'រូបមន្តម្ហូបខ្មែរនៅលើ Mhob';
-    const image = origin + (food.imageKey ? imageUrl(food.imageKey) : '/share.png');
+    const image = new URL(food.imageKey ? imageUrl(food.imageKey) : '/share.png', origin).href;
     const tags = [
       `<title>${escapeHtml(title)} | Mhob</title>`,
       `<meta name="description" content="${escapeHtml(description)}">`,

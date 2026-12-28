@@ -1,6 +1,7 @@
 import type { Meal } from './meals';
 import type { Unit } from './units';
 import type { Reason } from './recommend';
+import { commonsUrl } from './photos';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type Status = 'draft' | 'published';
@@ -77,4 +78,4 @@ export interface TodayResult {
 export type ImportOutcome = 'imported' | 'draft' | 'duplicate' | 'review' | 'invalid' | 'failed';
 export interface ImportResult { rowRef: string; name: string; outcome: ImportOutcome; message: string }
 
-export const imageUrl = (key: string, size: 'full' | 'thumb' = 'full') => `/images/${key}/${size}`;
+export const imageUrl = (key: string, size: 'full' | 'thumb' = 'full') => commonsUrl(key, size) ?? `/images/${key}/${size}`;

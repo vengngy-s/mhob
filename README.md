@@ -37,7 +37,7 @@ Then open the Worker's **Settings > Variables and Secrets** and add `DATABASE_UR
 
 To deploy from your computer instead, run `npx wrangler login` and `npm run deploy`.
 
-**Photos (optional).** The site shows drawings until photo storage is on. Switch on R2 in the dashboard (it may ask for a payment card), create a bucket named `mhob-images`, and uncomment `r2_buckets` in `wrangler.jsonc`.
+**Photos.** Some dishes show free-to-use photos straight from Wikimedia Commons, listed with their photographers and licences in `shared/photos.ts`. The other dishes show drawings. To upload your own photos on the admin page, turn on photo storage. Switch on R2 in the dashboard (it may ask for a payment card), create a bucket named `mhob-images`, and uncomment `r2_buckets` in `wrangler.jsonc`.
 
 ### 3. Google (admin sign-in)
 In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type **Web application** with these redirect addresses:

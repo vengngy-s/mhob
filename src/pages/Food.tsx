@@ -2,18 +2,32 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Minus, Plus, Share2 } from 'lucide-react';
 import { formatQuantity, scaleQuantity, UNITS } from '../../shared/units';
-import { imageUrl, type FoodDetail, type Recipe } from '../../shared/types';
+import { photoCredit } from '../../shared/photos';
+import { imageUrl, type FoodDetail, type FoodImage, type Recipe } from '../../shared/types';
 import { useData } from '../lib/api';
 import { useTitle } from '../lib/title';
 import { sourceText } from '../../shared/sources';
 import { LEVELS, MEAL_NAMES, SPICE, Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from '../components/BowlArt';
-import { cloth, DishGrid, LoadError } from '../components/ui';
+import { cloth, DishGrid, DishPhoto, LoadError } from '../components/ui';
+
+function Credit({ image }: { image: FoodImage }) {
+  const { t } = useI18n();
+  const { author, source, licence, licenceUrl } = photoCredit(image.key, image.credit);
+  if (!source) return `${t('photo')}: ${author}`;
+  return (
+    <>
+      {t('photo')}: <a className="link" href={source} target="_blank" rel="noreferrer">{author}</a>,{' '}
+      {licenceUrl ? <a className="link" href={licenceUrl} target="_blank" rel="noreferrer">{licence}</a> : licence}, Wikimedia Commons
+    </>
+  );
+}
 
 export function Food() {
   const { slug = '' } = useParams();
   const { t, lang, pair } = useI18n();
   const { data: food, error, reload } = useData<FoodDetail>(`/api/foods/${encodeURIComponent(slug)}`);
+  const [broken, setBroken] = useState<string | null>(null); // Key of a photo that could not be loaded.
   const [photo, setPhoto] = useState(0);
   const [chosen, setChosen] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -51,11 +65,11 @@ export function Food() {
         <div>
           <figure>
             <div className="krama aspect-[5/4] overflow-hidden rounded-xl md:aspect-square" style={cloth(clothFor(food.category.slug))}>
-              {image
-                ? <img src={imageUrl(image.key)} alt={image.altText || title || ''} className="size-full object-cover" />
-                : <BowlArt slug={food.slug} category={food.category.slug} className="size-full p-[4%]" />}
+              <DishPhoto src={image ? imageUrl(image.key) : null} alt={image?.altText || title || ''} className="size-full object-cover" onBroken={() => setBroken(image?.key ?? null)}>
+                <BowlArt slug={food.slug} category={food.category.slug} className="size-full p-[4%]" />
+              </DishPhoto>
             </div>
-            <figcaption className="mt-2 text-sm text-stem">{image ? image.credit && `${t('photo')}: ${image.credit}` : t('drawing')}</figcaption>
+            <figcaption className="mt-2 text-sm text-stem">{image && broken !== image.key ? image.credit && <Credit image={image} /> : t('drawing')}</figcaption>
           </figure>
           {food.images.length > 1 && (
             <div className="mt-2 flex flex-wrap gap-2">
