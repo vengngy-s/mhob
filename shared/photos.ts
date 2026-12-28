@@ -68,3 +68,15 @@ export const COMMONS_PHOTOS: Array<[slug: string, path: string, width: number, a
   ['kaeng-phet-red-chicken-curry', '1/1a/Red_Curry_with_Chicken_-_Little_Thai%2C_Brighton_2024-03-01.jpg', 4032, 'Andy Li', 'CC0'],
 ];
 export const commonsKey = (path: string, width: number) => `commons:${width}:${path}`;
+
+/** The sites a dish may link to when we have no photo of our own. Only a link is kept, never a copy of the photo. */
+const POST_SITES: Record<string, string> = {
+  'facebook.com': 'Facebook', 'fb.watch': 'Facebook', 'instagram.com': 'Instagram', 'tiktok.com': 'TikTok', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube',
+};
+export function postSite(link: string): string | null {
+  if (!URL.canParse(link)) return null;
+  const { protocol, hostname, username, pathname } = new URL(link);
+  if (protocol !== 'https:' || username || pathname === '/') return null;
+  const host = Object.keys(POST_SITES).find((h) => hostname === h || hostname.endsWith(`.${h}`));
+  return host ? POST_SITES[host] : null;
+}

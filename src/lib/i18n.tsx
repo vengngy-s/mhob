@@ -52,6 +52,7 @@ const strings = {
   region: ['តំបន់', 'Region'],
   spice: ['ភាពហឹរ', 'Heat'],
   photo: ['រូបថត', 'Photo'],
+  photoAt: ['មើលរូបថតនៅ', 'See a photo on'],
   drawing: ['រូបគំនូរ មិនមែនរូបថតពិត', 'Illustration, not a photo of the dish'],
   sample: ['គំរូ', 'Sample'],
   sampleNote: ['នេះជារូបមន្តគំរូ។ បរិមាណ និងវិធីធ្វើមិនទាន់បានពិនិត្យដោយចុងភៅខ្មែរនៅឡើយទេ។', 'This is a sample recipe. A Khmer cook has not checked the amounts or steps yet.'],

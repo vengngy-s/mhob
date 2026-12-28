@@ -11,12 +11,12 @@ import { Field, Input, useAction } from './parts';
 
 interface AdminFood {
   id: string; slug: string; nameKm: string; nameEn: string; descriptionKm: string; descriptionEn: string; categorySlug: string;
-  mealTypes: Meal[]; region: string; spiciness: number | null; tags: string[]; status: Status; isFeatured: boolean; isSample: boolean;
+  mealTypes: Meal[]; region: string; spiciness: number | null; tags: string[]; status: Status; isFeatured: boolean; isSample: boolean; photoLink: string; photoLinkBy: string;
   images: FoodImage[]; recipes: Recipe[];
 }
 const EMPTY: AdminFood = {
   id: '', slug: '', nameKm: '', nameEn: '', descriptionKm: '', descriptionEn: '', categorySlug: '', mealTypes: [], region: '',
-  spiciness: null, tags: [], status: 'draft', isFeatured: false, isSample: false, images: [], recipes: [],
+  spiciness: null, tags: [], status: 'draft', isFeatured: false, isSample: false, photoLink: '', photoLinkBy: '', images: [], recipes: [],
 };
 
 export function FoodForm() {
@@ -82,6 +82,8 @@ function Details({ food }: { food: AdminFood }) {
             <option value="">Not known</option>{['Not spicy', 'Mild', 'Spicy', 'Very spicy'].map((x, i) => <option key={x} value={i}>{x}</option>)}
           </select>
         </Field>
+        <Input label="Link to a photo post" hint="A public post on Facebook, Instagram, TikTok or YouTube. We only link to it." value={f.photoLink} onChange={(v) => set('photoLink', v)} />
+        <Input label="Page or person who posted it" value={f.photoLinkBy} onChange={(v) => set('photoLinkBy', v)} />
         <Input label="Tags" hint="Separate with commas. Add other spellings here so search finds them." value={tags} onChange={setTags} />
         <Field label="Status">
           <select className="field" value={f.status} onChange={(e) => set('status', e.target.value as Status)}><option value="draft">Draft</option><option value="published">Published</option></select>

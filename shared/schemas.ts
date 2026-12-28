@@ -1,3 +1,4 @@
+import { postSite } from './photos';
 import { z } from 'zod';
 import { MEALS } from './meals';
 import { UNIT_KEYS, type Unit } from './units';
@@ -35,6 +36,8 @@ export const foodInput = z
     status: z.enum(STATUSES).default('draft'),
     isFeatured: z.boolean().default(false),
     isSample: z.boolean().default(false),
+    photoLink: optional(500).refine((v) => !v || postSite(v), 'Use the https link of a post on Facebook, Instagram, TikTok or YouTube'),
+    photoLinkBy: optional(120),
   })
   .refine((v) => v.nameKm || v.nameEn, eitherName);
 

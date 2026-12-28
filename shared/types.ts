@@ -64,6 +64,8 @@ export interface FoodDetail {
   tags: string[];
   isSample: boolean;
   images: FoodImage[];
+  photoLink: string;
+  photoLinkBy: string;
   recipes: Recipe[];
   related: FoodCard[];
 }

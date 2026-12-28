@@ -116,6 +116,7 @@ export async function getFood(db: Db, slug: string): Promise<FoodDetail | null> 
     slug: food.slug, nameKm: food.nameKm, nameEn: food.nameEn, descriptionKm: food.descriptionKm, descriptionEn: food.descriptionEn,
     category: { slug: category.slug, nameKm: category.nameKm, nameEn: category.nameEn },
     mealTypes: food.mealTypes, region: food.region, spiciness: food.spiciness, tags: food.tags, isSample: food.isSample,
+    photoLink: food.photoLink, photoLinkBy: food.photoLinkBy,
     images: images.map(({ id, key, altText, credit, isMain }) => ({ id, key, altText, credit, isMain })),
     recipes, related: related.map(toCard),
   };

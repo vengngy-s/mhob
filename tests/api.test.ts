@@ -173,6 +173,16 @@ describe('managing dishes', () => {
     await call(`/api/admin/foods/${food.id}`, { method: 'DELETE' });
     expect((await call(`/api/foods/${food.slug}`)).status).toBe(404);
   });
+  it('links to a post on a known site only', async () => {
+    const dish = { nameEn: 'Linked dish', nameKm: 'តំណ', categorySlug: 'main', mealTypes: ['lunch'], status: 'published' };
+    for (const photoLink of ['javascript:alert(1)', 'http://facebook.com/p/1', 'https://facebook.com.evil.test/p/1', 'https://facebook.com', 'https://example.com/p/1']) {
+      expect((await call('/api/admin/foods', { body: { ...dish, photoLink } })).status, photoLink).toBe(400);
+    }
+    const { json: food } = await call('/api/admin/foods', { body: { ...dish, photoLink: 'https://www.facebook.com/page/posts/1', photoLinkBy: 'A page' } });
+    await call(`/api/admin/foods/${food.id}/recipes`, { body: recipe({ status: 'published' }) });
+    expect((await call(`/api/foods/${food.slug}`)).json).toMatchObject({ photoLink: 'https://www.facebook.com/page/posts/1', photoLinkBy: 'A page' });
+    await call(`/api/admin/foods/${food.id}`, { method: 'DELETE' });
+  });
   it('does not delete a category or ingredient that is in use', async () => {
     const cat = (await call('/api/admin/categories')).json.find((c: any) => c.slug === 'main');
     expect((await call(`/api/admin/categories/${cat.id}`, { method: 'DELETE' })).status).toBe(409);

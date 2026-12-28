@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Minus, Plus, Share2 } from 'lucide-react';
 import { formatQuantity, scaleQuantity, UNITS } from '../../shared/units';
-import { photoCredit } from '../../shared/photos';
+import { photoCredit, postSite } from '../../shared/photos';
 import { imageUrl, type FoodDetail, type FoodImage, type Recipe } from '../../shared/types';
 import { useData } from '../lib/api';
 import { useTitle } from '../lib/title';
@@ -70,6 +70,11 @@ export function Food() {
               </DishPhoto>
             </div>
             <figcaption className="mt-2 text-sm text-stem">{image && broken !== image.key ? image.credit && <Credit image={image} /> : t('drawing')}</figcaption>
+            {food.photoLink && (
+              <p className="mt-1 text-sm">
+                <a className="link" href={food.photoLink} target="_blank" rel="noreferrer">{t('photoAt')} {postSite(food.photoLink)}{food.photoLinkBy && ` (${food.photoLinkBy})`}</a>
+              </p>
+            )}
           </figure>
           {food.images.length > 1 && (
             <div className="mt-2 flex flex-wrap gap-2">

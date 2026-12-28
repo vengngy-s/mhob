@@ -90,6 +90,8 @@ export const foods = pgTable('foods', {
   isFeatured: boolean('is_featured').notNull().default(false),
   isSample: boolean('is_sample').notNull().default(false),
   searchText: words('search_text'),
+  photoLink: words('photo_link'), // A public post that shows the dish, for dishes without a photo of our own.
+  photoLinkBy: words('photo_link_by'),
   createdAt: created,
   updatedAt: updated,
 }, (t) => [

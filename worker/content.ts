@@ -15,6 +15,7 @@ export const foodValues = (f: Food, categoryId: string) => ({
   nameKm: f.nameKm, nameEn: f.nameEn, descriptionKm: f.descriptionKm, descriptionEn: f.descriptionEn,
   categoryId, mealTypes: f.mealTypes, region: f.region, spiciness: f.spiciness, tags: f.tags,
   status: f.status, isFeatured: f.isFeatured, isSample: f.isSample,
+  photoLink: f.photoLink, photoLinkBy: f.photoLinkBy,
   searchText: buildSearchText([f.nameKm, f.nameEn, ...f.tags]),
   updatedAt: new Date(),
 });
