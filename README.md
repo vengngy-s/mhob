@@ -1,6 +1,6 @@
 # Mhob ម្ហូប
 
-A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. Visitors can sign in with Google to save dishes and rate them. Reading recipes needs no account.
+A bilingual Khmer and English recipe library, with "What should we eat today?" suggestions. Visitors can sign in with Google to save dishes and rate them. Reading recipes and making a shopping list need no account.
 
 > **74 recipes were checked by a home cook on 28 December 2026.** Apart from the NIPH recipes, nobody has cooked them with these exact amounts yet, and each page says so. **The other 190, from the Khmer cookbook, were reviewed by Sean on the same day**, also not kitchen-tested. They are in `data/book`. A new batch starts with `checked: false`, which gives its dishes the Sample label.
 

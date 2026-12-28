@@ -6,15 +6,15 @@ export const UNITS = {
   l: { en: 'l', km: 'លីត្រ', kind: 'metric' },
   tsp: { en: 'tsp', km: 'ស្លាបព្រាកាហ្វេ', kind: 'fraction' },
   tbsp: { en: 'tbsp', km: 'ស្លាបព្រាបាយ', kind: 'fraction' },
-  cup: { en: 'cup', km: 'ពែង', kind: 'fraction' },
+  cup: { en: 'cup', many: 'cups', km: 'ពែង', kind: 'fraction' },
   piece: { en: '', km: '', kind: 'fraction' },
-  clove: { en: 'cloves', km: 'កំពឹស', kind: 'fraction' },
-  stalk: { en: 'stalks', km: 'ដើម', kind: 'fraction' },
-  leaf: { en: 'leaves', km: 'សន្លឹក', kind: 'fraction' },
-  slice: { en: 'slices', km: 'ចំណិត', kind: 'fraction' },
-  bunch: { en: 'bunch', km: 'បាច់', kind: 'fraction' },
-  pinch: { en: 'pinch', km: 'ចឹប', kind: 'fraction' },
-  can: { en: 'can', km: 'កំប៉ុង', kind: 'fraction' },
+  clove: { en: 'clove', many: 'cloves', km: 'កំពឹស', kind: 'fraction' },
+  stalk: { en: 'stalk', many: 'stalks', km: 'ដើម', kind: 'fraction' },
+  leaf: { en: 'leaf', many: 'leaves', km: 'សន្លឹក', kind: 'fraction' },
+  slice: { en: 'slice', many: 'slices', km: 'ចំណិត', kind: 'fraction' },
+  bunch: { en: 'bunch', many: 'bunches', km: 'បាច់', kind: 'fraction' },
+  pinch: { en: 'pinch', many: 'pinches', km: 'ចឹប', kind: 'fraction' },
+  can: { en: 'can', many: 'cans', km: 'កំប៉ុង', kind: 'fraction' },
 } as const;
 
 export type Unit = keyof typeof UNITS;
@@ -62,4 +62,13 @@ export function formatQuantity(quantity: number, unit: Unit | null): string {
   const total = whole + (best[0] === 1 ? 1 : 0);
   if (total === 0 && best[1] === '') return '¼';
   return `${total || ''}${best[1]}`;
+}
+
+/** "750 g", "2 cloves" or "4½". */
+export function amountText(quantity: number, unit: Unit | null, lang: 'km' | 'en'): string {
+  const number = formatQuantity(quantity, unit);
+  if (!unit) return number;
+  const names: { en: string; km: string; many?: string } = UNITS[unit];
+  const one = /^[¼⅓½⅔¾1]$/.test(number);
+  return `${number} ${lang === 'en' && !one ? names.many ?? names.en : names[lang]}`.trim();
 }

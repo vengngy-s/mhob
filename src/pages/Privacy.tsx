@@ -6,7 +6,7 @@ const ISSUES = 'https://github.com/vengngy-s/mhob/issues';
 const TEXT: Array<{ title: [string, string]; points: Array<[string, string]> }> = [
   { title: ['ពេលមិនបានចូលគណនី', 'Without signing in'], points: [
     ['អ្នកអាចមើលរូបមន្តទាំងអស់ដោយមិនបាច់មានគណនី។ យើងមិនប្រើការផ្សាយពាណិជ្ជកម្ម ឬឧបករណ៍តាមដានទេ។', 'You can read every recipe without an account. We use no advertising and no tracking tools.'],
-    ['ភាសាដែលអ្នកជ្រើស និងម្ហូបដែលទើបណែនាំ ត្រូវរក្សាទុកក្នុងឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។', 'Your language choice and recently suggested dishes stay on your own device.'],
+    ['ភាសាដែលអ្នកជ្រើស ម្ហូបដែលទើបណែនាំ និងបញ្ជីទិញឥវ៉ាន់ ត្រូវរក្សាទុកក្នុងឧបករណ៍របស់អ្នកប៉ុណ្ណោះ។', 'Your language choice, recently suggested dishes and shopping list stay on your own device.'],
     ['រូបថតខ្លះផ្ទុកមកពី Wikimedia Commons និង Flickr ដូច្នេះគេហទំព័រទាំងនោះអាចឃើញអាសយដ្ឋានអ៊ីនធឺណិតរបស់អ្នក។', 'Some photos load from Wikimedia Commons and Flickr, so those sites can see your internet address.'],
   ] },
   { title: ['ពេលចូលគណនីដោយ Google', 'When you sign in with Google'], points: [

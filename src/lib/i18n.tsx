@@ -89,6 +89,25 @@ const strings = {
   average: ['មធ្យមភាគផ្កាយ', 'Average rating'],
   privacy: ['ឯកជនភាព', 'Privacy'],
   privacyShort: ['យើងរក្សាទុកឈ្មោះ អ៊ីមែល និងតំណរូបប្រវត្តិរូបរបស់អ្នក ជាមួយម្ហូប និងផ្កាយដែលអ្នកដាក់។', 'We keep your name, email and profile picture link, with the dishes and stars you add.'],
+  list: ['បញ្ជីទិញឥវ៉ាន់', 'Shopping list'],
+  addToList: ['ដាក់ក្នុងបញ្ជីទិញឥវ៉ាន់', 'Add to shopping list'],
+  changeInList: ['ប្ដូរក្នុងបញ្ជីជា', 'Change the list to'],
+  inList: ['មានក្នុងបញ្ជីទិញឥវ៉ាន់', 'In your shopping list'],
+  listDishes: ['ម្ហូបដែលចង់ធ្វើ', 'Dishes to cook'],
+  addDishes: ['បន្ថែមម្ហូបទៀត', 'Add more dishes'],
+  toBuy: ['ត្រូវទិញ', 'To buy'],
+  atHome: ['មើលនៅផ្ទះសិន ប្រហែលមានហើយ', 'Check at home first'],
+  remove: ['ដកចេញ', 'Remove'],
+  sendList: ['ផ្ញើបញ្ជី', 'Send list'],
+  copyList: ['ចម្លងបញ្ជី', 'Copy list'],
+  listCopied: ['បានចម្លងបញ្ជី', 'List copied'],
+  listHere: ['បញ្ជីនេះរក្សាទុកតែក្នុងឧបករណ៍នេះប៉ុណ្ណោះ។', 'This list is kept only on this device.'],
+  noList: ['បញ្ជីទិញឥវ៉ាន់នៅទទេ', 'Your shopping list is empty'],
+  noListHelp: ['បើកម្ហូបណាមួយ រួចចុច “ដាក់ក្នុងបញ្ជីទិញឥវ៉ាន់”។ គ្រឿងផ្សំពីម្ហូបទាំងអស់នឹងបូកបញ្ចូលគ្នានៅទីនេះ។', 'Open a dish and press “Add to shopping list”. The ingredients of all your dishes are added up here.'],
+  clearList: ['សម្អាតបញ្ជី', 'Clear list'],
+  clearAsk: ['ដកម្ហូប និងគ្រឿងផ្សំទាំងអស់ចេញពីបញ្ជីមែនទេ?', 'Take every dish and ingredient off the list?'],
+  clearYes: ['បាទ/ចាស សម្អាតបញ្ជី', 'Yes, clear it'],
+  clearNo: ['ទេ ទុកបញ្ជី', 'No, keep it'],
   skip: ['ទៅកាន់មាតិកា', 'Skip to content'],
   onlyIn: ['មានតែជាភាសាអង់គ្លេស', 'Khmer only'],
 } satisfies Record<string, [string, string]>;
@@ -114,6 +133,8 @@ interface I18n {
   t: (key: StringKey) => string;
   pair: (p: [string, string]) => string;
   minutes: (n: number) => string;
+  /** "4 servings" or "4 នាក់". */
+  people: (n: number) => string;
 }
 
 const Context = createContext<I18n>(null!);
@@ -133,6 +154,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const at = lang === 'km' ? 0 : 1;
     return {
       lang, setLang, t: (k) => strings[k][at], pair: (p) => p[at],
+      people: (n) => `${n} ${lang === 'en' && n === 1 ? 'serving' : strings.servings[at]}`,
       minutes: (n) => {
         const h = Math.floor(n / 60);
         const m = n % 60;

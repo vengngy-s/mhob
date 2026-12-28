@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatQuantity, parseUnit, scaleQuantity } from '../shared/units';
+import { amountText, formatQuantity, parseUnit, scaleQuantity } from '../shared/units';
+import { lineAmount, shoppingLines, type ListDish } from '../shared/shopping';
 import { mealAt } from '../shared/meals';
 import { recommend, type Candidate } from '../shared/recommend';
 import { compareKey, normalizeText, similarity, slugify } from '../shared/text';
@@ -36,6 +37,31 @@ describe('serving sizes', () => {
     expect(parseUnit('Tablespoons')).toBe('tbsp');
     expect(parseUnit('ក្រាម')).toBe('g');
     expect(parseUnit('handful')).toBeNull();
+  });
+});
+
+describe('shopping list', () => {
+  const dish = (recipe: string, servings: number, ingredients: Array<[string, number | null, ListDish['ingredients'][number]['unit']]>): ListDish => ({
+    slug: recipe, recipe, nameKm: '', nameEn: recipe, category: '', image: null, base: 4, servings,
+    ingredients: ingredients.map(([en, quantity, unit]) => ({ km: '', en, quantity, unit })),
+  });
+  const amounts = (...dishes: ListDish[]) => Object.fromEntries(shoppingLines(dishes).map((l) => [l.en, lineAmount(l, 'en')]));
+
+  it('adds the same ingredient across dishes, for the servings chosen', () => {
+    expect(amounts(dish('a', 8, [['Chicken', 400, 'g'], ['Egg', 2, 'piece']]), dish('b', 4, [['Chicken', 1, 'kg'], ['Egg', 1, 'piece']])))
+      .toEqual({ Chicken: '1.8 kg', Egg: '5' });
+  });
+  it('adds spoons to millilitres, but never spoons to grams', () => {
+    expect(amounts(dish('a', 4, [['Fish sauce', 60, 'ml'], ['Sugar', 50, 'g'], ['Pepper', 2, 'tsp']]), dish('b', 4, [['Fish sauce', 3, 'tbsp'], ['Sugar', 2, 'tbsp'], ['Pepper', 1, 'tbsp']])))
+      .toEqual({ 'Fish sauce': '105 ml', Sugar: '50 g + 2 tbsp', Pepper: '1⅔ tbsp' });
+  });
+  it('leaves water out, keeps things without an amount, and marks what is usually at home', () => {
+    const lines = shoppingLines([dish('a', 4, [['Water', 1, 'l'], ['Salt', 1, 'tsp'], ['Lime', null, null]])]);
+    expect(lines.map((l) => [l.en, l.amounts.length, l.staple])).toEqual([['Salt', 1, true], ['Lime', 0, false]]);
+  });
+  it('writes one and many correctly', () => {
+    expect([amountText(1, 'clove', 'en'), amountText(1.5, 'clove', 'en'), amountText(0.5, 'bunch', 'en'), amountText(12, 'leaf', 'en'), amountText(3, 'piece', 'en')])
+      .toEqual(['1 clove', '1½ cloves', '½ bunch', '12 leaves', '3']);
   });
 });
 

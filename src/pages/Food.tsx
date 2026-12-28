@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Minus, Plus, Share2 } from 'lucide-react';
-import { formatQuantity, scaleQuantity, UNITS } from '../../shared/units';
+import { Share2, ShoppingBasket } from 'lucide-react';
+import { amountText, scaleQuantity } from '../../shared/units';
 import { photoCredit, postSite } from '../../shared/photos';
 import { imageUrl, type FoodDetail, type FoodImage, type Recipe } from '../../shared/types';
 import { useData } from '../lib/api';
+import { putDish, useList } from '../lib/list';
 import { useTitle } from '../lib/title';
 import { sourceText } from '../../shared/sources';
 import { LEVELS, MEAL_NAMES, SPICE, Text, useI18n } from '../lib/i18n';
 import { BowlArt, clothFor } from '../components/BowlArt';
+import { Servings } from '../components/Servings';
 import { RateDish, SaveButton } from '../components/Social';
 import { cloth, DishGrid, DishPhoto, LoadError } from '../components/ui';
 
@@ -116,7 +118,7 @@ export function Food() {
           ))}
         </div>
       )}
-      <RecipeBody key={recipe.id} recipe={recipe} />
+      <RecipeBody key={recipe.id} recipe={recipe} food={food} />
 
       {!!food.related.length && (
         <section className="no-print mt-20"><h2 className="mb-5 text-2xl">{t('related')}</h2><DishGrid foods={food.related} /></section>
@@ -142,7 +144,24 @@ function Facts({ recipe, food }: { recipe: Recipe; food: FoodDetail }) {
   );
 }
 
-function RecipeBody({ recipe }: { recipe: Recipe }) {
+/** Puts this recipe on the shopping list for the chosen number of servings. */
+function AddToList({ recipe, food, servings }: { recipe: Recipe; food: FoodDetail; servings: number }) {
+  const { t, people } = useI18n();
+  const listed = useList().dishes.find((d) => d.recipe === recipe.id);
+  const add = () => putDish({
+    slug: food.slug, recipe: recipe.id, nameKm: food.nameKm, nameEn: food.nameEn, category: food.category.slug,
+    image: food.images[0] ? imageUrl(food.images[0].key, 'thumb') : null, base: recipe.servings, servings,
+    ingredients: recipe.ingredients.map((i) => ({ km: i.ingredientKm, en: i.ingredientEn, quantity: i.quantity, unit: i.unit })),
+  });
+  return (
+    <div className="no-print mt-4 flex flex-wrap items-center gap-x-5 gap-y-2" aria-live="polite">
+      {listed?.servings !== servings && <button className="btn btn-main" onClick={add}><ShoppingBasket size={19} aria-hidden />{listed ? `${t('changeInList')} ${people(servings)}` : t('addToList')}</button>}
+      {listed && <Link className="link font-semibold" to="/list">{t('inList')} ({people(listed.servings)})</Link>}
+    </div>
+  );
+}
+
+function RecipeBody({ recipe, food }: { recipe: Recipe; food: FoodDetail }) {
   const { t, lang } = useI18n();
   const [servings, setServings] = useState(recipe.servings);
   return (
@@ -150,16 +169,13 @@ function RecipeBody({ recipe }: { recipe: Recipe }) {
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl">{t('ingredients')}</h2>
-          <div className="flex items-center gap-1">
-            <button className="btn btn-line no-print min-w-11 px-0!" aria-label={t('fewer')} disabled={servings <= 1} onClick={() => setServings(servings - 1)}><Minus size={18} aria-hidden /></button>
-            <output className="min-w-24 text-center font-bold" aria-live="polite">{servings} {lang === 'en' && servings === 1 ? 'serving' : t('servings')}</output>
-            <button className="btn btn-line no-print min-w-11 px-0!" aria-label={t('moreServings')} disabled={servings >= 50} onClick={() => setServings(servings + 1)}><Plus size={18} aria-hidden /></button>
-          </div>
+          <Servings value={servings} onChange={setServings} />
         </div>
+        <AddToList recipe={recipe} food={food} servings={servings} />
         <ul className="mt-4 border-t border-line">
           {recipe.ingredients.map((i, n) => {
             const amount = i.quantity === null ? t('toTaste')
-              : `${formatQuantity(scaleQuantity(i.quantity, recipe.servings, servings), i.unit)} ${i.unit ? UNITS[i.unit][lang] : ''}`.trim();
+              : amountText(scaleQuantity(i.quantity, recipe.servings, servings), i.unit, lang);
             return (
               <li key={n} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-line py-2">
                 <div>
