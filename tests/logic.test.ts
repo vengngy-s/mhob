@@ -12,6 +12,9 @@ import { MENU_SOUR_SOUP_RECORDS } from '../data/menu-sour-soups';
 import { MENU_STIR_FRY_RECORDS } from '../data/menu-stir-fries';
 import { NIPH_RECORDS } from '../data/niph-2025';
 import { importRecordInput, missingForPublish } from '../shared/schemas';
+import { BOOK_BATCHES } from '../data/book';
+import { readArt } from '../src/components/BowlArt';
+import { BOOK_ART } from '../src/components/book-art';
 
 describe('serving sizes', () => {
   it('scales and rounds amounts the way a cook would write them', () => {
@@ -151,6 +154,30 @@ describe('cookbook recipes', () => {
       expect(r.food.isSample).toBe(false);
       expect(r.recipe!.source).toMatch(/Long Saving.*hecked by a home cook/);
       for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
+    }
+  });
+});
+
+describe('cookbook batches', () => {
+  const all = BOOK_BATCHES.flatMap((b) => b.dishes.map((d) => ({ ...d, checked: b.checked })));
+  it('are complete, bilingual, credited, and labelled Sample until a cook has checked them', () => {
+    expect(all.length).toBeGreaterThan(0);
+    for (const { record, checked } of all) {
+      const r = importRecordInput.parse(record);
+      expect(missingForPublish(r)).toEqual([]);
+      expect(r.food.isSample).toBe(!checked);
+      expect(r.recipe!.source).toMatch(checked ? /Long Saving.*hecked by a home cook/ : /Long Saving.*not yet checked by a cook/);
+      for (const s of r.recipe!.steps) { expect(s.textKm).toMatch(/[\u1780-\u17ff].*។$/); expect(s.textEn).toMatch(/^[A-Z].*[.]$/); }
+    }
+  });
+  it('have different names and a drawing each', () => {
+    const slugs = all.map((d) => slugify(d.record.food.nameEn!));
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) {
+      const art = readArt(BOOK_ART[slug]);
+      expect(['bowl', 'plate', 'leaf', 'glass']).toContain(art.vessel);
+      for (const c of [art.base, ...art.bits.map((b) => b[1])]) expect(c).toMatch(/^#[0-9A-F]{6}$/);
+      for (const [shape, , n] of art.bits) { expect(['dot', 'slice', 'leaf', 'strip', 'noodle', 'cube', 'ring', 'ball', 'stick', 'fish', 'mound']).toContain(shape); expect(n).toBeGreaterThan(0); }
     }
   });
 });

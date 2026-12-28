@@ -1,5 +1,7 @@
 import { Hono, type Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
+import { sql } from 'drizzle-orm';
+import { BATCH } from './batch';
 import { z } from 'zod';
 import type { Services } from './services';
 import { adminRoutes } from './admin';
@@ -57,6 +59,16 @@ export function createApp(services: (c: Context) => Services, now: () => Date = 
 
   // Cloudflare keeps public answers for a minute. Browsers always check, so edits show up quickly.
   const publicCache = 'public, max-age=0, s-maxage=60';
+
+  // Loads the recipe batch that was deployed with this version. It takes no input and can only run once (see scripts/make-batch.ts).
+  app.get('/api/batch', async (c) => {
+    c.header('Cache-Control', 'no-store');
+    if (!BATCH) return c.json({ batch: null });
+    const { db } = c.var.services;
+    await db.execute(sql.raw(BATCH.statement));
+    const rows = (await db.execute(sql.raw(BATCH.check))).rows as Array<{ t: string; n: number; h: string }>;
+    return c.json({ batch: BATCH.name, loaded: rows.map((r) => `${r.t} ${r.n}`), matches: rows.every((r, i) => r.h === BATCH.expected[i]) });
+  });
 
   app.get('/api/categories', async (c) => {
     c.header('Cache-Control', publicCache);

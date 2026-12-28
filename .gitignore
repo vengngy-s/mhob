@@ -6,3 +6,6 @@ dist/
 .demo-data/
 *.log
 .DS_Store
+
+# Working files for the recipe batches
+.setup/

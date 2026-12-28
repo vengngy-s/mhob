@@ -1,0 +1,7 @@
+import { parseBook, type BookDish } from './parse';
+import b2 from './batch-02';
+
+/** Batches in the order they were added. `checked` turns true once a cook has marked the batch correct. */
+export const BOOK_BATCHES: Array<{ name: string; checked: boolean; dishes: BookDish[] }> = [
+  { name: 'cookbook-2', checked: false, dishes: parseBook(b2, false) },
+];

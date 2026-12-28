@@ -2,6 +2,8 @@
  * Placeholder drawings, seen from above, used until a dish has a real photo.
  * Known sample dishes get their own drawing. Others get one from their category.
  */
+import { BOOK_ART } from './book-art';
+
 type Shape = 'dot' | 'slice' | 'leaf' | 'strip' | 'noodle' | 'cube' | 'ring' | 'ball' | 'stick' | 'fish' | 'mound';
 interface Art { vessel: 'bowl' | 'plate' | 'leaf' | 'glass'; base: string; bits: Array<[Shape, string, number]> }
 
@@ -128,8 +130,14 @@ function Bit({ shape, color, angle }: { shape: Shape; color: string; angle: numb
   }
 }
 
+/** Reads a short drawing line such as "bowl EDEBC8 ball FBF6E6 6, leaf B5CF7A 6". */
+export function readArt(line: string): Art {
+  const [vessel, base, ...rest] = line.split(' ');
+  return { vessel: vessel as Art['vessel'], base: `#${base}`, bits: rest.join(' ').split(', ').map((b) => { const [shape, color, count] = b.split(' '); return [shape as Shape, `#${color}`, Number(count)]; }) };
+}
+
 export function BowlArt({ slug, category, className }: { slug: string; category: string; className?: string }) {
-  const art = ART[slug] ?? BY_CATEGORY[category] ?? BY_CATEGORY.main;
+  const art = ART[slug] ?? (BOOK_ART[slug] ? readArt(BOOK_ART[slug]) : undefined) ?? BY_CATEGORY[category] ?? BY_CATEGORY.main;
   const random = seeded(slug);
   const inner = art.vessel === 'plate' ? 68 : art.vessel === 'glass' ? 50 : 66;
   let order = 0;

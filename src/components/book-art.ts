@@ -1,0 +1,23 @@
+/** Written by scripts/make-batch.ts. Drawings of the cookbook dishes: vessel, base color, then shape, color and count. */
+export const BOOK_ART: Record<string, string> = {
+  'pounded-shrimp-paste-dip': 'bowl B9785A dot 7A4326 16, strip C23B2A 4, leaf 4C8A46 3',
+  'fried-shrimp-paste-with-pork-and-kroeung': 'bowl C27A3A dot 7A4326 14, slice D9A38A 5, leaf 2F6239 3',
+  'shrimp-paste-and-smoked-fish-relish': 'bowl 8F4A22 dot C23B2A 9, dot 5A2E16 16, dot EFB02E 7',
+  'shrimp-paste-with-pork-in-coconut-milk': 'bowl E0B07A dot A9673A 16, strip C23B2A 4, leaf 4C8A46 3',
+  'crispy-dried-fish-floss-for-watermelon': 'plate F3E4C0 slice D9463B 7, dot A9673A 16, dot EFB02E 6',
+  'beef-and-tripe-hot-pot-chao-hon': 'bowl C98A4A slice B4584A 6, dot E3C58A 10, leaf 4C8A46 5',
+  'siu-mai-pork-meatballs': 'bowl D9A45E ball C99A78 7, dot 4C8A46 7',
+  'banh-canh-noodle-soup-with-pork-trotter': 'bowl EBD9AE noodle FFF9EA 8, slice C98F6A 4, dot 4C8A46 9',
+  'fried-rice-with-sea-snails': 'plate F2DDA0 dot FFFFFF 16, ball B99A78 6, dot EFB02E 9',
+  'tomato-fried-rice': 'plate E8895A dot FBE3C8 14, slice D9A38A 5, dot EFB02E 7',
+  'pounded-long-bean-salad-with-grilled-fish': 'plate DDE3B0 strip 4C8A46 12, strip C23B2A 4, dot C58A4A 10',
+  'small-fish-with-kroeung-grilled-in-banana-leaf': 'leaf D9A63A fish B8742E 1, leaf 2F6239 3, strip C23B2A 4',
+  'crispy-battered-crab': 'plate FFF9EA slice D9702B 8, dot F6D88C 12, ring B9D46A 2',
+  'thai-style-herb-sausage': 'plate E3EBC0 stick A6532B 4, leaf 4C8A46 4',
+  'duck-egg-parcels-filled-with-pork': 'plate FFF9EA mound F3C24E 1, dot A9673A 8, leaf 4C8A46 4',
+  'tofu-stuffed-with-pork': 'plate E9EFD0 cube E0A94E 7, dot A9673A 8, leaf 4C8A46 3',
+  'pork-rib-soup-with-pickled-mustard-greens': 'bowl DDD3A0 leaf 8E9440 7, cube C48A68 5, dot 4C8A46 7',
+  'rice-porridge-with-pork-balls-liver-and-fish': 'bowl FBF1D6 ball C99A78 4, slice FFFFFF 5, strip F6E2A0 5, dot 4C8A46 8',
+  'fish-ball-and-cabbage-soup': 'bowl EDEBC8 ball FBF6E6 6, leaf B5CF7A 6, dot 4C8A46 8',
+  'grilled-rice-paper-rolls-with-pork': 'plate E3EBC0 stick E8CF96 4, leaf 4C8A46 3',
+};
