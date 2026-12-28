@@ -4,4 +4,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  # Not "immutable": while an update spreads, a missing file is answered with the home page, and browsers must not keep that.
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
