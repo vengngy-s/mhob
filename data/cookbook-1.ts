@@ -123,7 +123,7 @@ export const COOKBOOK_RECORDS: ImportRecordInput[] = DISHES.map((d) => {
   const { slug, nameKm, nameEn } = CATEGORIES.find((c) => c.slug === d.category)!;
   return {
     rowRef: `${d.en}, page ${d.page}`.slice(0, 120),
-    food: { nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: slug, mealTypes: d.meals, spiciness: d.spicy, tags: d.tags, isSample: true },
+    food: { nameKm: d.km, nameEn: d.en, descriptionKm: d.about[0], descriptionEn: d.about[1], categorySlug: slug, mealTypes: d.meals, spiciness: d.spicy, tags: d.tags, isSample: false },
     category: { slug, nameKm, nameEn },
     recipe: {
       nameKm: '', nameEn: '', prepMinutes: d.prep, cookMinutes: d.cook, servings: d.serves, difficulty: d.level ?? 'easy', tipsKm: d.tip?.[0], tipsEn: d.tip?.[1], source: COOKBOOK_SOURCE,

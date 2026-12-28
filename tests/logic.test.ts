@@ -143,13 +143,13 @@ describe('added recipes', () => {
 });
 
 describe('cookbook recipes', () => {
-  it('are complete, bilingual, credited and marked as samples until a cook checks them', () => {
+  it('are complete, bilingual and credited to the book and the cook who checked them', () => {
     expect(COOKBOOK_RECORDS).toHaveLength(20);
     for (const raw of COOKBOOK_RECORDS) {
       const r = importRecordInput.parse(raw);
       expect(missingForPublish(r)).toEqual([]);
-      expect(r.recipe!.source.includes('not yet checked by a cook')).toBe(r.food.isSample);
-      expect(r.recipe!.source).toMatch(/Long Saving/);
+      expect(r.food.isSample).toBe(false);
+      expect(r.recipe!.source).toMatch(/Long Saving.*hecked by a home cook/);
       for (const x of [...r.recipe!.steps.map((s) => [s.textKm, s.textEn]), ...r.recipe!.ingredients.map((i) => [i.ingredientKm, i.ingredientEn])]) expect(x[0] && x[1]).toBeTruthy();
     }
   });
