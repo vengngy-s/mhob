@@ -24,7 +24,7 @@ const sugar = (n: number, unit: Unit): Row => ['ស្ករស', 'Sugar', n, un
 
 interface Dish { km: string; en: string; about: Text; category: keyof typeof CATEGORIES; tags: string[]; spicy: number; prep: number; cook: number; rows: Row[]; steps: Text[]; tip?: Text }
 const DISHES: Dish[] = [
-  { km: 'សម្លម្ជូរវៀតណាម', en: 'Vietnamese-style sour soup', category: 'soup', tags: ['ម្ជូរយួន', 'canh chua', 'fish'], spicy: 1, prep: 20, cook: 25,
+  { km: 'ម្ជូរយួន', en: 'Vietnamese-style sour soup', category: 'soup', tags: ['សម្លម្ជូរវៀតណាម', 'canh chua', 'fish'], spicy: 1, prep: 20, cook: 25,
     about: ['សម្លម្ជូរអំពិលទុំ មានត្រី ម្នាស់ ក្រអៅឈូក និងប៉េងប៉ោះ រោយខ្ទឹមសបំពង។', 'Tamarind sour soup with fish, pineapple, lotus stem and tomato, topped with fried garlic.'],
     rows: [['ត្រីសាច់ស', 'White fish fillet', 600, 'g', 'ត្រីសណ្ដាយ ឬត្រីផ្ទក់ កាត់ជាដុំ', 'cut into pieces; the menu uses trey sanday or trey phtok'], ['ត្រឡាច', 'Winter melon', 300, 'g', 'ចិតសំបក ហាន់ជាដុំ', 'peeled, cut into chunks'], ['ក្រអៅឈូក', 'Lotus stem', 200, 'g', 'កាត់ជាកង់', 'cut into lengths'], ['ម្នាស់', 'Pineapple', 200, 'g', 'ហាន់ជាដុំ', 'cut into chunks'], ['ប៉េងប៉ោះ', 'Tomato', 2, 'piece', 'ពុះជាបួន', 'quartered'], ['ពងទា', 'Duck egg', 2, 'piece'], TAMARIND, ['ជីររណារ', 'Sawtooth coriander', 1, 'bunch'], CHILLI, ['ខ្ទឹមសបំពង', 'Fried garlic', 2, 'tbsp'], water(1.5), fishSauce(3), sugar(1, 'tbsp'), ['អំបិល', 'Salt', 0.5, 'tsp']],
     steps: [['ដាំទឹកឱ្យពុះ ដាក់អំពិលទុំ កូរឱ្យរលាយ រួចច្រោះកាកចេញ។', 'Boil the water, stir in the tamarind until dissolved, then strain.'], ['ដាក់ត្រី ត្រឡាច និងម្នាស់ ស្ងោរ 12 នាទី រហូតដល់ត្រីឆ្អិន។', 'Add the fish, winter melon and pineapple and cook for 12 minutes, until the fish is cooked.'],
