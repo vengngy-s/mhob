@@ -1,11 +1,15 @@
 /**
- * Free-to-use photos from Wikimedia Commons, shown straight from Wikimedia's servers (they allow this, and it needs no
- * photo storage of our own). In the database such a photo has the key "commons:<original width>:<path>" and a credit
- * like "Stefan Fussan, CC BY-SA 3.0". Photos uploaded on the admin page have a plain id as their key.
+ * Free-to-use photos from Wikimedia Commons and Flickr, shown straight from their servers (both allow this, and it needs
+ * no photo storage of our own). In the database such a photo has the key "commons:<original width>:<path>" or
+ * "flickr:<member>:<server>/<photo id>_<secret>", and a credit like "Stefan Fussan, CC BY-SA 3.0". Flickr asks that a photo
+ * links back to its page there, which the credit does. Photos uploaded on the admin page have a plain id as their key.
  */
 const COMMONS = /^commons:(\d+):([0-9a-f]\/[0-9a-f]{2})\/([^/]+)$/;
+const FLICKR = /^flickr:([\w@-]+):(\d+)\/(\d+)_([0-9a-z]+)$/;
 
-export function commonsUrl(key: string, size: 'full' | 'thumb'): string | null {
+export function freePhotoUrl(key: string, size: 'full' | 'thumb'): string | null {
+  const [, member, server, id, secret] = FLICKR.exec(key) ?? [];
+  if (member) return `https://live.staticflickr.com/${server}/${id}_${secret}_${size === 'full' ? 'b' : 'z'}.jpg`; // 1024 and 640 pixels
   const [, width, folder, file] = COMMONS.exec(key) ?? [];
   if (!file) return null;
   const want = size === 'full' ? 960 : 500; // Sizes that Wikimedia keeps ready.
@@ -17,12 +21,14 @@ export function commonsUrl(key: string, size: 'full' | 'thumb'): string | null {
 /** Who took the photo and under which licence, with the links that the licences ask for. */
 export function photoCredit(key: string, credit: string) {
   const file = COMMONS.exec(key)?.[3];
-  if (!file) return { author: credit };
+  const [, member, , photo] = FLICKR.exec(key) ?? [];
+  if (!file && !member) return { author: credit };
   const cut = credit.lastIndexOf(', ');
   const author = credit.slice(0, cut), licence = credit.slice(cut + 2);
   const [, kind, version] = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(licence) ?? [];
   return {
-    author, licence, source: `https://commons.wikimedia.org/wiki/File:${file}`,
+    author, licence, site: file ? 'Wikimedia Commons' : 'Flickr',
+    source: file ? `https://commons.wikimedia.org/wiki/File:${file}` : `https://www.flickr.com/photos/${member}/${photo}/`,
     licenceUrl: kind ? `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`
       : licence === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : undefined,
   };
@@ -68,6 +74,20 @@ export const COMMONS_PHOTOS: Array<[slug: string, path: string, width: number, a
   ['kaeng-phet-red-chicken-curry', '1/1a/Red_Curry_with_Chicken_-_Little_Thai%2C_Brighton_2024-03-01.jpg', 4032, 'Andy Li', 'CC0'],
 ];
 export const commonsKey = (path: string, width: number) => `commons:${width}:${path}`;
+
+/** Dish, Flickr member, photo on Flickr's server, photographer, licence. Each one was looked at and matches the dish. */
+export const FLICKR_PHOTOS: Array<[slug: string, member: string, photo: string, author: string, licence: string]> = [
+  ['bitter-melon-soup', 'camusa', '163/420646196_42d336c8b9', 'ssour', 'CC BY 2.0'],
+  ['pork-rib-soup-with-pickled-mustard-greens', 'camusa', '132/416030925_3a46beb7ba', 'ssour', 'CC BY 2.0'],
+  ['grilled-pork-ribs-with-garlic', 'camusa', '1223/941453109_2747e2166c', 'ssour', 'CC BY 2.0'],
+  ['sweet-fried-dried-fish', 'camusa', '175/420646053_805c248886', 'ssour', 'CC BY 2.0'],
+  ['crispy-fried-small-birds-with-lime-dip', 'camusa', '219/516392269_4d532d6e47', 'ssour', 'CC BY 2.0'],
+  ['steamed-whole-fish-with-pork-and-glass-noodles', 'camusa', '1184/1351220094_aab864a464', 'ssour', 'CC BY 2.0'],
+  ['coconut-agar-jelly', 'camusa', '1145/1308656036_f1a40d75c7', 'ssour', 'CC BY 2.0'],
+  ['shrimp-lime-soup', 'camusa', '1329/1350335009_c8cbeeb5f8', 'ssour', 'CC BY 2.0'],
+  ['durian-sticky-rice', 'insatiablemunchies', '700/23091046563_71bbc140cf', 'insatiablemunch', 'CC BY 2.0'],
+];
+export const flickrKey = (member: string, photo: string) => `flickr:${member}:${photo}`;
 
 /** The sites a dish may link to when we have no photo of our own. Only a link is kept, never a copy of the photo. */
 const POST_SITES: Record<string, string> = {

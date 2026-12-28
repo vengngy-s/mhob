@@ -13,12 +13,12 @@ import { cloth, DishGrid, DishPhoto, LoadError } from '../components/ui';
 
 function Credit({ image }: { image: FoodImage }) {
   const { t } = useI18n();
-  const { author, source, licence, licenceUrl } = photoCredit(image.key, image.credit);
+  const { author, source, licence, licenceUrl, site } = photoCredit(image.key, image.credit);
   if (!source) return `${t('photo')}: ${author}`;
   return (
     <>
       {t('photo')}: <a className="link" href={source} target="_blank" rel="noreferrer">{author}</a>,{' '}
-      {licenceUrl ? <a className="link" href={licenceUrl} target="_blank" rel="noreferrer">{licence}</a> : licence}, Wikimedia Commons
+      {licenceUrl ? <a className="link" href={licenceUrl} target="_blank" rel="noreferrer">{licence}</a> : licence}, {site}
     </>
   );
 }

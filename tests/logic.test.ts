@@ -15,7 +15,7 @@ import { importRecordInput, missingForPublish } from '../shared/schemas';
 import { BOOK_BATCHES } from '../data/book';
 import { readArt } from '../src/components/BowlArt';
 import { BOOK_ART } from '../src/components/book-art';
-import { commonsKey, COMMONS_PHOTOS, photoCredit } from '../shared/photos';
+import { commonsKey, COMMONS_PHOTOS, FLICKR_PHOTOS, flickrKey, photoCredit } from '../shared/photos';
 import { imageUrl } from '../shared/types';
 
 describe('serving sizes', () => {
@@ -198,16 +198,25 @@ describe('sample data', () => {
   });
 });
 
-describe('photos from Wikimedia Commons', () => {
+describe('free photos from Wikimedia Commons and Flickr', () => {
   it('uses a small size for cards and the original when it is already small', () => {
     expect(imageUrl('commons:3456:2/2c/Fish_Amok.jpg', 'thumb')).toBe('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fish_Amok.jpg/500px-Fish_Amok.jpg');
     expect(imageUrl('commons:640:8/8a/Kor_Ko.jpg')).toBe('https://upload.wikimedia.org/wikipedia/commons/8/8a/Kor_Ko.jpg');
+    expect(imageUrl('flickr:camusa:163/420646196_42d336c8b9', 'thumb')).toBe('https://live.staticflickr.com/163/420646196_42d336c8b9_z.jpg');
+    expect(imageUrl('flickr:camusa:163/420646196_42d336c8b9')).toBe('https://live.staticflickr.com/163/420646196_42d336c8b9_b.jpg');
     expect(imageUrl('0b5f', 'thumb')).toBe('/images/0b5f/thumb');
   });
   it('credits every photo with its photographer, source and licence', () => {
     const slugs = new Set([SAMPLE_RECORDS, COOKBOOK_RECORDS, MENU_MAIN_RECORDS, MENU_SOUP_RECORDS, MENU_SOUR_SOUP_RECORDS, MENU_STIR_FRY_RECORDS, NIPH_RECORDS, BOOK_BATCHES.flatMap((b) => b.dishes.map((d) => d.record))]
       .flat().map((r) => slugify(r.food.nameEn!)));
-    expect(new Set(COMMONS_PHOTOS.map(([slug]) => slug)).size).toBe(COMMONS_PHOTOS.length);
+    expect(new Set([...COMMONS_PHOTOS, ...FLICKR_PHOTOS].map(([slug]) => slug)).size).toBe(COMMONS_PHOTOS.length + FLICKR_PHOTOS.length);
+    for (const [slug, member, photo, author, licence] of FLICKR_PHOTOS) {
+      expect(slugs, slug).toContain(slug);
+      const key = flickrKey(member, photo), id = /\/(\d+)_/.exec(photo)![1];
+      expect(imageUrl(key), slug).toMatch(/^https:\/\/live\.staticflickr\.com\//);
+      expect(photoCredit(key, `${author}, ${licence}`), slug).toMatchObject({ author, licence, site: 'Flickr', source: `https://www.flickr.com/photos/${member}/${id}/` });
+      expect(photoCredit(key, `${author}, ${licence}`).licenceUrl, slug).toMatch(/^https:\/\/creativecommons\.org\//);
+    }
     for (const [slug, path, width, author, licence] of COMMONS_PHOTOS) {
       expect(slugs, slug).toContain(slug);
       const key = commonsKey(path, width), c = photoCredit(key, `${author}, ${licence}`);
