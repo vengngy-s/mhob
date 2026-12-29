@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { Share2, ShoppingBasket } from 'lucide-react';
+import { ExternalLink, Share2, ShoppingBasket } from 'lucide-react';
 import { amountText, scaleQuantity } from '../../shared/units';
 import { photoCredit, postSite } from '../../shared/photos';
 import { imageUrl, type FoodDetail, type FoodImage, type Recipe } from '../../shared/types';
@@ -74,8 +74,9 @@ export function Food() {
             </div>
             <figcaption className="mt-2 text-sm text-stem">{image && broken !== image.key ? image.credit && <Credit image={image} /> : t('drawing')}</figcaption>
             {food.photoLink && (
-              <p className="mt-1 text-sm">
-                <a className="link" href={food.photoLink} target="_blank" rel="noreferrer">{t('photoAt')} {postSite(food.photoLink)}{food.photoLinkBy && ` (${food.photoLinkBy})`}</a>
+              <p className="no-print mt-3">
+                <a className="btn btn-line" href={food.photoLink} target="_blank" rel="noreferrer"><ExternalLink size={18} className="shrink-0" aria-hidden /><span>{t('photoAt')} {postSite(food.photoLink)}</span></a>
+                {food.photoLinkBy && <span className="mt-1 block text-sm text-stem">{t('photoBy')} {food.photoLinkBy}</span>}
               </p>
             )}
           </figure>
